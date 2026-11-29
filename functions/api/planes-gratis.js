@@ -775,54 +775,57 @@ async function readAndalucia(){
 // se tratan como fechas a verificar y nunca se declara gratuito por silencio.
 export async function readAndaluciaD1(db,from,to,province,d){
  if(!db||typeof db.prepare!=='function')throw Error('Falta el binding ACTIVIDADES_DB');
- const provinceName=andaluciaProvince(province);
- if(!provinceName)return [];
- const result=await db.prepare(`
+ // La vista de toda Andalucía incluye registros sin provincia declarada.
+ // En vistas provinciales nunca atribuimos una ficha sin provincia a una provincia concreta.
+ const regional=norm(province)==='andalucia';
+ const provinceName=regional?'':andaluciaProvince(province);
+ if(!regional&&!provinceName)return [];
+ const sql=`
   SELECT e.evento_id,e.titulo,e.descripcion_html,e.tematica,e.categoria,
          e.precio_original,e.nombre_localidad,e.nombre_provincia,
          e.lugar_celebracion,e.enlace_contenido,
          s.fecha_inicio,s.fecha_fin,s.hora_inicio,
          e.datos_originales_json
   FROM sesiones s JOIN eventos e
-   ON s.fuente_clave=e.fuente_clave AND s.evento_id=e.evento_id
+    ON s.fuente_clave=e.fuente_clave AND s.evento_id=e.evento_id
   WHERE s.fuente_clave='junta-andalucia-agenda'
-    AND e.nombre_provincia=? AND s.fecha_inicio<=?
-    AND COALESCE(NULLIF(s.fecha_fin,''),s.fecha_inicio)>=?
-  ORDER BY s.fecha_inicio,e.evento_id LIMIT 600
- `).bind(provinceName,to,from).all();
- const rows=result?.results||[];d.received=rows.length;
- d.excludedAdministrative=0;d.excludedUnclear=0;d.dateNeedsVerification=0;
- const out=[];
- const disallowed=/\b(?:premios?|convocatorias?|subvenciones?|ayudas?|becas?|licitaciones?|oposiciones?|oferta de empleo|inscripci[oó]n|presentaci[oó]n de candidaturas|jornada[s]? t[eé]cnicas?|riesgos laborales|prevenci[oó]n de riesgos|salud laboral|derecho del trabajo|empleabilidad|simposium|congreso profesional|formaci[oó]n y empleo|sostenibilidad empresarial)\b/i;
- const activity=/\b(?:exposici[oó]n|museo|festival|feria|concierto|m[uú]sica|teatro|cine|proyecci[oó]n|talleres?|visita[s]? guiadas?|ruta|senderismo|senda|paseo|patrimonio|puertas abiertas|cuentacuentos|infantil|familiar|familias|fiestas?|artesan[ií]a|mercadillo|danza|literatura|lectura|ferrocarril)\b/i;
- const seen=new Set();
+    ${regional?'':'AND e.nombre_provincia=? COLLATE NOCASE'}
+    AND substr(s.fecha_inicio,1,10)<=?
+    AND substr(COALESCE(NULLIF(s.fecha_fin,''),s.fecha_inicio),1,10)>=?
+  ORDER BY s.fecha_inicio,e.evento_id LIMIT 1500`;
+ const query=db.prepare(sql);
+ const result=regional?await query.bind(to,from).all():await query.bind(provinceName,to,from).all();
+ const rows=result?.results||[];
+ d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades';
+ const out=[],seen=new Set();
  for(const row of rows){
-  const title=tidy(row.titulo), city=tidy(row.nombre_localidad);
+  const title=tidy(row.titulo),start=isoDate(row.fecha_inicio),end=isoDate(row.fecha_fin);
   if(!title){d.missingTitle++;continue;}
-  if(disallowed.test(title)){d.excludedAdministrative++;continue;}
+  if(!start){d.missingDate++;continue;}
+  if(start>to||(end||start)<from){d.outOfRange++;continue;}
   const raw=(()=>{try{return JSON.parse(row.datos_originales_json||'{}')}catch{return {}}})();
   const desc=htmlText(row.descripcion_html||raw.description||'').slice(0,700);
-  if(!activity.test(title+' '+tidy(row.categoria||'')+' '+tidy(row.tematica||''))){d.excludedUnclear++;continue;}
-  if(!city){d.missingPlace++;continue;}
+  const city=tidy(row.nombre_localidad);
+  const declaredProvince=tidy(row.nombre_provincia);
   const url=secureLink(row.enlace_contenido||raw.url||raw.more_info_url||raw.link);
-  // Un enlace ausente no convierte una actividad real en inexistente.
-  // No inventar un enlace individual: la web debe omitir el botón si url está vacío.
+  if(!city)d.missingPlace++;
   if(!url)d.missingLink++;
-  // La fuente denomina sus fechas date_registration; no inventamos confirmación.
-  d.dateNeedsVerification++;
-  const start=row.fecha_inicio<from?from:row.fecha_inicio;
-  const unique=row.evento_id+'|'+start;
-  if(seen.has(unique))continue;
-  seen.add(unique);
-  // SOLO señales explícitas de precio, no se usa el texto de la descripción
-  // para declarar gratuidad si pudiera referirse a inscripciones o colectivos.
+  const key=String(row.evento_id)+'|'+start;
+  if(seen.has(key))continue;
+  seen.add(key);
   const price=priceSignal(row.precio_original||raw.cost||'',false);
   const status=price==='free'?'gratis':price==='paid'?'pago':'pendiente';
   const kinds=kindsFor(title,desc,tidy(row.categoria||row.tematica||''));
-  out.push({title,start,end:row.fecha_fin||'',city,province:provinceName,
-   place:tidy(row.lugar_celebracion)||city,time:tidy(row.hora_inicio||raw.schedule||'').slice(0,36),
-   kind:kinds[0],kinds,description:desc+' · Fecha por confirmar con la Junta.'+(!url?' · La fuente no facilita enlace individual para este registro.':''),
-   source:'Junta de Andalucía · Agenda (D1)',url,missingOfficialLink:!url,
+  const warnings=[];
+  if(!city)warnings.push('Municipio no indicado');
+  if(!declaredProvince)warnings.push('Provincia no indicada');
+  if(!url)warnings.push('Sin enlace individual');
+  if(status==='pendiente')warnings.push('Precio no confirmado');
+  out.push({title,start:start<from?from:start,end:end||'',
+   city:city||'',province:declaredProvince||'Andalucía · Provincia no indicada',
+   place:tidy(row.lugar_celebracion)||'',time:tidy(row.hora_inicio||raw.schedule||'').slice(0,36),
+   kind:kinds[0],kinds,description:desc,source:'Junta de Andalucía · Agenda de eventos (D1)',
+   url,missingOfficialLink:!url,missingData:warnings,
    freeType:status==='gratis'?'confirmada':'pendiente',status});
   d.classified[status]++;d.accepted++;
  }
@@ -1065,7 +1068,7 @@ function json(data,status=200){return new Response(JSON.stringify(data),{status,
 export async function onRequestGet({request,env={}}){
  const p=new URL(request.url).searchParams;const province=tidy(p.get('province')).slice(0,80),city=tidy(p.get('city')).slice(0,80);const from=p.get('from')||'',to=p.get('to')||'';
  if(!province||!/^20\d\d-\d\d-\d\d$/.test(from)||!/^20\d\d-\d\d-\d\d$/.test(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>45)return json({events:[],notice:'Elige provincia y hasta 45 días.'},400);
- const region=Object.keys(REGIONS).find(k=>REGIONS[k].split('|').some(n=>norm(n)===norm(province)));
+ const region=norm(province)==='andalucia'?'andalucia':Object.keys(REGIONS).find(k=>REGIONS[k].split('|').some(n=>norm(n)===norm(province)));
  const jobs=[...(SOURCE[region]||[])].filter(j=>!['sevilla-icas','sevilla-diputacion'].includes(j.parser)||norm(province)==='sevilla');
  if(norm(province)==='madrid')jobs.push(...SOURCE.madrid);
  if(norm(province)==='barcelona')jobs.push(...SOURCE.barcelona,...SOURCE.barcelonaMunicipios);
