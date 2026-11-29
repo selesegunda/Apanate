@@ -1,0 +1,13 @@
+{
+  "name": "apanate-importador",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recolector programado de agendas culturales para ¡Apañate!",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

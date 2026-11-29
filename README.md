@@ -1,41 +1,45 @@
-# ¡Apañate! — prototipo gratuito
+# ¡Apañate! · Recolector automático de actividades
 
-Web estática HTML + CSS + JavaScript, preparada para conectarse a Cloudflare Pages mediante GitHub. **Sin API de IA, backend ni suscripciones.**
+Repositorio privado e independiente de la web ¡Apañate!. Este Worker recopila los eventos de la agenda cultural de Castilla y León en Cloudflare D1. **No cambia el sitio web.**
 
-## Para verla en local
+## Qué hace
 
-Puedes abrir `index.html` en un navegador para una prueba rápida. Para reproducir las rutas como en producción, ejecuta en esta carpeta `python -m http.server 8000` y abre `http://localhost:8000`.
+- Consulta la API pública de la Junta de Castilla y León sin filtros de precio, provincia, municipio ni fecha.
+- Recorre la agenda por páginas de 100 registros. En cada ejecución programada procesa una página; conserva el progreso para reanudar si falla una consulta.
+- Guarda eventos y sesiones en las cuatro tablas de D1 **que ya se crearon** (`fuentes`, `eventos`, `sesiones`, `importaciones`). La tabla auxiliar `estado_recoleccion` se crea automáticamente al comenzar.
+- Actualiza registros existentes sin duplicarlos gracias a las claves de D1. Conserva todos los campos originales en JSON.
+- Cada 15 minutos comprueba si queda trabajo: después de una vuelta completa espera seis horas antes de empezar otra. Las ejecuciones de espera apenas realizan operaciones.
+- La URL pública del Worker solo permite consultar el estado (`/estado`); **no permite disparar importaciones**, editar ni consultar los datos originales.
+- No borra automáticamente registros ausentes de la API. Al mostrar planes, la futura web deberá excluir las fechas caducadas, y se podrá añadir una política de archivado.
 
-## Publicación gratuita
+## Antes de conectar el repositorio a Cloudflare
 
-1. Crea un repositorio nuevo en GitHub y sube **el contenido** de esta carpeta a la raíz del repositorio.
-2. En Cloudflare, ve a Workers & Pages → Create → Pages → Import an existing Git repository y autoriza el repositorio.
-3. Elige un proyecto estático sin framework; deja el comando de compilación vacío. Directorio de salida: `/` (raíz del proyecto, según el asistente de Cloudflare).
-4. Despliega. Recibirás una dirección `*.pages.dev`, sujeta a disponibilidad.
-5. Cada cambio confirmado en la rama conectada provocará un nuevo despliegue.
+**Falta un dato imprescindible**: el UUID de la base D1 `apanate-actividades`.
 
-Los nombres de menú pueden variar. Revisa las cuotas y condiciones vigentes de los planes gratuitos.
+1. En Cloudflare, entra en **Storage & databases → D1 → apanate-actividades**.
+2. Copia el campo **Database ID** (identificador UUID, no una contraseña).
+3. En GitHub, edita `wrangler.jsonc` y sustituye `PON_AQUI_EL_ID_DE_TU_D1` por ese identificador, sin cambiar el resto.
+4. En Cloudflare abre el Worker **existente** `apanate-importador`, entra en **Settings → Builds** (o **Connect to Git**, según tu interfaz) y selecciona el repositorio privado `apanate-importador`.
+5. Comprueba que el proyecto apunta a la rama `main`, directorio raíz `/`, y que el comando de despliegue es `npx wrangler deploy`. La configuración debe conservar `name: apanate-importador`, el vínculo D1 `DB`, y el cron.
+6. **No conectes automáticamente el despliegue hasta comprobar el ID correcto y revisar los permisos de la aplicación GitHub de Cloudflare**. Es distinto de conectar GitHub con ChatGPT.
+7. Tras la primera programación, visita la URL del Worker con `/estado` para comprobar progreso. La primera vuelta completa puede necesitar varias ejecuciones; con 573 registros, unas seis páginas (si el volumen no cambia).
 
-## Qué funciona ahora
+> Cloudflare almacena y ejecuta los registros. GitHub solo almacena el **código**, no las actividades ni las contraseñas.
 
-- Cocina: coincidencia simple de ingredientes en 7 recetas de muestra.
-- Plantas: recomendaciones de muestra según interior/exterior y cantidad de luz.
-- Películas: filtros por género y duración sobre una muestra pequeña, **sin comprobar dónde verlas**.
-- Libros: filtros por género e idioma original; **no son rankings de ventas**.
-- Dinero: cálculo de presupuesto restante.
-- Viajes: cálculo de presupuesto restante para una escapada.
+## Limitaciones reales de esta versión
 
-**Importante:** es una demostración funcional, no un servicio con catálogos completos ni recomendaciones verificadas para decisiones importantes. No publicar como contenido definitivo datos o afirmaciones de muestra.
+- Se ha validado el formato de los **573 registros descargados por el usuario**, pero todavía **no se ha podido comprobar la llamada remota desde Cloudflare**. Si la API respondiera de otra forma, se ajustará el conector sin modificar D1.
+- Usa la paginación `offset` de OpenDataSoft: ante cambios del listado durante una pasada puede omitirse un registro; las siguientes pasadas completas corrigen esa situación. Se detiene si supera el límite de paginación de seguridad.
+- El Worker no integra todavía otras comunidades ni la API pública de la web. Eso se hará después de verificar Castilla y León.
+- La ejecución programada, la conexión GitHub ↔ Cloudflare y la importación en tu cuenta **no están activadas** hasta que tú lo despliegues.
 
-## Próxima fase
+## Coste
 
-- Crear colecciones de datos con fuentes, licencias y fecha de actualización.
-- Construir páginas útiles basadas en consultas específicas y comprobables.
-- Mejorar recetas: cantidades, sustituciones, instrucciones y alérgenos.
-- Integrar clima/orientación/localidad para plantas, con criterios expertos.
-- Comprobar derechos de reutilización de datos de películas y libros.
-- Añadir analítica de privacidad adecuada y revisar requisitos legales.
-- No indexar contenido incompleto como si fuese definitivo.
-- Cuando se evalúe monetizar: dominio propio, revisión legal, AdSense y migración SEO.
+Diseñado para el nivel gratuito, sujeto a los límites vigentes de Workers y D1. No se contrata ningún servicio de pago.
 
-Consulta `docs/PROYECTO.md` para las decisiones de alcance.
+## Fuentes
+
+- Agenda JCyL: https://analisis.datosabiertos.jcyl.es/explore/dataset/eventos-de-la-agenda-cultural-categorizados-y-geolocalizados/
+- Workers Git: https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/
+- Cron: https://developers.cloudflare.com/workers/configuration/cron-triggers/
+- Recolector conectado a Cloudflare

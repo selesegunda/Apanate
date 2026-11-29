@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const src = fs.readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+const original = fs.readFileSync('/mnt/data/index 2.js', 'utf8');
+assert.ok(src.includes("'/diagnostico/andalucia/agenda-cultural'"));
+assert.ok(src.includes('readAgendaPage(fetch, provincia, page)'));
+assert.ok(src.includes('escritura_d1: false'));
+assert.ok(!src.includes('collectAgendaCultural('));
+assert.ok(src.includes('await collectAndalucia(env.DB)'));
+assert.ok(src.includes('await collectOnePage(env.DB)'));
+assert.equal(src.split('async scheduled(_controller, env, ctx) {')[1], original.split('async scheduled(_controller, env, ctx) {')[1]);
+console.log('Integración de solo lectura y cron existente conservado: correcto');
