@@ -1,0 +1,2727 @@
+{
+  "window": [
+    "2026-12-19",
+    "2026-12-26"
+  ],
+  "events": [
+    {
+      "title": "ZAMBOMBA FLAMENCA",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza Divina Pastora de Capuchinos",
+      "time": "16:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/distritos/macarena/eventos/zambomba-flamenca-macarena-2026",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/distritos/macarena/eventos/zambomba-flamenca-macarena-2026"
+        },
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-flamenca-sevilla-2026-12-20/"
+        }
+      ]
+    },
+    {
+      "title": "SIEMPRE ASÍ - El sentido de la Navidad",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Teatro Lope de Vega",
+      "time": "20:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/teatro-lope-de-vega/eventos/el-sentido-de-la-navidad-siempre-asi",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/teatro-lope-de-vega/eventos/el-sentido-de-la-navidad-siempre-asi"
+        }
+      ]
+    },
+    {
+      "title": "BRETÓN Y EL PARÍS DE SU ÉPOCA - Natalia Labourdette & Victoria Guerrero",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Espacio Turina / Sala Silvio",
+      "time": "20:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/espacio-turina/eventos/diciembre/breton-y-el-paris-de-su-epoca",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/espacio-turina/eventos/diciembre/breton-y-el-paris-de-su-epoca"
+        }
+      ]
+    },
+    {
+      "title": "EXPOSICION",
+      "start": "2026-12-10",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CENTRO CIVICO LAS SIRENAS",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/centros-civicos/las-sirenas/eventos/huele-a-navidad-en-las-sirenas",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/centros-civicos/las-sirenas/eventos/huele-a-navidad-en-las-sirenas"
+        }
+      ]
+    },
+    {
+      "title": "TALLER SALUD MENTAL",
+      "start": "2026-12-09",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CENTRO CIVICO HOGAR SAN FERNANDO",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/centros-civicos/hogar-san-fernando/eventos/taller-salud-mental",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/centros-civicos/hogar-san-fernando/eventos/taller-salud-mental"
+        }
+      ]
+    },
+    {
+      "title": "EXPOSICIÓN FOTOGRAFÍA",
+      "start": "2026-12-01",
+      "end": "2027-01-08",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CENTRO CIVICO LAS COLUMNAS",
+      "time": "10:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/la-huella-de-1929",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/la-huella-de-1929"
+        }
+      ]
+    },
+    {
+      "title": "EXPOSICION DE VITRINAS",
+      "start": "2026-12-01",
+      "end": "2027-01-08",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CENTRO CIVICO LAS COLUMNAS",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/exposicion-vitrinas-escuelas-bartri",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/exposicion-vitrinas-escuelas-bartri"
+        }
+      ]
+    },
+    {
+      "title": "SESIONES DE CUENTACUENTOS",
+      "start": "2026-11-05",
+      "end": "2027-01-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CENTRO CIVICO LAS COLUMNAS",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Ayuntamiento · Agenda",
+      "source_id": "ayuntamiento",
+      "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/sesiones-cuentacuentos-3",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Ayuntamiento · Agenda",
+          "url": "https://www.sevilla.org/centros-civicos/casa-de-las-columnas/eventos/sesiones-cuentacuentos-3"
+        }
+      ]
+    },
+    {
+      "title": "Fátima Moreno. Se relamen los ojos para creer",
+      "start": "2026-12-17",
+      "end": "2027-03-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CAAC",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "CAAC",
+      "source_id": "caac",
+      "url": "https://www.caac.es/exposicion/fatima-moreno-se-relamen-los-ojos-para-creer/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "CAAC",
+          "url": "https://www.caac.es/exposicion/fatima-moreno-se-relamen-los-ojos-para-creer/"
+        }
+      ]
+    },
+    {
+      "title": "Jerónimo Elespe. Noche y ceniza",
+      "start": "2026-11-26",
+      "end": "2027-04-25",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CAAC",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "CAAC",
+      "source_id": "caac",
+      "url": "https://www.caac.es/exposicion/jeronimo-elespe/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "CAAC",
+          "url": "https://www.caac.es/exposicion/jeronimo-elespe/"
+        }
+      ]
+    },
+    {
+      "title": "Chonín Navarro. Tejer el vacío",
+      "start": "2026-10-08",
+      "end": "2027-03-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CAAC",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "CAAC",
+      "source_id": "caac",
+      "url": "https://www.caac.es/exposicion/chonin-navarro/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "CAAC",
+          "url": "https://www.caac.es/exposicion/chonin-navarro/"
+        }
+      ]
+    },
+    {
+      "title": "La última pintura",
+      "start": "2026-06-19",
+      "end": "2027-02-28",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CAAC",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "CAAC",
+      "source_id": "caac",
+      "url": "https://www.caac.es/exposicion/la-ultima-pintura/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "CAAC",
+          "url": "https://www.caac.es/exposicion/la-ultima-pintura/"
+        }
+      ]
+    },
+    {
+      "title": "Améfrica. Conexiones diaspóricas en la Colección Jorge M. Pérez",
+      "start": "2026-02-27",
+      "end": "2027-01-10",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "CAAC",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "CAAC",
+      "source_id": "caac",
+      "url": "https://www.caac.es/exposicion/amefrica/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "CAAC",
+          "url": "https://www.caac.es/exposicion/amefrica/"
+        }
+      ]
+    },
+    {
+      "title": "Belén gigante de San Telmo",
+      "start": "2026-11-27",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "junto al Palacio de San Telmo, avenida de Roma.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Hermandad de la Sagrada Resurrección",
+      "start": "2026-11-23",
+      "end": "2027-01-10",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de Santa Marina, calle San Luis, s/n.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén hebreo de la Fundación Unicaja",
+      "start": "2026-11-26",
+      "end": "2027-01-10",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Centro Fundación Unicaja, avenida de la Palmera, 45.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Residencia Orden de San Juan de Dios",
+      "start": "2026-11-28",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Capilla de Nuestra Señora de la Paz, plaza del Salvador, 17.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Arquillo del Ayuntamiento",
+      "start": "2026-11-29",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Arquillo del Ayuntamiento, Plaza San Francisco.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Hospital de la Orden de San Juan de Dios",
+      "start": "2026-11-29",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Hospital de San Juan de Dios, avenida Eduardo Dato, 42.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Catedral de Sevilla",
+      "start": "2026-11-29",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Catedral de Sevilla.",
+      "time": "",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén monumental de la Asociación Cultural Cofrade Nuestra Señora de la Estrella Gloriosa y Santiago Apóstol",
+      "start": "2026-12-01",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Asociación Cultural Cofrade Nuestra Señora de la Estrella Gloriosa y Santiago Apóstol, calle Arcángel San Gabriel, 4 - local 1 (Triana).",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Arco de la Macarena",
+      "start": "2026-12-03",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Arco de la Macarena, calle Resolana.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Nacimiento de la Hermandad del Valle",
+      "start": "2026-12-03",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de la Anunciación, calle Laraña, 1.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de Cajasol",
+      "start": "2026-12-04",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "patio de la Fundación Cajasol, Plaza de San Francisco, 1.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        },
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén tradicional del Círculo Mercantil",
+      "start": "2026-12-04",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Círculo Mercantil de Sevilla, calle Sierpes, 65.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén napolitano en el Palacio de Altamira",
+      "start": "2026-12-04",
+      "end": "2026-12-30",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Palacio de Altamira, calle Santa María la Blanca, 1.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén solidario de la Hermandad del Cristo de la Corona de Sevilla",
+      "start": "2026-12-04",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Casa Pilatos de Sevilla, plaza de Pilatos, 1.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de Playmobil en la Fundación Valentín de Madariaga",
+      "start": "2026-12-05",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Valentín de Madariaga (antiguo pabellón de Estados Unidos), avenida de María Luisa, s/n.",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la iglesia del Señor San José",
+      "start": "2026-12-06",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia del Señor San José, calle San José, 17.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Real Cofradía Sevillana de la Nuestra Señora de la Cabeza",
+      "start": "2026-12-06",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de San Juan Bautista (vulgo de la Palma), calle Feria, 2.",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Hermandad del Santo Entierro de Sevilla",
+      "start": "2026-12-06",
+      "end": "2027-01-06",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de San Gregorio, calle Alfonso XII, 14.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Centro Comercial Torre Sevilla",
+      "start": "2026-12-08",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "lobby del Centro Comercial Torre Sevilla (galería 0), plaza Alfredo Sánchez Monteseirín, Manzana 10, 2.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén múdejar en el Palacio de los Marqueses de la Algaba",
+      "start": "2026-12-09",
+      "end": "2027-01-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Palacio de los Marqueses de la Algaba, Plaza Calderón de la Barca, s/n (detrás del Mercado de la calle Feria).",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "IV Belén de la ilusión de la Fundación MAS",
+      "start": "2026-12-09",
+      "end": "2027-01-08",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación MAS (Centro de Actividades de Objetivos de Desarrollo Sostenible), calle Torneo, 67.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén Popular Canario",
+      "start": "2026-12-09",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Cámara de Comercio de Sevilla, plaza de la Contratación, 8.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Nacimiento de la Alegría de la Fundación Caja Rural del Sur",
+      "start": "2026-12-10",
+      "end": "2027-01-02",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Caja Rural del Sur, calle Murillo, 2.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Archivo Histórico Provincial de Sevilla",
+      "start": "2026-12-10",
+      "end": "2027-01-03",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Archivo Histórico Provincial de Sevilla, calle Almirante Apodaca, 4.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén del Parlamento de Andalucía",
+      "start": "2026-12-11",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Parlamento de Andalucía (antiguo Hospital de las Cinco Llagas), calle San Juan de Ribera, s/n (entrada por la fachada principal).",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén napolitano del Santo Ángel",
+      "start": "2026-12-11",
+      "end": "2027-01-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia del Santo Ángel, calle Rioja, 23.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén de la Hermandad del Amor",
+      "start": "2026-12-14",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia del Salvador, plaza del Salvador, s/n.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén \"Luz de Belén\" del Palacio de San Telmo de San Telmo",
+      "start": "2026-12-22",
+      "end": "2026-12-30",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Palacio de San Telmo, avenida de Roma.",
+      "time": "",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén viviente de la iglesia de la Ascensión (Sevilla Este)",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de la Ascensión, calle Sendai, 3.",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén viviente de la Hermandad de los Dolores de Torreblanca",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "iglesia de San Antonio de Padua, plaza de las Acacias, s/n.",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        }
+      ]
+    },
+    {
+      "title": "Belén viviente del Colegio San José Sagrados Corazones de los Padres Blancos",
+      "start": "2026-12-25",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "polideportivo del Colegio San José SSCC de los Padres Blancos, entrada por calle Virgen de la Cinta, 23.",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "OnSevilla · Belenes",
+      "source_id": "onsevilla",
+      "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "OnSevilla · Belenes",
+          "url": "https://onsevilla.com/belenes-sevilla-navidad-2026-2027"
+        },
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba Benéfica de la Paz",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Esquina calles Porvenir y Progreso",
+      "time": "12:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-benefica-de-la-paz-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-benefica-de-la-paz-sevilla-2026-12-19/"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba de Navidad Hermandad de la Sagrada Lanzada",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza de San Martín",
+      "time": "12:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-de-navidad-hermandad-de-la-sagrada-lanzada-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-de-navidad-hermandad-de-la-sagrada-lanzada-sevilla-2026-12-19/"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba de la Hermandad de los Panaderos",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Antiguo mercado provisional de la Encarnación (patio de actividades del Colegio San Francisco de Paula) · Pl. de la Encarnación, 8",
+      "time": "13:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-de-la-hermandad-de-los-panaderos-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-de-la-hermandad-de-los-panaderos-sevilla-2026-12-19/"
+        }
+      ]
+    },
+    {
+      "title": "II Zambomba Benéfica",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Colegio San José SS.CC. · C/ Virgen de la Cinta, 23",
+      "time": "16:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/ii-zambomba-benefica-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/ii-zambomba-benefica-sevilla-2026-12-19/"
+        },
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba Hermandad de Monte-Sión",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Patio de la Casa Hermandad · C/ Feria, 29",
+      "time": "18:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-de-monte-sion-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-de-monte-sion-sevilla-2026-12-19/"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba Hermandad de la Divina Pastora Padre Pío",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza Antonio Ruiz «El Menda»",
+      "time": "18:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-de-la-divina-pastora-padre-pio-sevilla-2026-12-19/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-de-la-divina-pastora-padre-pio-sevilla-2026-12-19/"
+        }
+      ]
+    },
+    {
+      "title": "IV Zambomba Solidaria",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza del Señor de la Resurrección",
+      "time": "13:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/iv-zambomba-solidaria-sevilla-2026-12-20/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/iv-zambomba-solidaria-sevilla-2026-12-20/"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba Hermandad del Dulce Nombre de María",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza de las Cadenas",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-del-dulce-nombre-de-maria-sevilla-2026-12-20/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-hermandad-del-dulce-nombre-de-maria-sevilla-2026-12-20/"
+        }
+      ]
+    },
+    {
+      "title": "Zambomba Benéfica Hermandad de San Gonzalo",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Parroquia de San Gonzalo · Avda. Álvar Núñez, 2",
+      "time": "16:30",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Hay Zambomba",
+      "source_id": "zambombas",
+      "url": "https://hayzambomba.es/zambombas/zambomba-benefica-hermandad-de-san-gonzalo-sevilla-2026-12-26/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Hay Zambomba",
+          "url": "https://hayzambomba.es/zambombas/zambomba-benefica-hermandad-de-san-gonzalo-sevilla-2026-12-26/"
+        }
+      ]
+    },
+    {
+      "title": "Exposición Maquinaciones para un decenio (Años 70, siglo XX), de Pive Amador",
+      "start": "2026-05-19",
+      "end": "2027-01-03",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Sala Atín Aya",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/exposicion-maquinaciones-para-un-decenio-anos-70-siglo-xx-de-pive-amador",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/exposicion-maquinaciones-para-un-decenio-anos-70-siglo-xx-de-pive-amador"
+        }
+      ]
+    },
+    {
+      "title": "Exposición Jondografía, Ramón San Pablo",
+      "start": "2026-09-18",
+      "end": "2027-01-10",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Factoría Cultural",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/exposicion-jondografia-ramon-san-pablo",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/exposicion-jondografia-ramon-san-pablo"
+        }
+      ]
+    },
+    {
+      "title": "III Ruta Joaquín Turina",
+      "start": "2026-10-11",
+      "end": "2027-07-09",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Espacio Turina",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/iii-ruta-turina",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/iii-ruta-turina"
+        }
+      ]
+    },
+    {
+      "title": "Carrera de la Navidad",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "IMD",
+      "source_id": "imd",
+      "url": "https://imd.sevilla.org/eventos/carrera-de-la-navidad",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "IMD",
+          "url": "https://imd.sevilla.org/eventos/carrera-de-la-navidad"
+        }
+      ]
+    },
+    {
+      "title": "Concierto “Así canta nuestra tierra en Navidad”",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Teatro de la Maestranza",
+      "time": "20.00 h",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Peter Pan, el musical",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller familiar: “Cluedo: ¿Quién se ha llevado el trineo?”",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "11.30 y 17.30 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller de cocina familiar: “Árbol de hojaldre y chocolate”",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "12.00 y 18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Concierto de Navidad de Juventudes Musicales, a cargo de la Orquesta Andaluza de Cine",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "12.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller familiar: “Bola de nieve en movimiento”",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "11.30 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller de cocina familiar: “Pizza de Navidad”",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "12.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "La Magia de Xuxo: “La Magia de los Libros”",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "12.30 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Farruquito & Quinteto Flamenco",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "20.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Vaiana, el musical del momento",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller de cocina de adultos: “Menú de Navidad”",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Las Guerreras K-Pop en concierto",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller familiar: “Cómic de Navidad”",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "11.30 y 17.30 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Taller de cocina familiar: “Roscón de Reyes de chocolate”",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "12.00 y 18.00 h.",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "MÁS ALLÁ DE LA ILUSIÓN. HOUDINI, UN MUSICAL MÁGICO",
+      "start": "2026-12-04",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "PAJE REAL",
+      "start": "2026-12-23",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "“LOS PORTALES REALES”",
+      "start": "2026-12-04",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Cajasol",
+      "time": "",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Fundación Cajasol",
+      "source_id": "cajasol-pdf",
+      "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Fundación Cajasol",
+          "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mural de Tape Art participativo, con Juan Cris Vera",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Biblioteca Pública Provincial Infanta Elena",
+      "time": "17:30-18:30h.",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Mural de Tape Art participativo, con Juan Cris Vera",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Biblioteca Pública Provincial Infanta Elena",
+      "time": "11:00-12:00h.",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Sevilla es de álbum",
+      "start": "2026-12-16",
+      "end": "2027-01-15",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Biblioteca Pública Provincial Infanta Elena",
+      "time": "09:00-21:00h.",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Degustación de buñuelos y chocolate",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo de Artes y Costumbres Populares de Sevilla",
+      "time": "De 10:00 a 12:30 horas",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Visitas guiadas a la exposición Juan de Mesa (1583-1627)",
+      "start": "2026-12-22",
+      "end": "2027-01-02",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo de Bellas Artes de Sevilla",
+      "time": "22, 23, 29 y 30 de diciembre, a las 12 h y a las 19 h. 26 de diciembre y 2 de enero a las 11h y 19 h.",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Concierto de Navidad",
+      "start": "2026-12-21",
+      "end": "2026-12-22",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Teatro de la Maestranza",
+      "time": "17:00 y 19:00",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "junta-navidad",
+      "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/cultura/museos-arte/programacion-actividades/paginas/programacion-navidad-2026.html"
+        }
+      ]
+    },
+    {
+      "title": "Talleres Infantiles y Deportivos",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "PARQUE DE LOS PRINCIPES",
+      "time": "11:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Coronacion del Heraldo de Los Remedios",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "IGLESIA COLEGIO SANTA ANA",
+      "time": "18:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Taller Galletas Navideñas",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "PARQUE DON OTILIO",
+      "time": "18:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Taller Decoración Bolas Navideñas",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "PARQUE DON OTILIO",
+      "time": "18:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "De Mayor Quiero Ser Dentista/ Policia",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "PARQUE NUEVA TABLADA",
+      "time": "18:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Talleres de Mascaras y Antifaces",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "PARQUE NUEVA TABLADA",
+      "time": "18:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Taller de Adornos Navideños",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "C/ ASUNCION, 49",
+      "time": "11:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "Coro de Campanilleros",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "C/ ASUNCION, 49",
+      "time": "12:00 H",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Distrito Los Remedios",
+      "source_id": "distrito-los-remedios",
+      "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "extraction": "ocr",
+      "references": [
+        {
+          "source": "Distrito Los Remedios",
+          "url": "https://www.sevilla.org/distritos/los-remedios/eventos/navidad-distrito-los-remedios-2026"
+        }
+      ]
+    },
+    {
+      "title": "“Culturas del mar. Vidas en el litoral andaluz”",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Artes Y Costumbres Populares De Sevilla",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "date_precision": "mes_programado_no_fecha_exacta",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "“¿Te suena África?”",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Artes Y Costumbres Populares De Sevilla",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "date_precision": "mes_programado_no_fecha_exacta",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "“Creatividad, sostenibilidad y salud mental”",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Artes Y Costumbres Populares De Sevilla",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "date_precision": "mes_programado_no_fecha_exacta",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Escape room: “El legado del tiempo”",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Artes Y Costumbres Populares De Sevilla",
+      "time": "De martes a sábado, a las 12:00 y a las 17:00 horas. Domingos, a las 12:00 horas",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "revisar",
+      "source_reuse": "review",
+      "date_precision": "mes_programado_no_fecha_exacta",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "“La cesta que nos une. Taller de cestería”",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Artes Y Costumbres Populares De Sevilla",
+      "time": "Domingo 6, lunes 7, martes 8 y sábados 12 y 19 de diciembre. 12:30 horas",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Juan de Mesa (1583-1627)",
+      "start": "2026-11-19",
+      "end": "2027-03-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Bellas Artes De Sevilla",
+      "time": "Del 19 de noviembre de 2026 al 7 de marzo de 2027",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Conferencia: Mirar un cuadro",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Museo De Bellas Artes De Sevilla",
+      "time": "Domingo 20 de diciembre, a las 12:00 horas. Sala XIII",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Museos y bibliotecas de la Junta",
+      "source_id": "museos-dic",
+      "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Museos y bibliotecas de la Junta",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/Programaci%C3%B3n_Diciembre_2026_Museos_y_Conjuntos_def.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Feria de la artesanía de Navidad",
+      "start": "2026-12-05",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Jardines de Cristina",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "XXXII Feria del Belén",
+      "start": "2026-11-08",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Entre la Catedral y el Archivo de Indias.",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Setalandia, una Navidad de cuento",
+      "start": "2026-11-27",
+      "end": "2027-01-03",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza central de Las Setas de Sevilla",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mercado de Navidad Alameda de Hércules",
+      "start": "2026-12-05",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Alameda de Hércules",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mercado de Navidad Pza. de La Magdalena",
+      "start": "2026-12-05",
+      "end": "2027-01-05",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Plaza de la Magdalena",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "XV Feria de Productos locales “Sabores de Navidad”",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Patio de la Diputación",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Mercado Navideño de Nervión",
+      "start": "2026-12-02",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Avenida Luis de Morales",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "turismo",
+      "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/wp-content/uploads/2026/12/ES_NAVIDAD.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Local Gallery",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Parque del Alamillo, Quiosco El Naranjal",
+      "time": "11:00, 18:00",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Agenda Junta · Parque del Alamillo",
+      "source_id": "alamillo-gallery",
+      "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20261214_ALAMILLO_LOCAL_GALLERY.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Agenda Junta · Parque del Alamillo",
+          "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20261214_ALAMILLO_LOCAL_GALLERY.html"
+        }
+      ]
+    },
+    {
+      "title": "Recaudadores Reales",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Parque del Alamillo, Salón de Actos",
+      "time": "13:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Agenda Junta · Parque del Alamillo",
+      "source_id": "alamillo-reales",
+      "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20261214_ALAMILLO_RECAUDADORES_REALES.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Agenda Junta · Parque del Alamillo",
+          "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20261214_ALAMILLO_RECAUDADORES_REALES.html"
+        }
+      ]
+    },
+    {
+      "title": "Taller de observación de aves",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Parque del Alamillo, Observatorio de aves",
+      "time": "10:00, 11:30, 13:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Agenda Junta · Parque del Alamillo",
+      "source_id": "alamillo-aves",
+      "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20251214_ALAMILLO_TALLER_OBSERVA_AVES.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Agenda Junta · Parque del Alamillo",
+          "url": "https://www.juntadeandalucia.es/avra/opencms/parque-alamillo/contenido/noticias/2026/20251214_ALAMILLO_TALLER_OBSERVA_AVES.html"
+        }
+      ]
+    },
+    {
+      "title": "Recoveco Market- Ruta Artesanas locales",
+      "start": "2026-12-19",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Ruta Artesana del barrio de San Julián · Sevilla",
+      "time": "de 11:00 a 20:00 h.",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Mercadillos navideños",
+      "source_id": "recoveco",
+      "url": "https://visitasevilla.es/evento/recoveco-market-ruta-artesanas-locales/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Mercadillos navideños",
+          "url": "https://visitasevilla.es/evento/recoveco-market-ruta-artesanas-locales/"
+        }
+      ]
+    },
+    {
+      "title": "Exposición \"Tres sevillanos: Machado, Moreno Galván y Cortijo\" y \"Gabinete de maravillas\"",
+      "start": "2026-12-02",
+      "end": "2027-01-24",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Casa de la Provincia",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diputación y Casa de la Provincia",
+      "source_id": "casa-tres",
+      "url": "https://casadelaprovincia.es/actividades/detalle/index.html?idactividad=8327",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Diputación y Casa de la Provincia",
+          "url": "https://casadelaprovincia.es/actividades/detalle/index.html?idactividad=8327"
+        }
+      ]
+    },
+    {
+      "title": "Exposición \"La Imprenta de San Eloy. Pinturas de Joaquín Sáenz\"",
+      "start": "2024-01-01",
+      "end": "2026-12-31",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Casa de la Provincia",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diputación y Casa de la Provincia",
+      "source_id": "casa-imprenta",
+      "url": "https://casadelaprovincia.es/actividades/detalle/index.html?idactividad=5095",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "Diputación y Casa de la Provincia",
+          "url": "https://casadelaprovincia.es/actividades/detalle/index.html?idactividad=5095"
+        }
+      ]
+    },
+    {
+      "title": "KINPAKU. Naturaleza, poder e imaginación en el arte japonés_20 octubre",
+      "start": "2026-10-19",
+      "end": "2027-01-09",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Espacio Santa Clara",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/kinpaku-naturaleza-poder-e-imaginacion-en-el-arte-japones",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/kinpaku-naturaleza-poder-e-imaginacion-en-el-arte-japones"
+        }
+      ]
+    },
+    {
+      "title": "Exposición Deconstrucción de un botijo mudéjar, Escuela de Arte de Sevilla",
+      "start": "2026-10-21",
+      "end": "2027-01-11",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Centro Cerámica Triana",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/exposicion-deconstruccion-de-un-botijo-mudejar-escuela-de-arte-de-sevilla",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/exposicion-deconstruccion-de-un-botijo-mudejar-escuela-de-arte-de-sevilla"
+        }
+      ]
+    },
+    {
+      "title": "Espacio de recuerdo a Manolo Cuervo",
+      "start": "2026-11-25",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Santa Clara",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/espacio-de-recuerdo-a-manolo-cuervo",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/espacio-de-recuerdo-a-manolo-cuervo"
+        }
+      ]
+    },
+    {
+      "title": "Exposición II Premio Internacional de Pintura Ciudad de Sevilla: exposición de obras finalistas",
+      "start": "2026-12-03",
+      "end": "2027-03-07",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/exposicion-ii-premio-internacional-de-pintura-ciudad-de-sevilla-exposicion-de-obras-finalistas",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/exposicion-ii-premio-internacional-de-pintura-ciudad-de-sevilla-exposicion-de-obras-finalistas"
+        }
+      ]
+    },
+    {
+      "title": "Casa Cernuda: Ecos de Ocnos",
+      "start": "2026-12-17",
+      "end": "2027-01-10",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/casa-cernuda-ecos-de-ocnos",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/casa-cernuda-ecos-de-ocnos"
+        }
+      ]
+    },
+    {
+      "title": "Navigalia: El tiempo es un regalo",
+      "start": "2026-12-18",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Muelle de la Sal",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/navigalia-el-tiempo-es-un-regalo-1",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/navigalia-el-tiempo-es-un-regalo-1"
+        }
+      ]
+    },
+    {
+      "title": "El cinturón de Venus, de Ángela Mena",
+      "start": "2026-12-19",
+      "end": "2027-04-11",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Real Fábrica de Artillería Exposición El cinturón de Venus, de Ángela Mena",
+      "time": "",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "ICAS",
+      "source_id": "icas",
+      "url": "https://icas.sevilla.org/agenda/el-cinturon-de-venus-de-angela-mena",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "references": [
+        {
+          "source": "ICAS",
+          "url": "https://icas.sevilla.org/agenda/el-cinturon-de-venus-de-angela-mena"
+        }
+      ]
+    },
+    {
+      "title": "Mercado de la Asociación Artesanal Las Mariquitas",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Centro comercial Al Este Plaza",
+      "time": "10:00–20:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.diariodesevilla.es/vivirensevilla/actividades-programacion-navidad-centros-comerciales-sevilla_0_2008741579.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.diariodesevilla.es/vivirensevilla/actividades-programacion-navidad-centros-comerciales-sevilla_0_2008741579.html"
+        }
+      ]
+    },
+    {
+      "title": "Visita de Papá Noel",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Centro comercial Al Este Plaza",
+      "time": "16:00–19:00",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.diariodesevilla.es/vivirensevilla/actividades-programacion-navidad-centros-comerciales-sevilla_0_2008741579.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.diariodesevilla.es/vivirensevilla/actividades-programacion-navidad-centros-comerciales-sevilla_0_2008741579.html"
+        }
+      ]
+    },
+    {
+      "title": "V Zambomba de La Panocha",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "La Panocha, pasaje Rosario–Muñoz Olivé",
+      "time": "16:30",
+      "status": "gratis",
+      "freeType": "confirmada",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.diariodesevilla.es/vivirensevilla/zambomba-panocha-cafeteria-sevilla-2026_0_2008751697.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.diariodesevilla.es/vivirensevilla/zambomba-panocha-cafeteria-sevilla-2026_0_2008751697.html"
+        }
+      ]
+    },
+    {
+      "title": "Oratorio de Navidad de Bach",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Catedral de Sevilla",
+      "time": "20:30",
+      "status": "condicional",
+      "freeType": "condicional",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.catedraldesevilla.es/la-catedral-de-sevilla-acogera-una-seleccion-del-oratorio-de-navidad-de-bach-y-un-concierto-solidario-con-placido-domingo/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.catedraldesevilla.es/la-catedral-de-sevilla-acogera-una-seleccion-del-oratorio-de-navidad-de-bach-y-un-concierto-solidario-con-placido-domingo/"
+        }
+      ]
+    },
+    {
+      "title": "Fiesta K-Pop de Playmonavidad",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "Fundación Valentín de Madariaga",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.diariodesevilla.es/vivirensevilla/viaje-mundo-playmobil-disfrutar-navidad-pequenos_0_2008665734.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.diariodesevilla.es/vivirensevilla/viaje-mundo-playmobil-disfrutar-navidad-pequenos_0_2008665734.html"
+        }
+      ]
+    },
+    {
+      "title": "Un tal Quijote",
+      "start": "2026-12-18",
+      "end": "2026-12-20",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "La Fundición",
+      "time": "",
+      "status": "pendiente",
+      "freeType": "pendiente",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://fundiciondesevilla.es/programacion/",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://fundiciondesevilla.es/programacion/"
+        }
+      ]
+    },
+    {
+      "title": "Bus de la Ilusión",
+      "start": "2026-12-19",
+      "end": "2027-01-04",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "place": "City Sightseeing Sevilla",
+      "time": "",
+      "status": "pago",
+      "freeType": "pendiente",
+      "source": "Diario de Sevilla",
+      "source_id": "Diario de Sevilla",
+      "url": "https://www.diariodesevilla.es/vivirensevilla/city-sightseeing-sevilla-amplia-bus_0_2008742965.html",
+      "availability": "no_verificada",
+      "source_reuse": "review",
+      "extraction": "manual_verified",
+      "references": [
+        {
+          "source": "Diario de Sevilla",
+          "url": "https://www.diariodesevilla.es/vivirensevilla/city-sightseeing-sevilla-amplia-bus_0_2008742965.html"
+        }
+      ]
+    }
+  ]
+}

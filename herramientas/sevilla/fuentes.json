@@ -1,0 +1,416 @@
+[
+  {
+    "id": "ayuntamiento",
+    "name": "Ayuntamiento · Agenda",
+    "url": "https://www.sevilla.org/ayuntamiento/alcaldia/comunicacion/calendario/agenda-actividades/@@event_listing_ical?mode=future",
+    "parser": "ical",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "icas",
+    "name": "ICAS",
+    "url": "https://icas.sevilla.org/agenda",
+    "parser": "plone",
+    "links": "/agenda/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "imd",
+    "name": "IMD",
+    "url": "https://imd.sevilla.org/eventos/aggregator",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "diputacion",
+    "name": "Diputación",
+    "url": "https://www.dipusevilla.es/agenda-de-la-provincia/",
+    "parser": "discover",
+    "links": "/agenda-de-la-provincia/",
+    "reuse": "review"
+  },
+  {
+    "id": "casa-provincia",
+    "name": "Casa de la Provincia",
+    "url": "https://casadelaprovincia.es/actividades/siguientes/",
+    "parser": "casa",
+    "links": "/actividades/detalle/",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "junta",
+    "name": "Agenda Cultural de Andalucía",
+    "url": "https://www.juntadeandalucia.es/aaiicc/agendaculturaldeandalucia/",
+    "parser": "discover",
+    "links": "/evento/",
+    "reuse": "review"
+  },
+  {
+    "id": "museos-junta",
+    "name": "Museos · Junta",
+    "url": "https://www.museosdeandalucia.es/web/museodeartesycostumbrespopularesdesevilla",
+    "parser": "discover",
+    "links": "actividad|exposici|agenda",
+    "reuse": "review"
+  },
+  {
+    "id": "caac",
+    "name": "CAAC",
+    "url": "https://www.caac.es/exposiciones-actuales/",
+    "parser": "caac",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "bibliotecas",
+    "name": "Red Municipal de Bibliotecas",
+    "url": "https://rmbs.es/nuestras-bibliotecas/",
+    "parser": "discover",
+    "links": "evento|agenda|biblioteca",
+    "note": "Calendario dinámico; no se intenta evadir autenticación.",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "cicus",
+    "name": "Universidad de Sevilla · CICUS",
+    "url": "https://cicus.us.es/agenda/",
+    "parser": "discover",
+    "links": "/evento[s]?/|/exposici|/actividad",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "upo",
+    "name": "Universidad Pablo de Olavide",
+    "url": "https://www.upo.es/portal/impe/web/portada",
+    "parser": "discover",
+    "links": "agenda|evento",
+    "reuse": "review"
+  },
+  {
+    "id": "onsevilla",
+    "name": "OnSevilla · Belenes",
+    "url": "https://onsevilla.com/belenes-sevilla-navidad-{year}-{next_year}",
+    "parser": "belen",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "onsevilla-agenda",
+    "name": "OnSevilla · Agenda",
+    "url": "https://onsevilla.com/agenda-de-sevilla",
+    "parser": "discover",
+    "links": "sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "zambombas",
+    "name": "Hay Zambomba",
+    "url": "https://hayzambomba.es/agenda/sevilla/",
+    "parser": "zambomba",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "cajasol",
+    "name": "Fundación Cajasol",
+    "url": "https://fundacioncajasol.com/",
+    "parser": "cajasol",
+    "city": "Sevilla",
+    "reuse": "review",
+    "links": "/evento/[^/]+/?$"
+  },
+  {
+    "id": "cajasol-pdf",
+    "name": "Fundación Cajasol · Programas",
+    "url": "https://fundacioncajasol.com/wp-content/uploads/Gozos-26-Sevilla-Programacion-Digital.pdf",
+    "parser": "pdf",
+    "links": "\\.pdf$|gozos",
+    "reuse": "review",
+    "note": "URL de edición 2026; sustituir por enlace de programación vigente cuando cambie el año.",
+    "only_year": "2026"
+  },
+  {
+    "id": "turismo",
+    "name": "Visit Sevilla · Navidad",
+    "url": "https://visitasevilla.es/wp-content/uploads/{year}/12/ES_NAVIDAD.pdf",
+    "parser": "pdf",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "caixaforum",
+    "name": "CaixaForum Sevilla",
+    "url": "https://caixaforum.org/es/sevilla/",
+    "parser": "discover",
+    "links": "/p/|/exposicion|/actividad|/taller|/programacion",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "alcazar",
+    "name": "Real Alcázar",
+    "url": "https://www.alcazarsevilla.org/",
+    "parser": "discover",
+    "links": "navidad|agenda|concierto|actividad",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "catedral",
+    "name": "Catedral de Sevilla",
+    "url": "https://www.catedraldesevilla.es/actos/",
+    "parser": "discover",
+    "links": "/actos/[^/]+/?$",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "diario",
+    "name": "Diario de Sevilla · Vivir",
+    "url": "https://www.diariodesevilla.es/vivirensevilla/",
+    "parser": "press",
+    "links": "/vivirensevilla/.*\\.html$",
+    "reuse": "review",
+    "disabled": "Reserva expresa de minería del editor; usar RSS de descubrimiento y organizadores"
+  },
+  {
+    "id": "diario-rss",
+    "name": "Diario de Sevilla · RSS",
+    "url": "https://www.diariodesevilla.es/rss/category/section/132076/",
+    "parser": "rss",
+    "links": "rss|feed|\\.xml",
+    "reuse": "review"
+  },
+  {
+    "id": "abc",
+    "name": "ABC Sevilla",
+    "url": "https://sevilla.abc.es/",
+    "parser": "discover",
+    "links": "agenda|navidad|planes",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)",
+    "reuse": "review"
+  },
+  {
+    "id": "abc-solidaria",
+    "name": "ABC Sevilla Solidaria",
+    "url": "https://sevillasolidaria.sevilla.abc.es/noticias/",
+    "parser": "press-links",
+    "links": "/noticias/[^/]+/?$",
+    "reuse": "review"
+  },
+  {
+    "id": "arcos",
+    "name": "Centro Comercial Los Arcos",
+    "url": "https://cclosarcos.com/noticias/",
+    "parser": "discover",
+    "links": "/noticias/[^/]+/?$",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "torre",
+    "name": "Centro Comercial Torre Sevilla",
+    "url": "https://www.cctorresevilla.com/",
+    "parser": "discover",
+    "links": "navidad|agenda|evento",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "lagoh",
+    "name": "Centro Comercial Lagoh",
+    "url": "https://www.lagoh.es/",
+    "parser": "discover",
+    "links": "navidad|agenda|evento",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "al-este",
+    "name": "Centro Comercial Al Este Plaza",
+    "url": "https://alesteplaza.es/actividades/",
+    "parser": "discover",
+    "links": "navidad|agenda|evento",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "centros-civicos",
+    "name": "Centros cívicos municipales",
+    "url": "https://www.sevilla.org/centros-civicos/",
+    "parser": "discover",
+    "links": "centro|programaci|\\.pdf",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "distrito-casco-antiguo",
+    "name": "Distrito casco-antiguo",
+    "url": "https://www.sevilla.org/distritos/casco-antiguo/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-cerro-amate",
+    "name": "Distrito cerro-amate",
+    "url": "https://www.sevilla.org/distritos/cerro-amate/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-bellavista-la-palmera",
+    "name": "Distrito bellavista-la-palmera",
+    "url": "https://www.sevilla.org/distritos/bellavista-la-palmera/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "distrito-este-alcosa-torreblanca",
+    "name": "Distrito este-alcosa-torreblanca",
+    "url": "https://www.sevilla.org/distritos/este-alcosa-torreblanca/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review",
+    "disabled": "No reintentar: fallo/bloqueo en auditoría (según instrucción del usuario)"
+  },
+  {
+    "id": "distrito-los-remedios",
+    "name": "Distrito los-remedios",
+    "url": "https://www.sevilla.org/distritos/los-remedios/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-macarena",
+    "name": "Distrito macarena",
+    "url": "https://www.sevilla.org/distritos/macarena/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-nervion",
+    "name": "Distrito nervion",
+    "url": "https://www.sevilla.org/distritos/nervion/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-norte",
+    "name": "Distrito norte",
+    "url": "https://www.sevilla.org/distritos/norte/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-san-pablo-santa-justa",
+    "name": "Distrito san-pablo-santa-justa",
+    "url": "https://www.sevilla.org/distritos/san-pablo-santa-justa/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-sur",
+    "name": "Distrito sur",
+    "url": "https://www.sevilla.org/distritos/sur/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "distrito-triana",
+    "name": "Distrito triana",
+    "url": "https://www.sevilla.org/distritos/triana/eventos",
+    "parser": "plone",
+    "links": "/eventos/[^/]+$",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "bibliotecas-agenda",
+    "name": "Red Municipal de Bibliotecas · agenda",
+    "url": "https://rmbs.es/agenda-cultural-y-social/",
+    "parser": "discover",
+    "links": "evento|agenda|biblioteca",
+    "reuse": "review",
+    "city": "Sevilla"
+  },
+  {
+    "id": "casa-eventos",
+    "name": "Casa de la Provincia · Eventos",
+    "url": "https://casadelaprovincia.es/actividades/eventos/",
+    "parser": "casa",
+    "links": "/actividades/detalle/",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "fundicion",
+    "name": "La Fundición Teatro",
+    "url": "https://fundiciondesevilla.es/programacion/",
+    "parser": "discover",
+    "links": "/evento|/espectaculo|/programacion/",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "fundacion-madariaga",
+    "name": "Fundación Valentín de Madariaga",
+    "url": "https://www.fundacionvmo.com/",
+    "parser": "discover",
+    "links": "/portfolio_page/",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "visit-sevilla-eventos",
+    "name": "Visit Sevilla · Eventos",
+    "url": "https://visitasevilla.es/ahora-en-sevilla/",
+    "parser": "discover",
+    "links": "/evento/",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "museo-bellas-artes",
+    "name": "Museo de Bellas Artes",
+    "url": "https://www.museosdeandalucia.es/web/museodebellasartesdesevilla",
+    "parser": "discover",
+    "links": "actividad|exposici|agenda",
+    "city": "Sevilla",
+    "reuse": "review"
+  },
+  {
+    "id": "city-sightseeing",
+    "name": "City Sightseeing Cares",
+    "url": "https://city-sightseeing.com/cares/es/",
+    "parser": "discover",
+    "links": "/cares/es/[^/]+/",
+    "reuse": "review"
+  }
+]

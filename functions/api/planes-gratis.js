@@ -1065,11 +1065,38 @@ async function readMunicipalBarcelona(job,from,to){
  return readDibaMunicipal(job,from,to);
 }
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age=180, s-maxage=600','x-content-type-options':'nosniff'}})}
+// Snapshot externo de captación. Activación explícita: no sustituye D1 ni las fuentes existentes.
+export async function readSevillaSnapshot(assets,request,from,to,d){
+ if(!assets||typeof assets.fetch!=='function')throw Error('Falta el binding ASSETS');
+ const url=new URL('/planes-gratis/datos-sevilla.json',request.url);
+ const res=await assets.fetch(new Request(url));
+ if(!res.ok)throw Error('No hay snapshot Sevilla aprobado: HTTP '+res.status);
+ const doc=await res.json();
+ const validDate=v=>typeof v==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+ if(doc.version!==1||!Array.isArray(doc.events)||!Array.isArray(doc.window)||!doc.window.every(validDate))throw Error('Snapshot Sevilla inválido');
+ const age=Date.now()-Date.parse(doc.generated);
+ if(!Number.isFinite(age)||age< -300000||age>72*3600000)throw Error('Snapshot Sevilla caducado o sin fecha válida');
+ d.received=doc.events.length;d.sourceFormat='JSON';d.endpoint=url.pathname;
+ d.paginationPartial=doc.window[0]>from||doc.window[1]<to;
+ const events=[];
+ for(const raw of doc.events){
+  const title=tidy(raw.title),city=tidy(raw.city),link=secureLink(raw.url),start=raw.start,end=raw.end||start,status=raw.status;
+  if(raw.source_reuse!=='approved'||raw.availability==='revisar'||!title||!link||norm(city)!=='sevilla'||norm(raw.province)!=='sevilla'||!validDate(start)||!validDate(end)||end<start||!['gratis','condicional','pendiente','pago'].includes(status))continue;
+  if(start>to||end<from){d.outOfRange++;continue;}
+  const place=tidy(raw.place),source=tidy(raw.source),kinds=kindsFor(title,'','cultura');
+  events.push({title,start,end,city:'Sevilla',province:'Sevilla',place,time:tidy(raw.time),kind:kinds[0],kinds,status,
+   freeType:status==='gratis'?'confirmada':status==='condicional'?'condicional':'pendiente',
+   source,url:link,description:'Actividad captada de la fuente indicada. Consulta posibles cambios, horarios e inscripción.'});
+  d.accepted++;d.classified[status]++;
+ }
+ return events;
+}
 export async function onRequestGet({request,env={}}){
  const p=new URL(request.url).searchParams;const province=tidy(p.get('province')).slice(0,80),city=tidy(p.get('city')).slice(0,80);const from=p.get('from')||'',to=p.get('to')||'';
  if(!province||!/^20\d\d-\d\d-\d\d$/.test(from)||!/^20\d\d-\d\d-\d\d$/.test(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>45)return json({events:[],notice:'Elige provincia y hasta 45 días.'},400);
  const region=norm(province)==='andalucia'?'andalucia':Object.keys(REGIONS).find(k=>REGIONS[k].split('|').some(n=>norm(n)===norm(province)));
  const jobs=[...(SOURCE[region]||[])].filter(j=>!['sevilla-icas','sevilla-diputacion'].includes(j.parser)||norm(province)==='sevilla');
+ if(norm(province)==='sevilla'&&env.SEVILLA_SNAPSHOT_ENABLED==='1')jobs.push({name:'Sevilla · Captación programada',parser:'sevilla-snapshot'});
  if(norm(province)==='madrid')jobs.push(...SOURCE.madrid);
  if(norm(province)==='barcelona')jobs.push(...SOURCE.barcelona,...SOURCE.barcelonaMunicipios);
  if(norm(province)==='zaragoza')jobs.push(...SOURCE.zaragoza);
@@ -1079,6 +1106,10 @@ export async function onRequestGet({request,env={}}){
  const settled=await Promise.all(jobs.map(async j=>{
    const diagnostic={received:0,missingTitle:0,missingDate:0,outOfRange:0,missingPlace:0,wrongProvince:0,missingLink:0,accepted:0,classified:{gratis:0,condicional:0,pendiente:0,pago:0}};
    try{
+    if(j.parser==='sevilla-snapshot'){
+      const events=await readSevillaSnapshot(env.ASSETS,request,from,to,diagnostic);
+      return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
+    }
     if(j.parser==='cyl-d1'){
       diagnostic.sourceFormat='D1';diagnostic.endpoint='D1:apanate-actividades';
       diagnostic.bindingPresent=!!(env.ACTIVIDADES_DB&&typeof env.ACTIVIDADES_DB.prepare==='function');
