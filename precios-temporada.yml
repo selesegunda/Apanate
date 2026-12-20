@@ -1,0 +1,36 @@
+name: Apáñate · Precios de temporada
+on:
+  schedule:
+    - cron: '45 7 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: precios-temporada
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m unittest discover -s herramientas/precios -p test_actualizar.py
+      - run: python herramientas/precios/actualizar.py
+      - name: Guardar exclusivamente los indicadores
+        run: |
+          git add de-temporada/indicadores-precios.json
+          if git diff --cached --quiet; then
+            echo "Sin novedades en los datos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar indicadores de precios de temporada"
+          git pull --rebase origin main
+          git push origin HEAD:main

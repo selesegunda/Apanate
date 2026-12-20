@@ -1,41 +1,16 @@
-# ¡Apañate! — prototipo gratuito
+# Precios de temporada
+Fuente de cotizaciones: bloque «PRECIOS MERCASA» del [cuadro estadístico del Ministerio de Agricultura](https://www.mapa.gob.es/es/alimentacion/temas/observatorio-cadena/cadenas-valor/sistema-de-precios-om), publicado en el catálogo Datos.gob.es. Se reutilizan resultados derivados y se conservan atribución, URL y metadatos de fecha; [condiciones de reutilización](https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal). No se descarga automáticamente contenido de la web de Mercasa ni se replica el XLSX o importes en el repositorio. La disponibilidad nominal de una serie no implica que todas sus semanas tengan precio.
 
-Web estática HTML + CSS + JavaScript, preparada para conectarse a Cloudflare Pages mediante GitHub. **Sin API de IA, backend ni suscripciones.**
+El fichero JSON es la memoria pública de indicadores calculados. El libro oficial ya incorpora el histórico, por lo que se descarga **una sola vez cada miércoles** (también se permite ejecución manual), y se conserva la última memoria en caso de fallo. No hay peticiones a Mercasa/MAPA por cada visita. No se requiere D1, otra API ni secretos nuevos. El workflow guarda únicamente el JSON si cambia. Es necesario permitir escritura de contenidos al token de Actions según las reglas del repositorio y comprobar que el commit automático dispara Cloudflare Pages; no se ha probado en producción. Si no puede publicar el commit, la ejecución fallará y la web conservará la versión anterior.
 
-## Para verla en local
+- 20 correspondencias explícitas de 77 alimentos. Las variedades/tallas se muestran como referencia, sin sustituir el resto por especies distintas.
+- Sólo se muestran indicadores en el listado del mes actual, para los alimentos en temporada. Otros meses y el calendario anual siguen funcionando como antes.
+- No se muestran importes, ni siquiera en el JSON: posición relativa de 0 a 100 y tendencia, fecha, referencia y número de observaciones.
+- Ventana móvil de 12 meses hasta la última semana de cada serie; para la barra se exigen al menos 40 cotizaciones y una observación cerca del inicio (28 días). Extremos sobre observaciones disponibles, no sobre precios ausentes.
+- Subiendo desde +10%, bajando desde -10%; estable si la variación absoluta es inferior al 10%. Si falta la semana inmediatamente anterior no hay tendencia.
+- Si todas las cotizaciones son iguales se dibuja el indicador en el centro y se indica que no hay variación en el periodo.
+- Si han pasado más de 21 días desde el cierre de la semana o la serie no alcanza la última semana publicada del fichero, el dato se señala como histórico, sin presentarlo como precio actual. Sin cotización no se inventa una barra.
+- La carga inicial, realizada el 20/12/2026, contiene 20 series con última semana cerrada el 08/11/2026; el libro tiene metadato de modificación del 09/12/2026. Esto NO acredita que Mercasa no publique datos más recientes en otros apartados. La demora visible es de la fuente nacional descargable.
+- El aviso legal de Mercasa exige autorización para almacenamiento/redistribución de su web. No se utiliza scraping de esa web; se usan estadísticas públicas difundidas por el MAPA, con atribución y sólo resultados derivados. Si se amplía al portal directo, confirmar autorización primero.
 
-Puedes abrir `index.html` en un navegador para una prueba rápida. Para reproducir las rutas como en producción, ejecuta en esta carpeta `python -m http.server 8000` y abre `http://localhost:8000`.
-
-## Publicación gratuita
-
-1. Crea un repositorio nuevo en GitHub y sube **el contenido** de esta carpeta a la raíz del repositorio.
-2. En Cloudflare, ve a Workers & Pages → Create → Pages → Import an existing Git repository y autoriza el repositorio.
-3. Elige un proyecto estático sin framework; deja el comando de compilación vacío. Directorio de salida: `/` (raíz del proyecto, según el asistente de Cloudflare).
-4. Despliega. Recibirás una dirección `*.pages.dev`, sujeta a disponibilidad.
-5. Cada cambio confirmado en la rama conectada provocará un nuevo despliegue.
-
-Los nombres de menú pueden variar. Revisa las cuotas y condiciones vigentes de los planes gratuitos.
-
-## Qué funciona ahora
-
-- Cocina: coincidencia simple de ingredientes en 7 recetas de muestra.
-- Plantas: recomendaciones de muestra según interior/exterior y cantidad de luz.
-- Películas: filtros por género y duración sobre una muestra pequeña, **sin comprobar dónde verlas**.
-- Libros: filtros por género e idioma original; **no son rankings de ventas**.
-- Dinero: cálculo de presupuesto restante.
-- Viajes: cálculo de presupuesto restante para una escapada.
-
-**Importante:** es una demostración funcional, no un servicio con catálogos completos ni recomendaciones verificadas para decisiones importantes. No publicar como contenido definitivo datos o afirmaciones de muestra.
-
-## Próxima fase
-
-- Crear colecciones de datos con fuentes, licencias y fecha de actualización.
-- Construir páginas útiles basadas en consultas específicas y comprobables.
-- Mejorar recetas: cantidades, sustituciones, instrucciones y alérgenos.
-- Integrar clima/orientación/localidad para plantas, con criterios expertos.
-- Comprobar derechos de reutilización de datos de películas y libros.
-- Añadir analítica de privacidad adecuada y revisar requisitos legales.
-- No indexar contenido incompleto como si fuese definitivo.
-- Cuando se evalúe monetizar: dominio propio, revisión legal, AdSense y migración SEO.
-
-Consulta `docs/PROYECTO.md` para las decisiones de alcance.
+Prueba sin red: `python herramientas/precios/actualizar.py --input /ruta/cuadro-de-precios-semanales.xlsx --output /ruta/indicadores.json`. Pruebas unitarias: `cd herramientas/precios && python -m unittest -v test_actualizar`.

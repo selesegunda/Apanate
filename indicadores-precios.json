@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "source": "MERCASA · MAPA",
+  "sourceUrl": "https://www.mapa.gob.es/es/alimentacion/temas/observatorio-cadena/cadenas-valor/sistema-de-precios-om",
+  "downloadUrl": "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/servicios/observatorio-de-precios-de-los-alimentos/sistema-de-informacion-de-precios-origen---destino/cuadro-de-precios-semanales.xlsx",
+  "reuseConditions": "https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal",
+  "workbookModified": "2026-12-09T11:55:57",
+  "latestWeekEnding": "2026-11-08",
+  "items": {
+    "frutas-13": {
+      "reference": "Limón",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 32.44,
+      "level": "low",
+      "currentSeries": true
+    },
+    "frutas-14": {
+      "reference": "Clementina",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "down",
+      "position": 8.3,
+      "level": "very-low",
+      "currentSeries": true
+    },
+    "frutas-16": {
+      "reference": "Manzana golden",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 100.0,
+      "level": "maximum",
+      "currentSeries": true
+    },
+    "frutas-20": {
+      "reference": "Naranja tipo Navel",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 35.95,
+      "level": "low",
+      "currentSeries": true
+    },
+    "frutas-24": {
+      "reference": "Pera de agua o blanquilla",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 78.6,
+      "level": "high",
+      "currentSeries": true
+    },
+    "frutas-25": {
+      "reference": "Plátano",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 84.65,
+      "level": "very-high",
+      "currentSeries": true
+    },
+    "hortalizas-1": {
+      "reference": "Acelga",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 61.85,
+      "level": "high",
+      "currentSeries": true
+    },
+    "hortalizas-7": {
+      "reference": "Calabacín",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 12.8,
+      "level": "very-low",
+      "currentSeries": true
+    },
+    "hortalizas-10": {
+      "reference": "Cebolla",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 98.75,
+      "level": "very-high",
+      "currentSeries": true
+    },
+    "hortalizas-19": {
+      "reference": "Judía verde plana",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "down",
+      "position": 46.94,
+      "level": "middle",
+      "currentSeries": true
+    },
+    "hortalizas-20": {
+      "reference": "Lechuga Romana",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 38.43,
+      "level": "low",
+      "currentSeries": true
+    },
+    "hortalizas-23": {
+      "reference": "Pimiento verde",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 52.91,
+      "level": "middle",
+      "currentSeries": true
+    },
+    "hortalizas-28": {
+      "reference": "Tomate redondo liso",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 67.21,
+      "level": "high",
+      "currentSeries": true
+    },
+    "hortalizas-29": {
+      "reference": "Zanahoria",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 28.83,
+      "level": "low",
+      "currentSeries": true
+    },
+    "pescados-1": {
+      "reference": "Caballa",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 50.62,
+      "level": "middle",
+      "currentSeries": true
+    },
+    "pescados-3": {
+      "reference": "Trucha",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 87.78,
+      "level": "very-high",
+      "currentSeries": true
+    },
+    "pescados-4": {
+      "reference": "Sardinas",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 28.84,
+      "level": "low",
+      "currentSeries": true
+    },
+    "pescados-6": {
+      "reference": "Jurel",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 59.14,
+      "level": "middle",
+      "currentSeries": true
+    },
+    "pescados-11": {
+      "reference": "Merluza 2,5 a 5 kg. G.S.",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "up",
+      "position": 66.42,
+      "level": "high",
+      "currentSeries": true
+    },
+    "pescados-16": {
+      "reference": "Mejillón",
+      "date": "2026-11-08",
+      "windowStart": "2025-11-08",
+      "observations": 53,
+      "trend": "stable",
+      "position": 68.34,
+      "level": "high",
+      "currentSeries": true
+    }
+  }
+}
