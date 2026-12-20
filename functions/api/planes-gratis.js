@@ -1091,8 +1091,11 @@ export async function readSevillaSnapshot(assets,request,from,to,d){
  }
  return events;
 }
-// Captación semanal en la misma D1 del importador. Nunca publica una ficha
-// pendiente de reutilización salvo si consta una política específica revisada.
+// Captación semanal en la misma D1 del importador. La licencia de los
+// contenidos no se confunde con los datos factuales de una actividad.
+// "review" no autoriza a republicar textos, imágenes ni bases de datos completas:
+// sólo proyectamos nombre, fechas, horario, lugar, precio, fuente y enlace.
+// No se amplía aquí la captación ni se habilita la minería de prensa reservada.
 // Portal oficial Junta: https://www.juntadeandalucia.es/informacion/legal.html
 // CC BY 3.0 para textos de titularidad de la Junta; sólo datos esenciales de
 // programas institucionales (no imágenes, textos descriptivos ni marcas).
@@ -1116,17 +1119,21 @@ export async function readSevillaD1(db,from,to,d){
  AND reutilizacion IN ('approved','review')
  ORDER BY inicio,clave LIMIT 1000`).bind('Sevilla',to,from).all();
  const rows=results?.results||[];
- d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades/sevilla_captacion';d.pendingReuse=0;d.pendingAvailability=0;
+ d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades/sevilla_captacion';d.pendingReuse=0;d.pendingAvailability=0;d.factualOnly=0;
  const out=[];
  for(const row of rows){
   let raw;try{raw=JSON.parse(row.datos)}catch{continue}
   if(!raw||typeof raw!=='object'||!['review','approved'].includes(row.reutilizacion)||!['review','approved'].includes(raw.source_reuse))continue;
   const junta=juntaProgramLicense(raw);
-  if(row.reutilizacion!=='approved'&&!junta){d.pendingReuse++;continue;}
   if(raw.availability==='revisar'||raw.exclusion){d.pendingAvailability++;continue;}
   const title=tidy(raw.title),city=tidy(raw.city),url=secureLink(raw.url),start=raw.start,end=raw.end||start,status=raw.status;
   if(!title||!url||norm(city)!=='sevilla'||norm(raw.province)!=='sevilla'||!validCaptureDate(start)||!validCaptureDate(end)||end<start||!['gratis','condicional','pendiente','pago'].includes(status))continue;
   if(start>to||end<from){d.outOfRange++;continue;}
+  // Diario/ABC: hechos anotados manualmente, no resultados de minería de prensa.
+  // Los registros con enlaces directos a organizadores conservan su procedencia.
+  const host=new URL(url).hostname.toLowerCase();
+  const press=/^(?:.*\.)?(?:diariodesevilla\.es|abc\.es)$/.test(host);
+  if(press&&raw.extraction!=='manual_verified'){d.pendingReuse++;continue;}
   // Lagoh devolvía páginas permanentes como eventos 2024–2029; no son sesiones.
   if(raw.source_id==='lagoh'&&(Date.parse(end)-Date.parse(start))/86400000>366)continue;
   const place=tidy(raw.place),source=tidy(raw.source),kinds=kindsFor(title,'','cultura');
@@ -1138,6 +1145,7 @@ export async function readSevillaD1(db,from,to,d){
   // Nunca se aplica por URL a PDFs, listados o páginas con varios eventos.
   if(/^alamillo(?:-|$)/.test(raw.source_id||'')&&out.some(e=>e.url===url&&e.start===start&&e.time===ev.time))continue;
   out.push(ev);d.accepted++;d.classified[status]++;
+  if(row.reutilizacion==='review'&&!junta)d.factualOnly++;
  }
  return out;
 }
