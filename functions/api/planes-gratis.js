@@ -1168,11 +1168,18 @@ export async function readValencianaD1(db,from,to,province,d){
   const title=tidy(x.title),city=tidy(x.city),url=secureLink(x.url),start=x.start,end=x.end||start,status=x.status;
   if(!title||!city||!url||!validCaptureDate(start)||!validCaptureDate(end)||end<start||!['gratis','condicional','pago','pendiente'].includes(status))continue;
   if(start>to||end<from){d.outOfRange++;continue;}
+  const scheduleType=['programa','recurrente','sesion'].includes(x.schedule_type)?x.schedule_type:'';
+  // Una periodicidad contrastada limita la coincidencia a los días reales.
+  if(scheduleType==='recurrente'&&Array.isArray(x.weekdays)&&x.weekdays.length&&x.weekdays.every(n=>Number.isInteger(n)&&n>=0&&n<=6)){
+   const first=start>from?start:from,last=end<to?end:to;
+   let matches=false;for(let t=Date.parse(first);t<=Date.parse(last);t+=86400000){if(x.weekdays.includes((new Date(t).getUTCDay()+6)%7)){matches=true;break;}}
+   if(!matches){d.outOfRange++;continue;}
+  }
   const place=tidy(x.place),source=tidy(x.source),kinds=kindsFor(title,'','cultura');
   const actualizacion=String(r.ultima_vista||'').slice(0,10);
-  out.push({title,city,province:p,start,end,place,time:tidy(x.time),url,source,kind:kinds[0],kinds,status,
+  out.push({title,city,province:p,start,end,place,time:tidy(x.time),url,source,kind:kinds[0],kinds,status,scheduleType,
    freeType:status==='gratis'?'confirmada':status==='condicional'?'condicional':'pendiente',
-   description:'Consulta fecha, precio, disponibilidad y posibles cambios en la fuente original.'+(validCaptureDate(actualizacion)?' Última captación: '+actualizacion+'.':'')+(x.source_id==='ivc'?' Fuente de datos: Institut Valencià de Cultura, CC BY.':'')});
+   description:(scheduleType==='programa'?'Programa de actividades; el intervalo no significa que haya sesiones todos los días. Consulta cada fecha en origen. ':scheduleType==='recurrente'?'Plan de larga duración o recurrente; confirma días concretos, reservas y horario. ':'')+'Consulta fecha, precio, disponibilidad y posibles cambios en la fuente original.'+(validCaptureDate(actualizacion)?' Última captación: '+actualizacion+'.':'')+(x.source_id==='ivc'?' Fuente de datos: Institut Valencià de Cultura, CC BY.':'')});
   d.accepted++;d.classified[status]++;
  }
  try{
@@ -1299,6 +1306,7 @@ export async function onRequestGet({request,env={}}){
   const hour=norm(ev.time),place=norm(ev.place)===norm(ev.city)?'':norm(ev.place);
   const previous=bucket.find(old=>{
     if(!textEquivalent(ev.title,old.title))return false;
+    if(isValenciana&&(['programa','recurrente'].includes(ev.scheduleType)||['programa','recurrente'].includes(old.scheduleType))&&ev.scheduleType!==old.scheduleType)return false;
     const oldHour=norm(old.time),oldPlace=norm(old.place)===norm(old.city)?'':norm(old.place);
     return (!hour||!oldHour||hour===oldHour) && (!place||!oldPlace||textEquivalent(place,oldPlace));
   });
@@ -1350,5 +1358,5 @@ export async function onRequestGet({request,env={}}){
   pagination:{offset,limit:pageSize,total:selected.length,hasMore:offset+displayed<selected.length},
   deduplication:{duplicates,conflicts},
   diagnostic:isPilot?settled.map(({name,ok,diagnostic,error,pageErrors})=>({name,ok,...diagnostic,...(pageErrors?{error:`${pageErrors} página(s) de la agenda autonómica no respondieron`}:{}),...(error?{error}: {})})):undefined,
-  notice:working.length===0?'No ha respondido ninguna fuente. No hay datos suficientes para contar actividades.':(failures||paginationFailures)?`Consulta parcial: ${failures} fuente(s) sin respuesta y ${paginationFailures} fuente(s) con paginación incompleta.`:events.length?'':'No hay actividades identificadas en las fuentes consultadas para este periodo.'});
+  notice:working.length===0?'No ha respondido ninguna fuente. No hay datos suficientes para contar actividades.':(failures||paginationFailures)?`Consulta parcial: ${failures} fuente(s) sin respuesta y ${paginationFailures} fuente(s) con ${isValenciana?'detalles o paginación incompletos':'paginación incompleta'}.`:events.length?'':'No hay actividades identificadas en las fuentes consultadas para este periodo.'});
 }

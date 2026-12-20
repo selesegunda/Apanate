@@ -21,3 +21,9 @@ test('endpoint provincial: fusiona versiones con precio conocido aunque otra fue
  const res=await onRequestGet({request:new Request('https://example.test/api/planes-gratis?province=Alicante&city=Elche&from=2026-12-20&to=2026-12-26'),env:{ACTIVIDADES_DB:db}});
  const body=await res.json();assert.equal(body.stats.total,1);assert.equal(body.stats.gratis,1);assert.equal(body.deduplication.duplicates,1);
 });
+test('diferencia programa, sesión y recurrencia y respeta el día verificado',async()=>{
+ const rows=[row({...base,title:'Programa',schedule_type:'programa'}),row({...base,title:'Mercado',schedule_type:'recurrente',weekdays:[4],time:'Cada viernes'}),row({...base,title:'Mercado lunes',schedule_type:'recurrente',weekdays:[0]}),row({...base,title:'Mercado sin día',schedule_type:'recurrente',time:'Consultar días'})];
+ const d=diag();const db={prepare(sql){if(sql.includes('valenciana_fuentes'))return {all:async()=>({results:[]})};return{bind(){return {all:async()=>({results:rows})}}}}};
+ const result=await readValencianaD1(db,'2026-12-25','2026-12-25','Alicante',d);
+ assert.equal(result.length,3);assert.equal(result[0].scheduleType,'programa');assert.match(result[0].description,/no significa/);assert.equal(result[1].scheduleType,'recurrente');assert.equal(d.outOfRange,1);
+});
