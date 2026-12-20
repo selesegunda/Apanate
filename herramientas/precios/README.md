@@ -1,0 +1,16 @@
+# Precios de temporada
+Fuente de cotizaciones: bloque «PRECIOS MERCASA» del [cuadro estadístico del Ministerio de Agricultura](https://www.mapa.gob.es/es/alimentacion/temas/observatorio-cadena/cadenas-valor/sistema-de-precios-om), publicado en el catálogo Datos.gob.es. Se reutilizan resultados derivados y se conservan atribución, URL y metadatos de fecha; [condiciones de reutilización](https://www.mapa.gob.es/es/atencion-al-ciudadano/aviso-legal). No se descarga automáticamente contenido de la web de Mercasa ni se replica el XLSX o importes en el repositorio. La disponibilidad nominal de una serie no implica que todas sus semanas tengan precio.
+
+El fichero JSON es la memoria pública de indicadores calculados. El libro oficial ya incorpora el histórico, por lo que se descarga **una sola vez cada miércoles** (también se permite ejecución manual), y se conserva la última memoria en caso de fallo. No hay peticiones a Mercasa/MAPA por cada visita. No se requiere D1, otra API ni secretos nuevos. El workflow guarda únicamente el JSON si cambia. Es necesario permitir escritura de contenidos al token de Actions según las reglas del repositorio y comprobar que el commit automático dispara Cloudflare Pages; no se ha probado en producción. Si no puede publicar el commit, la ejecución fallará y la web conservará la versión anterior.
+
+- 20 correspondencias explícitas de 77 alimentos. Las variedades/tallas se muestran como referencia, sin sustituir el resto por especies distintas.
+- Sólo se muestran indicadores en el listado del mes actual, para los alimentos en temporada. Otros meses y el calendario anual siguen funcionando como antes.
+- No se muestran importes, ni siquiera en el JSON: posición relativa de 0 a 100 y tendencia, fecha, referencia y número de observaciones.
+- Ventana móvil de 12 meses hasta la última semana de cada serie; para la barra se exigen al menos 40 cotizaciones y una observación cerca del inicio (28 días). Extremos sobre observaciones disponibles, no sobre precios ausentes.
+- Subiendo desde +10%, bajando desde -10%; estable si la variación absoluta es inferior al 10%. Si falta la semana inmediatamente anterior no hay tendencia.
+- Si todas las cotizaciones son iguales se dibuja el indicador en el centro y se indica que no hay variación en el periodo.
+- Si han pasado más de 21 días desde el cierre de la semana o la serie no alcanza la última semana publicada del fichero, el dato se señala como histórico, sin presentarlo como precio actual. Sin cotización no se inventa una barra.
+- La carga inicial, realizada el 20/12/2026, contiene 20 series con última semana cerrada el 08/11/2026; el libro tiene metadato de modificación del 09/12/2026. Esto NO acredita que Mercasa no publique datos más recientes en otros apartados. La demora visible es de la fuente nacional descargable.
+- El aviso legal de Mercasa exige autorización para almacenamiento/redistribución de su web. No se utiliza scraping de esa web; se usan estadísticas públicas difundidas por el MAPA, con atribución y sólo resultados derivados. Si se amplía al portal directo, confirmar autorización primero.
+
+Prueba sin red: `python herramientas/precios/actualizar.py --input /ruta/cuadro-de-precios-semanales.xlsx --output /ruta/indicadores.json`. Pruebas unitarias: `cd herramientas/precios && python -m unittest -v test_actualizar`.
