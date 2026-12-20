@@ -192,16 +192,26 @@ def district(data,y,image_data):
 def aliases(e):
  t=normalize(e['title'])
  p=normalize(e['place'])
+ if e.get('source_id','').startswith('alamillo') and '/parque-alamillo/contenido/noticias/' in e.get('url',''):
+  return ('alamillo anuncio',e['url'],e['start'],normalize(e.get('time','')))
  if t=='belen de cajasol':return ('belen cajasol',e['start'])
  if 'belen viviente' in t and 'sagrados corazones' in t:return ('belen colegio padres blancos',e['start'])
  if 'zambomba' in t and ('capuchinos' in p):return ('zambomba capuchinos',e['start'])
  if 'zambomba' in t and ('cigarreras' in t or 'colegio san jose ss.cc.' in p):return ('zambomba cigarreras colegio',e['start'])
  return None
+def capture_key(e):
+ return hashlib.sha256('|'.join(normalize(e.get(k,'')) for k in ('title','start','city','place','time')).encode()).hexdigest()
+def invalid_capture(e):
+ if e.get('source_reuse')=='excluded' or e.get('exclusion'):return True
+ if e.get('source_id')=='lagoh':
+  try:return (dt.date.fromisoformat(e['end'])-dt.date.fromisoformat(e['start'])).days>366
+  except (ValueError,TypeError,KeyError):return True
+ return False
 def merge(rows):
  from captar import compatible
  out=[]
  for e in rows:
-  if not e:continue
+  if not e or invalid_capture(e):continue
   alias=aliases(e)
   old=next((x for x in out if (alias and aliases(x)==alias) or compatible(x,e)),None)
   refs=e.get('references',[])+[{'source':e['source'],'url':e['url']}]
@@ -211,19 +221,22 @@ def merge(rows):
    elif e['status']!='pendiente' and old['status']!=e['status']:old['status']='pendiente';old['freeType']='pendiente'
   else:out.append(dict(e,references=refs if e.get('references') is None else list(e['references'])))
  return out
-def persist(events,db,sqlpath):
+def persist(events,db,sqlpath,excluded=()):
  schema=(HERE/'d1-sevilla.sql').read_text();db.parent.mkdir(exist_ok=True,parents=True)
  con=sqlite3.connect(db);con.executescript(schema)
  stamp=dt.datetime.now(dt.timezone.utc).isoformat()
  queries=[]
  for e in events:
-  identity='|'.join(normalize(e.get(k,'')) for k in ('title','start','city','place','time'))
-  key=hashlib.sha256(identity.encode()).hexdigest()
+  key=capture_key(e)
   vals=(key,e['title'],e['start'],e['end'],e['city'],e['status'],e['source_reuse'],json.dumps(e,ensure_ascii=False),e.get('first_seen',stamp),e.get('last_seen',stamp))
   stmt='INSERT INTO sevilla_captacion (clave,titulo,inicio,fin,ciudad,estado,reutilizacion,datos,primera_vista,ultima_vista) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(clave) DO UPDATE SET fin=excluded.fin,estado=excluded.estado,reutilizacion=excluded.reutilizacion,datos=excluded.datos,ultima_vista=MAX(sevilla_captacion.ultima_vista,excluded.ultima_vista)'
   con.execute(stmt,vals)
   it=iter(vals);queries.append(re.sub(r'\?',lambda _: "'"+next(it).replace("'","''")+"'",stmt)+';')
- con.commit();n=con.execute('select count(*) from sevilla_captacion').fetchone()[0];con.close()
+ # Preserve original rows for audit; never delete from production.
+ for key in sorted(set(excluded)):
+  stmt="UPDATE sevilla_captacion SET reutilizacion='excluded', datos=json_set(datos,'$.source_reuse','excluded','$.availability','revisar','$.exclusion','duplicado o ficha sin fechas de actividad') WHERE clave=?"
+  con.execute(stmt,(key,));queries.append(stmt.replace('?',"'"+key+"'")+';')
+ con.commit();n=con.execute("select count(*) from sevilla_captacion where reutilizacion<>'excluded'").fetchone()[0];con.close()
  sqlpath.write_text(schema+'\n'+'\n'.join(queries)+'\n');return n
 def main():
  p=argparse.ArgumentParser();p.add_argument('--from',dest='start',required=True);p.add_argument('--to',dest='end',required=True);p.add_argument('--cache',type=Path);p.add_argument('--prior',type=Path,nargs='*',default=[]);p.add_argument('--output',type=Path,default=HERE/'salida'/'consolidada.json');p.add_argument('--additional',type=Path,nargs='*',default=[]);p.add_argument('--reviewed',type=Path);a=p.parse_args()

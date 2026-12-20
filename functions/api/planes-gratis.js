@@ -1091,11 +1091,62 @@ export async function readSevillaSnapshot(assets,request,from,to,d){
  }
  return events;
 }
+// Captación semanal en la misma D1 del importador. Nunca publica una ficha
+// pendiente de reutilización salvo si consta una política específica revisada.
+// Portal oficial Junta: https://www.juntadeandalucia.es/informacion/legal.html
+// CC BY 3.0 para textos de titularidad de la Junta; sólo datos esenciales de
+// programas institucionales (no imágenes, textos descriptivos ni marcas).
+const JUNTA_ATTRIBUTION='Información obtenida del Portal de la Junta de Andalucía';
+const JUNTA_LICENSE='https://creativecommons.org/licenses/by/3.0/';
+function juntaProgramLicense(raw){
+ try{
+  const u=new URL(raw.url);
+  if(u.protocol!=='https:'||u.hostname!=='www.juntadeandalucia.es')return false;
+  return raw.source_id==='junta-navidad' && /^\/organismos\/culturapatrimoniohistoricoydeporte\/areas\/cultura\/museos-arte\/programacion-actividades\/paginas\/programacion-navidad-20\d\d\.html$/.test(u.pathname) ||
+   raw.source_id==='museos-dic' && /^\/sites\/default\/files\/inline-files\/20\d\d\/\d\d\//.test(u.pathname) && /programaci[oó]n.*museos.*conjuntos/i.test(decodeURIComponent(u.pathname));
+ }catch{return false}
+}
+function validCaptureDate(v){
+ return typeof v==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+}
+export async function readSevillaD1(db,from,to,d){
+ if(!db||typeof db.prepare!=='function')throw Error('Falta el binding ACTIVIDADES_DB');
+ const results=await db.prepare(`SELECT clave, estado, reutilizacion, datos FROM sevilla_captacion
+ WHERE ciudad=? COLLATE NOCASE AND inicio<=? AND fin>=?
+ AND reutilizacion IN ('approved','review')
+ ORDER BY inicio,clave LIMIT 1000`).bind('Sevilla',to,from).all();
+ const rows=results?.results||[];
+ d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades/sevilla_captacion';d.pendingReuse=0;d.pendingAvailability=0;
+ const out=[];
+ for(const row of rows){
+  let raw;try{raw=JSON.parse(row.datos)}catch{continue}
+  if(!raw||typeof raw!=='object'||!['review','approved'].includes(row.reutilizacion)||!['review','approved'].includes(raw.source_reuse))continue;
+  const junta=juntaProgramLicense(raw);
+  if(row.reutilizacion!=='approved'&&!junta){d.pendingReuse++;continue;}
+  if(raw.availability==='revisar'||raw.exclusion){d.pendingAvailability++;continue;}
+  const title=tidy(raw.title),city=tidy(raw.city),url=secureLink(raw.url),start=raw.start,end=raw.end||start,status=raw.status;
+  if(!title||!url||norm(city)!=='sevilla'||norm(raw.province)!=='sevilla'||!validCaptureDate(start)||!validCaptureDate(end)||end<start||!['gratis','condicional','pendiente','pago'].includes(status))continue;
+  if(start>to||end<from){d.outOfRange++;continue;}
+  // Lagoh devolvía páginas permanentes como eventos 2024–2029; no son sesiones.
+  if(raw.source_id==='lagoh'&&(Date.parse(end)-Date.parse(start))/86400000>366)continue;
+  const place=tidy(raw.place),source=tidy(raw.source),kinds=kindsFor(title,'','cultura');
+  const ev={title,start,end,city:'Sevilla',province:'Sevilla',place,time:tidy(raw.time),kind:kinds[0],kinds,status,
+   freeType:status==='gratis'?'confirmada':status==='condicional'?'condicional':'pendiente',
+   source,url,description:'Consulta en la fuente original las fechas, el precio, la disponibilidad y la inscripción.',
+   ...(junta?{reuseAttribution:JUNTA_ATTRIBUTION,reuseLicense:JUNTA_LICENSE}:{})};
+  // El mismo anuncio individual del Alamillo puede tener título corto y largo.
+  // Nunca se aplica por URL a PDFs, listados o páginas con varios eventos.
+  if(/^alamillo(?:-|$)/.test(raw.source_id||'')&&out.some(e=>e.url===url&&e.start===start&&e.time===ev.time))continue;
+  out.push(ev);d.accepted++;d.classified[status]++;
+ }
+ return out;
+}
 export async function onRequestGet({request,env={}}){
  const p=new URL(request.url).searchParams;const province=tidy(p.get('province')).slice(0,80),city=tidy(p.get('city')).slice(0,80);const from=p.get('from')||'',to=p.get('to')||'';
  if(!province||!/^20\d\d-\d\d-\d\d$/.test(from)||!/^20\d\d-\d\d-\d\d$/.test(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>45)return json({events:[],notice:'Elige provincia y hasta 45 días.'},400);
  const region=norm(province)==='andalucia'?'andalucia':Object.keys(REGIONS).find(k=>REGIONS[k].split('|').some(n=>norm(n)===norm(province)));
  const jobs=[...(SOURCE[region]||[])].filter(j=>!['sevilla-icas','sevilla-diputacion'].includes(j.parser)||norm(province)==='sevilla');
+ if(norm(province)==='sevilla'&&env.SEVILLA_D1_READ_ENABLED!=='0')jobs.push({name:'Sevilla · Captación semanal (D1)',parser:'sevilla-d1'});
  if(norm(province)==='sevilla'&&env.SEVILLA_SNAPSHOT_ENABLED==='1')jobs.push({name:'Sevilla · Captación programada',parser:'sevilla-snapshot'});
  if(norm(province)==='madrid')jobs.push(...SOURCE.madrid);
  if(norm(province)==='barcelona')jobs.push(...SOURCE.barcelona,...SOURCE.barcelonaMunicipios);
@@ -1106,6 +1157,10 @@ export async function onRequestGet({request,env={}}){
  const settled=await Promise.all(jobs.map(async j=>{
    const diagnostic={received:0,missingTitle:0,missingDate:0,outOfRange:0,missingPlace:0,wrongProvince:0,missingLink:0,accepted:0,classified:{gratis:0,condicional:0,pendiente:0,pago:0}};
    try{
+    if(j.parser==='sevilla-d1'){
+      const events=await readSevillaD1(env.ACTIVIDADES_DB,from,to,diagnostic);
+      return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
+    }
     if(j.parser==='sevilla-snapshot'){
       const events=await readSevillaSnapshot(env.ASSETS,request,from,to,diagnostic);
       return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
@@ -1210,6 +1265,7 @@ export async function onRequestGet({request,env={}}){
     if(!previous.time&&ev.time)previous.time=ev.time;
     if((!previous.place||norm(previous.place)===norm(previous.city)||quality(ev.place)<quality(previous.place))&&ev.place)previous.place=ev.place;
     if(!previous.description&&ev.description)previous.description=ev.description;
+    if(ev.reuseAttribution){previous.reuseAttribution=ev.reuseAttribution;previous.reuseLicense=ev.reuseLicense;}
     previous.kinds=[...new Set([...eventKinds(previous),...eventKinds(ev)])];
     if(previous.kinds.includes('cultura'))previous.kind='cultura';
   }else bucket.push({...ev});

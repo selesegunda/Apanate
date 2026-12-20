@@ -108,14 +108,19 @@ def consolidate(prior,raw,output,window,reports):
   e['first_seen']=e.get('first_seen') or '2026-12-19T00:00:00+00:00'
   e['last_seen']=e.get('last_seen') or e['first_seen']
  from captar import compatible
- rows=a.merge(prior+raw)
+ # Prefer the short, precise institutional title for duplicate Alamillo articles.
+ rows=a.merge(sorted(prior+raw,key=lambda e:0 if e.get('source_id','').startswith('alamillo-') else 1))
+ accepted_keys={a.capture_key(e) for e in rows}
+ aliases={a.aliases(e) for e in rows if a.aliases(e)}
+ excluded={a.capture_key(e) for e in prior+raw if a.capture_key(e) not in accepted_keys and
+           (a.invalid_capture(e) or (a.aliases(e) in aliases and a.aliases(e)[0]=='alamillo anuncio'))}
  for e in rows:
   if any(compatible(e,r) or (a.aliases(e) and a.aliases(e)==a.aliases(r)) for r in raw):
    e['last_seen']=stamp
   e.setdefault('first_seen',stamp);e.setdefault('last_seen',stamp)
  output.parent.mkdir(exist_ok=True,parents=True)
- total=a.persist(rows,output.with_suffix('.sqlite'),output.with_name('importar-d1.sql'))
- report=dict(version=3,generated=dt.datetime.now(dt.timezone.utc).isoformat(),window=window,previous=len(a.merge(prior)),new_raw=len(raw),total=len(rows),stored=total,duplicates=len(prior)+len(raw)-len(rows),sources=reports,events=rows)
+ total=a.persist(rows,output.with_suffix('.sqlite'),output.with_name('importar-d1.sql'),excluded)
+ report=dict(version=3,generated=dt.datetime.now(dt.timezone.utc).isoformat(),window=window,previous=len(a.merge(prior)),new_raw=len(raw),total=len(rows),stored=total,excluded_keys=len(excluded),duplicates=len(prior)+len(raw)-len(rows),sources=reports,events=rows)
  c.write_json(output,report);return report
 def main():
  p=argparse.ArgumentParser()
