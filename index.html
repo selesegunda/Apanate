@@ -46,7 +46,64 @@
     .topic-card.seasonal { background: #f3e8cd; }
     /* Iconos vectoriales en las tarjetas: independientes de los emojis de Windows. */
     .topic-card .card-icon svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* La bienvenida conserva su contenido y ocupa aproximadamente dos tercios de su altura anterior. */
+    .hero.wrapper { min-height: 263px; padding: 27px 38px; gap: 18px; align-items: center; }
+    .hero h1 { font-size: clamp(30px, 4vw, 45px); letter-spacing: -1.6px; margin: 8px 0; }
+    .hero p { font-size: 15px; line-height: 1.48; margin: 8px 0 14px; }
+    .hero .main-button { padding: 10px 18px; }
+    .hero-art { min-height: 195px; }
+    .hero-art .art-sun { font-size: 83px; top: -12px; }
+    .hero-art .art-bowl { font-size: 85px; bottom: -5px; }
+    .hero-art .art-plant { font-size: 101px; bottom: 4px; }
+    .hero-art .art-book { font-size: 50px; top: 43px; }
+    .hero-art .art-spark { font-size: 45px; top: 23px; }
+    .hoy { padding-top: 32px; }
+    .hoy .section-head { margin-bottom: 12px; align-items: baseline; }
+    .hoy .section-head h2 { margin: 0; }
+    .hoy-date { color: #53665b; font-size: .9rem; margin: 0; }
+    .hoy-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 11px; }
+    .hoy-card { display: flex; flex-direction: column; min-width: 0; border-radius: 17px; padding: 15px 13px; border: 1px solid #dcdacb; background: #fffdf6; }
+    .hoy-card[data-kind="food"] { background: #f3edda; }
+    .hoy-card[data-kind="recipe"] { background: #fce8d9; }
+    .hoy-card[data-kind="film"] { background: #eee8f5; }
+    .hoy-card[data-kind="book"] { background: #f8e6e8; }
+    .hoy-card[data-kind="plan"] { background: #e4eff0; }
+    .hoy-card .hoy-label { color: #42604c; font-size: .75rem; font-weight: 800; line-height: 1.3; }
+    .hoy-card h3 { font-family: Georgia,serif; font-size: 1.12rem; margin: 8px 0 5px; line-height: 1.2; overflow-wrap: anywhere; }
+    .hoy-card p { color: #45554a; line-height: 1.4; font-size: .82rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+    .hoy-card a.hoy-action { color: #234a37; font-weight: 750; font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; margin-top: auto; }
+    .hoy-card a:focus-visible { outline: 2px solid #234a37; outline-offset: 4px; border-radius: 3px; }
+    #herramientas.section { padding-top: 40px; }
+    @media(max-width: 800px) {
+      .hero.wrapper { grid-template-columns: 1.5fr .65fr; padding: 25px; }
+      .hero-art { min-height: 145px; }
+      .hero-art .art-sun { font-size: 64px; right: 3%; }
+      .hero-art .art-bowl { font-size: 62px; left: 0; }
+      .hero-art .art-plant { font-size: 70px; right: 0; }
+      .hero-art .art-book { font-size: 35px; right: 30%; top: 40px; }
+      .hero-art .art-spark { font-size: 28px; left: 0; }
+      .hoy-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width: 510px) {
+      .hero.wrapper { grid-template-columns: 1fr; min-height: 0; padding: 19px 21px; gap: 5px; }
+      .hero h1 { font-size: 32px; line-height: 1.08; letter-spacing: -1px; }
+      .hero p { font-size: 14px; line-height: 1.45; }
+       .hero-art { display: block; min-height: 76px; }
+      .hero-art .art-sun { font-size: 45px; right: 24%; top: -4px; }
+      .hero-art .art-bowl { font-size: 52px; left: 10%; bottom: -3px; }
+      .hero-art .art-plant { font-size: 56px; right: 9%; bottom: -2px; }
+      .hero-art .art-book { font-size: 31px; right: 43%; top: 21px; }
+      .hero-art .art-spark { font-size: 26px; left: 3%; top: 0; }
+      .hoy { padding-top: 24px; }
+      .hoy .section-head { display: flex; flex-wrap: wrap; gap: 5px; }
+      .hoy-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .hoy-card { padding: 12px; }
+      .hoy-card:last-child { grid-column: 1 / -1; }
+      #herramientas.section { padding-top: 32px; }
+    }
   </style>
+  <script src="/js/hoy.js" defer></script>
 </head>
 <body>
   <header class="topbar wrapper"><a class="brand" href="/" aria-label="¡Apáñate!, inicio"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a><a class="navlink" href="#herramientas">Herramientas ↓</a></header>
@@ -54,6 +111,16 @@
     <section class="hero wrapper">
       <div class="hero-copy"><span class="eyebrow">TU RINCÓN DE IDEAS ÚTILES</span><h1>Con lo que tienes, <em>puedes hacer mucho.</em></h1><p>Descubre qué cocinar, qué alimentos están de temporada, cómo cuidar tus plantas, qué ver o leer, planes gratuitos cerca de ti y cómo organizar una escapada. Gratis y sin complicaciones.</p><a href="#herramientas" class="button main-button">¡Vamos allá! <span aria-hidden="true">↗</span></a></div>
       <div class="hero-art" aria-hidden="true"><span class="art-sun">☀</span><span class="art-bowl">🍲</span><span class="art-plant">🪴</span><span class="art-book">📚</span><span class="art-spark">✦</span></div>
+    </section>
+    <section class="wrapper hoy" aria-labelledby="hoy-title">
+      <div class="section-head"><h2 id="hoy-title">Hoy en ¡Apáñate!</h2><p class="hoy-date" id="hoy-date"></p></div>
+      <div class="hoy-grid">
+        <article class="hoy-card" data-kind="food" id="hoy-food" aria-live="polite"><span class="hoy-label">De temporada</span><h3>Alimento del día</h3><p>Consulta el calendario de temporada.</p><a class="hoy-action" href="/de-temporada/">Ver temporada ↗</a></article>
+        <article class="hoy-card" data-kind="recipe" id="hoy-recipe" aria-live="polite"><span class="hoy-label">Cocina</span><h3>Receta del día</h3><p>Una idea con un ingrediente de temporada.</p><a class="hoy-action" href="/cocina/">Ver recetas ↗</a></article>
+        <article class="hoy-card" data-kind="film" id="hoy-film" aria-live="polite"><span class="hoy-label">Cine en abierto</span><h3>Una película esta noche</h3><p>Consulta la programación de hoy.</p><a class="hoy-action" href="/cine/#tele">Ver programación ↗</a></article>
+        <article class="hoy-card" data-kind="book" id="hoy-book" aria-live="polite"><span class="hoy-label">Lectura</span><h3>Libro destacado</h3><p>Descubre qué se está leyendo.</p><a class="hoy-action" href="/libros/">Ver libros ↗</a></article>
+        <article class="hoy-card" data-kind="plan" id="hoy-plan" aria-live="polite"><span class="hoy-label">Planes gratis</span><h3>Un plan cerca de ti</h3><p>Elige tu localidad para encontrar planes.</p><a class="hoy-action" href="/planes-gratis/#agenda">Elegir localidad ↗</a></article>
+      </div>
     </section>
     <section id="herramientas" class="wrapper section"><div class="section-head"><div><span class="eyebrow">ELIGE TU PLAN</span><h2>¿Qué necesitas hoy?</h2></div><p>Siete formas de apañarte un poquito mejor.</p></div>
       <div class="cards">
