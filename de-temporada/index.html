@@ -202,31 +202,32 @@ function priceNote(){
  const el=byId('priceNote');
  if(!showPrices()){el.hidden=true;return}
  el.hidden=false;
- const source='<a href="https://www.mapa.gob.es/es/alimentacion/temas/observatorio-cadena/cadenas-valor/sistema-de-precios-om" target="_blank" rel="noopener">Fuente: Mercasa / MAPA</a>.';
+ const links='<a href="https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/economia/precios-medios-nacionales/" target="_blank" rel="noopener">MAPA (origen, España)</a> · <a href="https://www.juntadeandalucia.es/organismos/agriculturapescaaguaydesarrollorural/servicios/estadistica-cartografia/estadisticas-pesqueras/paginas/evolucion-precios-pesca.html" target="_blank" rel="noopener">Junta de Andalucía (minorista)</a>';
  if(!priceLoaded){el.textContent='Consultando los indicadores guardados…';return}
- if(!priceData){el.innerHTML='Indicadores de precios no disponibles. '+source;return}
- const stale=stalePrice(priceData.latestWeekEnding);
- el.innerHTML='<strong>'+(stale?'Datos históricos, no actualizados: ':'Precios mayoristas orientativos: ')+'semana terminada el '+displayPriceDate(priceData.latestWeekEnding)+'</strong>. Posición entre el mínimo y el máximo de los últimos 12 meses de datos disponibles y evolución frente a la semana anterior (estable si cambia menos del 10 %). No son precios de venta al público. '+source;
+ if(!priceData){el.innerHTML='Indicadores de precios no disponibles. '+links;return}
+ const dateFor=k=>displayPriceDate(priceData.sources[k].latestWeekEnding)+(stalePrice(priceData.sources[k].latestWeekEnding)?' (dato histórico)':'');
+ el.innerHTML='<strong>Frutas y hortalizas: '+dateFor('mapa')+' · Pescado y marisco: '+dateFor('junta')+'</strong>. Tendencia frente a la semana anterior (estable si cambia menos del 5 %). Intervalo de los últimos 12 meses de datos disponibles cuando hay histórico suficiente. No son precios de una tienda concreta. Fuentes: '+links;
+
 }
 function priceReference(f){
  if(!showPrices())return '';
  if(!priceLoaded)return '';
  const item=priceData?.items?.[f.id];
- if(!item||!validPriceDate(item.date))return '<div class="price-reference no-price">Sin datos de precios</div>';
+ if(!item||!validPriceDate(item.date)||!priceData.sources[item.source])return '<div class="price-reference no-price">Sin datos de precios</div>';
  const stale=stalePrice(item.date)||item.currentSeries!==true;
  const t=PRICE_TRENDS[item.trend];
  const title=t?t[0]+' '+t[stale?2:1]:'— Sin comparación semanal';
  const pos=Number.isFinite(item.position)&&item.position>=0&&item.position<=100?item.position:null;
  const level=PRICE_LEVELS[item.level];
  const range=pos!==null&&level?'<div class="price-track" aria-hidden="true"><span class="price-marker" style="left:'+pos+'%"></span></div><div class="price-axis" aria-hidden="true"><span>Mín.</span><span>Máx.</span></div><span class="price-level">'+level+' · últimos 12 meses</span>':'<span class="price-level">Histórico insuficiente para calcular el intervalo</span>';
- return '<div class="price-reference'+(stale?' stale':'')+'"><div class="price-top"><span>'+(stale?'Última variación publicada':'Tendencia semanal')+'</span><span class="price-trend '+(t?item.trend:'')+'">'+title+'</span></div>'+range+'<span class="price-meta">Ref.: '+escapePrice(item.reference)+' · '+displayPriceDate(item.date)+(stale?' · dato histórico':'')+(Number.isInteger(item.observations)?' · '+item.observations+' semanas con datos':'')+'</span></div>';
+ return '<div class="price-reference'+(stale?' stale':'')+'"><div class="price-top"><span>'+(stale?'Última variación publicada':'Tendencia semanal')+'</span><span class="price-trend '+(t?item.trend:'')+'">'+title+'</span></div>'+range+'<span class="price-meta">Ref.: '+escapePrice(item.reference)+' · '+escapePrice(priceData.sources[item.source].label)+' · '+displayPriceDate(item.date)+(stale?' · dato histórico':'')+(Number.isInteger(item.observations)?' · '+item.observations+' semanas con datos':'')+'</span></div>';
 }
 async function loadPrices(){
  try{
   const response=await fetch('indicadores-precios.json',{cache:'no-cache'});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
-  if(data.schema!==1||!validPriceDate(data.latestWeekEnding)||!data.items||typeof data.items!=='object')throw Error('Formato no válido');
+  if(data.schema!==2||data.thresholdPercent!==5||!validPriceDate(data.sources?.mapa?.latestWeekEnding)||!validPriceDate(data.sources?.junta?.latestWeekEnding)||!data.items||typeof data.items!=='object')throw Error('Formato no válido');
   priceData=data;
  }catch(e){priceData=null}
  finally{priceLoaded=true;priceNote();renderResults()}

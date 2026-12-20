@@ -1,32 +1,32 @@
 import datetime as dt
-from decimal import Decimal
 import unittest
-from actualizar import summarize, year_prior
+from decimal import Decimal
+from actualizar import summarize, val, choose_mapa, choose_junta, build, AGRI, FISH
 
-class TestIndicators(unittest.TestCase):
- def setUp(self):
-    self.last=dt.date(2026,1,4)
-    self.series={self.last-dt.timedelta(weeks=i):Decimal(100) for i in range(53)}
- def result(self,value):
-    self.series[self.last]=Decimal(str(value))
-    return summarize(self.series,self.last)
- def test_10_percent(self):
-    self.assertEqual(self.result(110)["trend"],"up")
-    self.assertEqual(self.result(90)["trend"],"down")
-    self.assertEqual(self.result(109.99)["trend"],"stable")
-    self.assertEqual(self.result(90.01)["trend"],"stable")
- def test_min_max(self):
-    self.assertEqual(self.result(110)["position"],100)
-    self.assertEqual(self.result(90)["position"],0)
-    self.assertEqual(self.result(100)["level"],"constant")
- def test_missing_previous(self):
-    del self.series[self.last-dt.timedelta(days=7)]
-    self.assertIsNone(self.result(110)["trend"])
- def test_insufficient(self):
-    self.assertIsNone(summarize({self.last:Decimal(3)},self.last)["position"])
- def test_rolling(self):
-    self.assertEqual(year_prior(dt.date(2024,2,29)),dt.date(2023,2,28))
-    self.assertEqual(self.result(100)["windowStart"],"2025-01-04")
- def test_no_data(self):
-    self.assertIsNone(summarize({},self.last))
-if __name__=="__main__":unittest.main()
+class Tests(unittest.TestCase):
+    def setUp(self): self.last=dt.date(2026,12,13)
+    def trend(self,n):
+        return summarize({self.last-dt.timedelta(days=7):Decimal("100"),self.last:Decimal(n)},self.last)["trend"]
+    def test_threshold(self):
+        for value,trend in [("105","up"),("95","down"),("104.999","stable"),("95.001","stable"),("100","stable")]:
+            self.assertEqual(self.trend(value),trend)
+    def test_missing_week(self):
+        self.assertIsNone(summarize({self.last-dt.timedelta(days=14):Decimal("100"),self.last:Decimal("120")},self.last)["trend"])
+    def test_rolling_year(self):
+        s={self.last-dt.timedelta(weeks=i):Decimal(100+i) for i in range(53)}
+        s[self.last-dt.timedelta(weeks=54)]=Decimal("1")
+        r=summarize(s,self.last)
+        self.assertEqual(r["position"],0); self.assertEqual(r["level"],"minimum")
+    def test_no_history(self):
+        self.assertIsNone(summarize({self.last:Decimal(10)},self.last)["position"])
+    def test_values(self):
+        self.assertEqual(val("12,5"),Decimal("12.5"))
+        for v in ["-","",None,0,-1,"NaN",True]: self.assertIsNone(val(v))
+    def test_sources(self):
+        data=build({next(iter(AGRI)):{self.last:Decimal(10)}},{next(iter(FISH)):{self.last:Decimal(15)}})
+        self.assertEqual(data["schema"],2);self.assertEqual(data["thresholdPercent"],5)
+        self.assertEqual(set(x["source"] for x in data["items"].values()),{"mapa","junta"})
+    def test_mapa_links(self):
+        self.assertEqual(choose_mapa([("https://x/precios_medios_nacionales_2026-s36.xlsx",""),("https://x/precios_medios_nacionales_2026-s50.xlsx","")],self.last),{2026:"https://x/precios_medios_nacionales_2026-s50.xlsx"})
+    def test_junta_links(self):
+        self.assertEqual(choose_junta([("https://x/a.xls","precios pesqueros enero 2026 (.xls)"),("https://x/b.xls","precios pesqueros octubre 2026 (.xls)"),("https://x/c.zip","año 2025(.xls)")],self.last),{2026:"https://x/b.xls",2025:"https://x/c.zip"})
