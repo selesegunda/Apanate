@@ -149,4 +149,15 @@ def main():
  if not raw and not args.offline_report:print('AVISO: ninguna actividad nueva; se conserva inventario anterior',file=sys.stderr)
  r=consolidate(prior,raw,args.output,window,reports)
  print(json.dumps({k:v for k,v in r.items() if k not in ('events','sources')},ensure_ascii=False),flush=True)
+ # Same Wednesday workflow, same D1, separate regional table. Offline Sevilla
+ # regression tests remain offline. A regional failure never blocks Sevilla.
+ if not args.offline_report:
+  try:
+   import valenciana
+   regional=valenciana.append_capture(args.output,window)
+   r['valenciana']=regional
+   c.write_json(args.output,r)
+   print(json.dumps({'valenciana_total':regional['total'],'fuentes':regional['sources']},ensure_ascii=False),flush=True)
+  except Exception as exc:
+   print('::warning::Captación valenciana no completada: '+str(exc)[:240],file=sys.stderr,flush=True)
 if __name__=='__main__':main()

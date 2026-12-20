@@ -1149,11 +1149,46 @@ export async function readSevillaD1(db,from,to,d){
  }
  return out;
 }
+// Regional capture: same D1 binding, read-only and province-scoped.
+function valencianaProvince(v){return ['Alicante','Castellón','Valencia'].find(x=>norm(x)===norm(v))||'';}
+function valencianaCity(v){
+ const n=norm(v);return ({'alacant':'alicante','alacant/alicante':'alicante','castello':'castellon de la plana','castellon':'castellon de la plana','castello de la plana':'castellon de la plana','castello de la plana/castellon de la plana':'castellon de la plana','elx':'elche','elx/elche':'elche','valencia/valencia':'valencia'})[n]||n;
+}
+export async function readValencianaD1(db,from,to,province,d){
+ if(!db||typeof db.prepare!=='function')throw Error('Falta el binding ACTIVIDADES_DB');
+ const p=valencianaProvince(province);if(!p)return [];
+ const result=await db.prepare(`SELECT datos,ultima_vista FROM valenciana_captacion
+ WHERE provincia=? COLLATE NOCASE AND inicio<=? AND fin>=? AND cancelada=0 ORDER BY inicio,clave LIMIT 2000`).bind(p,to,from).all();
+ const rows=result?.results||[];
+ d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades/valenciana_captacion';
+ const out=[];
+ for(const r of rows){
+  let x;try{x=JSON.parse(r.datos)}catch{continue}
+  if(!x||x.cancelled||valencianaProvince(x.province)!==p)continue;
+  const title=tidy(x.title),city=tidy(x.city),url=secureLink(x.url),start=x.start,end=x.end||start,status=x.status;
+  if(!title||!city||!url||!validCaptureDate(start)||!validCaptureDate(end)||end<start||!['gratis','condicional','pago','pendiente'].includes(status))continue;
+  if(start>to||end<from){d.outOfRange++;continue;}
+  const place=tidy(x.place),source=tidy(x.source),kinds=kindsFor(title,'','cultura');
+  const actualizacion=String(r.ultima_vista||'').slice(0,10);
+  out.push({title,city,province:p,start,end,place,time:tidy(x.time),url,source,kind:kinds[0],kinds,status,
+   freeType:status==='gratis'?'confirmada':status==='condicional'?'condicional':'pendiente',
+   description:'Consulta fecha, precio, disponibilidad y posibles cambios en la fuente original.'+(validCaptureDate(actualizacion)?' Última captación: '+actualizacion+'.':'')+(x.source_id==='ivc'?' Fuente de datos: Institut Valencià de Cultura, CC BY.':'')});
+  d.accepted++;d.classified[status]++;
+ }
+ try{
+  const info=await db.prepare('SELECT fuente,datos,actualizacion FROM valenciana_fuentes').all();
+  d.captureSources=(info?.results||[]).map(r=>{let v;try{v=JSON.parse(r.datos)}catch{return null}return {id:r.fuente,status:v.status,count:v.count,updated:r.actualizacion};}).filter(Boolean);
+  d.paginationPartial=d.captureSources.some(x=>x.status!=='ok')||rows.length===2000;
+ }catch{d.paginationPartial=true;}
+ return out;
+}
 export async function onRequestGet({request,env={}}){
  const p=new URL(request.url).searchParams;const province=tidy(p.get('province')).slice(0,80),city=tidy(p.get('city')).slice(0,80);const from=p.get('from')||'',to=p.get('to')||'';
  if(!province||!/^20\d\d-\d\d-\d\d$/.test(from)||!/^20\d\d-\d\d-\d\d$/.test(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>45)return json({events:[],notice:'Elige provincia y hasta 45 días.'},400);
  const region=norm(province)==='andalucia'?'andalucia':Object.keys(REGIONS).find(k=>REGIONS[k].split('|').some(n=>norm(n)===norm(province)));
  const jobs=[...(SOURCE[region]||[])].filter(j=>!['sevilla-icas','sevilla-diputacion'].includes(j.parser)||norm(province)==='sevilla');
+ const isValenciana=!!valencianaProvince(province);
+ if(isValenciana&&env.VALENCIANA_D1_READ_ENABLED!=='0')jobs.push({name:'Comunitat Valenciana · Captación semanal (D1)',parser:'valenciana-d1'});
  if(norm(province)==='sevilla'&&env.SEVILLA_D1_READ_ENABLED!=='0')jobs.push({name:'Sevilla · Captación semanal (D1)',parser:'sevilla-d1'});
  if(norm(province)==='sevilla'&&env.SEVILLA_SNAPSHOT_ENABLED==='1')jobs.push({name:'Sevilla · Captación programada',parser:'sevilla-snapshot'});
  if(norm(province)==='madrid')jobs.push(...SOURCE.madrid);
@@ -1165,6 +1200,10 @@ export async function onRequestGet({request,env={}}){
  const settled=await Promise.all(jobs.map(async j=>{
    const diagnostic={received:0,missingTitle:0,missingDate:0,outOfRange:0,missingPlace:0,wrongProvince:0,missingLink:0,accepted:0,classified:{gratis:0,condicional:0,pendiente:0,pago:0}};
    try{
+    if(j.parser==='valenciana-d1'){
+      const events=await readValencianaD1(env.ACTIVIDADES_DB,from,to,province,diagnostic);
+      return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
+    }
     if(j.parser==='sevilla-d1'){
       const events=await readSevillaD1(env.ACTIVIDADES_DB,from,to,diagnostic);
       return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
@@ -1237,7 +1276,7 @@ export async function onRequestGet({request,env={}}){
  }));
  const paginationFailures=settled.filter(x=>x.diagnostic?.paginationPartial).length;
  const isMadrid=norm(province)==='madrid';
- const isPilot=isMadrid||norm(province)==='barcelona'||region==='andalucia'||region==='cyl';
+ const isPilot=isValenciana||isMadrid||norm(province)==='barcelona'||region==='andalucia'||region==='cyl';
  let all,duplicates=0,conflicts=0;
  if(isPilot){
  // Los duplicados se detectan antes de paginar. Un mismo título en dos
@@ -1255,7 +1294,7 @@ export async function onRequestGet({request,env={}}){
  };
  const quality=v=>(String(v||'').match(/�/g)||[]).length;
  for(const ev of settled.flatMap(x=>x.events)){
-  const group=ev.start+'|'+norm(ev.city);
+  const group=ev.start+'|'+(isValenciana?valencianaCity(ev.city):norm(ev.city));
   const bucket=buckets.get(group)||[];
   const hour=norm(ev.time),place=norm(ev.place)===norm(ev.city)?'':norm(ev.place);
   const previous=bucket.find(old=>{
@@ -1266,8 +1305,9 @@ export async function onRequestGet({request,env={}}){
   if(previous){
     duplicates++;
     if(previous.status!==ev.status){
-      conflicts++;
-      previous.status='pendiente';previous.freeType='pendiente';
+      if(isValenciana&&(previous.status==='pendiente'||ev.status==='pendiente')){
+        if(previous.status==='pendiente'){previous.status=ev.status;previous.freeType=ev.freeType;}
+      }else{conflicts++;previous.status='pendiente';previous.freeType='pendiente';}
     }
     if(quality(ev.title)<quality(previous.title))previous.title=ev.title;
     if(!previous.time&&ev.time)previous.time=ev.time;
