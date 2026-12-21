@@ -1189,6 +1189,35 @@ export async function readValencianaD1(db,from,to,province,d){
  }catch{d.paginationPartial=true;}
  return out;
 }
+export async function readMalagaD1(db,from,to,d){
+ const query=await db.prepare(`SELECT datos,ultima_vista FROM malaga_captacion
+ WHERE inicio<=? AND fin>=? AND ultima_vista>=date('now','-14 days')
+ ORDER BY inicio,clave LIMIT 2000`).bind(to,from).all();
+ const rows=query?.results||[],out=[];
+ d.endpoint='D1:malaga_captacion';d.received=rows.length;d.sourceFormat='D1';d.paginationPartial=rows.length===2000;
+ for(const row of rows){
+  let x;try{x=JSON.parse(row.datos)}catch{continue}
+  if(!x||x.province!=='Málaga'||!validCaptureDate(x.start)||!validCaptureDate(x.end)||x.end<x.start)continue;
+  const title=tidy(x.title),city=tidy(x.city),url=secureLink(x.url),status=x.status;
+  if(!title||!city||!url||!['gratis','condicional','pago','pendiente'].includes(status))continue;
+  const first=x.start>from?x.start:from,last=x.end<to?x.end:to;
+  let match=false;
+  for(let t=Date.parse(first);t<=Date.parse(last);t+=86400000){
+   const day=new Date(t);
+   if(x.exclude?.includes(day.toISOString().slice(0,10)))continue;
+   if(!x.weekdays?.length||x.weekdays.includes((day.getUTCDay()+6)%7)){match=true;break;}
+  }
+  if(!match)continue;
+  const kinds=kindsFor(title,'','cultura'),scheduleType=x.schedule_type;
+  const note=scheduleType==='recurrente'?'Visita habitual. Confirma la apertura en festivos. ':scheduleType==='programa'?'Consulta los días y sesiones en origen. ':'';
+  out.push({title,city,province:'Málaga',start:x.start,end:x.end,place:tidy(x.place||''),time:tidy(x.time||''),url,
+   source:tidy(x.source).startsWith('capital-')?'Ayuntamiento de Málaga':tidy(x.source),kind:kinds[0],kinds,status,scheduleType,
+   freeType:status==='gratis'?'confirmada':status==='condicional'?'condicional':'pendiente',
+   description:note+tidy(x.price||'')});
+  d.accepted++;d.classified[status]++;
+ }
+ return out;
+}
 export async function onRequestGet({request,env={}}){
  const p=new URL(request.url).searchParams;const province=tidy(p.get('province')).slice(0,80),city=tidy(p.get('city')).slice(0,80);const from=p.get('from')||'',to=p.get('to')||'';
  if(!province||!/^20\d\d-\d\d-\d\d$/.test(from)||!/^20\d\d-\d\d-\d\d$/.test(to)||to<from||(Date.parse(to)-Date.parse(from))/864e5>45)return json({events:[],notice:'Elige provincia y hasta 45 días.'},400);
@@ -1201,12 +1230,21 @@ export async function onRequestGet({request,env={}}){
  if(norm(province)==='madrid')jobs.push(...SOURCE.madrid);
  if(norm(province)==='barcelona')jobs.push(...SOURCE.barcelona,...SOURCE.barcelonaMunicipios);
  if(norm(province)==='zaragoza')jobs.push(...SOURCE.zaragoza);
- if(norm(province)==='malaga')jobs.push(...SOURCE.malaga);
+ if(norm(province)==='malaga'){
+  const job=SOURCE.malaga[0];
+  jobs.push({...job,url:job.url.replace('2026.csv',from.slice(0,4)+'.csv'),malagaD1:true});
+ }
  if(norm(province)==='asturias')jobs.push(...SOURCE.gijon);
  if(!jobs.length)return json({events:[],stats:null,sources:[],failed:false,notice:'Aún no hay una API de actividades gratuitas conectada para esta provincia. Estamos ampliando ayuntamientos, diputaciones y asociaciones; no significa que no existan planes.'});
  const settled=await Promise.all(jobs.map(async j=>{
    const diagnostic={received:0,missingTitle:0,missingDate:0,outOfRange:0,missingPlace:0,wrongProvince:0,missingLink:0,accepted:0,classified:{gratis:0,condicional:0,pendiente:0,pago:0}};
    try{
+    if(j.malagaD1 && env.ACTIVIDADES_DB && env.MALAGA_D1_READ_ENABLED!=='0'){
+      try{
+       const events=await readMalagaD1(env.ACTIVIDADES_DB,from,to,diagnostic);
+       if(events.length)return {name:'Málaga · Captación provincial (D1)',ok:true,events,diagnostic,endpoint:diagnostic.endpoint};
+      }catch{diagnostic.paginationPartial=true;}
+    }
     if(j.parser==='valenciana-d1'){
       const events=await readValencianaD1(env.ACTIVIDADES_DB,from,to,province,diagnostic);
       return {name:j.name,ok:true,events,diagnostic,endpoint:diagnostic.endpoint};

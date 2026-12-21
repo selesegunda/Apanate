@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const js=fs.readFileSync(new URL('../../functions/api/planes-gratis.js',import.meta.url));
+const {readMalagaD1}=await import('data:text/javascript;base64,'+js.toString('base64'));
+const data=JSON.parse(fs.readFileSync(new URL('revisadas.json',import.meta.url)));
+const db={prepare(q){assert.match(q,/FROM malaga_captacion/);return {bind(){return {all:async()=>({results:data.map(x=>({datos:JSON.stringify({...x,source:'Selección revisada',province:'Málaga'})}))})}}}}};
+const read=day=>readMalagaD1(db,day,day,{accepted:0,classified:{gratis:0,condicional:0,pago:0,pendiente:0}});
+const thu=await read('2026-12-24'),sun=await read('2026-12-27');
+assert(!thu.some(x=>x.title==='Natividad de luz'||x.title==='Museo Carmen Thyssen'));
+assert(sun.some(x=>x.title==='Natividad de luz'));
+assert(sun.some(x=>x.title==='Museo Carmen Thyssen'&&x.status==='condicional'));
+console.log('Lector de Málaga correcto');
