@@ -1,0 +1,52 @@
+name: Málaga · captación provincial
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * 1'
+  push:
+    branches: [main, master]
+    paths:
+      - 'herramientas/malaga/**'
+      - '.github/workflows/malaga-captacion.yml'
+permissions:
+  contents: read
+concurrency:
+  group: malaga-captacion
+  cancel-in-progress: false
+jobs:
+  malaga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install "lxml>=5,<7"
+      - name: Comprobar captador y lector
+        run: |
+          python herramientas/malaga/prueba.py
+          node herramientas/malaga/prueba.mjs
+      - name: Recopilar y comprobar SQL en SQLite
+        run: python herramientas/malaga/semanal.py
+      - name: Guardar solo la tabla de Málaga en D1
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_ID: ${{ vars.SEVILLA_D1_DATABASE_ID }}
+          D1_NAME: ${{ vars.SEVILLA_D1_DATABASE_NAME }}
+        run: |
+          set -eu
+          test -n "$D1_ID" && test -n "$D1_NAME" && test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Falta la configuración D1 de Sevilla"; exit 1; }
+          python -c 'import json,os; print(json.dumps({"name":"apanate-malaga","compatibility_date":"2026-12-19","d1_databases":[{"binding":"CAPTACION","database_name":os.environ["D1_NAME"],"database_id":os.environ["D1_ID"]}]}))' > wrangler.malaga.json
+          npx --yes wrangler@4.176.0 d1 execute CAPTACION --config wrangler.malaga.json --remote --file herramientas/malaga/salida/importar.sql --yes
+          npx --yes wrangler@4.176.0 d1 execute CAPTACION --config wrangler.malaga.json --remote --command "SELECT estado,count(*) AS total FROM malaga_captacion WHERE fin>=date('now') GROUP BY estado"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malaga-captacion
+          path: herramientas/malaga/salida/
+          retention-days: 28
