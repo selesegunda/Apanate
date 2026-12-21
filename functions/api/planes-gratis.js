@@ -1386,7 +1386,19 @@ export async function onRequestGet({request,env={}}){
  const sortEvents=(a,b)=>a.start.localeCompare(b.start)||((norm(b.city)===norm(city)?1:0)-(norm(a.city)===norm(city)?1:0))||norm(a.title).localeCompare(norm(b.title),'es')||norm(a.time).localeCompare(norm(b.time));
  const checked=all.sort(sortEvents);
  const type=p.get('type')||'todos';
- const selected=['cultura','ferias','fiestas','familia'].includes(type)?checked.filter(e=>eventKinds(e).includes(type)):checked;
+ // Filtrar sobre el conjunto completo antes de calcular total, offset y hasMore.
+ // Los contadores superiores siguen describiendo la provincia y el periodo.
+ const priceFilter=p.get('price')||'todos',locationFilter=p.get('location')||'todos';
+ const cityKey=isValenciana?valencianaCity:norm;
+ const selected=checked.filter(e=>{
+  if(['cultura','ferias','fiestas','familia'].includes(type)&&!eventKinds(e).includes(type))return false;
+  const price=e.status==='pago'?'pago':e.status==='pendiente'||e.freeType==='pendiente'?'dudoso':'gratis';
+  if(priceFilter!=='todos'&&price!==priceFilter)return false;
+  const location=!e.city?'indeterminada':city&&cityKey(e.city)===cityKey(city)?'localidad':'cerca';
+  if(locationFilter!=='todos'&&locationFilter!==location)return false;
+  if(p.get('scope')!=='province')return true;
+  return norm(province)==='andalucia'?(e.source||'').includes('Andalucía')||norm(e.province)==='andalucia':norm(e.province)===norm(province);
+ });
  const pageSize=24;
  const offset=Math.min(20000,Math.max(0,Number.parseInt(p.get('offset')||'0',10)||0));
  const events=selected.slice(offset,offset+pageSize);
