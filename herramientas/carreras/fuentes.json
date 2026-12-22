@@ -1,0 +1,30 @@
+{
+  "rfea": {
+    "nombre": "Real Federación Española de Atletismo",
+    "url": "https://atletismorfea.es/ajax/calendario/excel/{year}/Deportivo",
+    "origen": "https://atletismorfea.es/calendario/campeonato",
+    "alcance": "España, pruebas federadas; no siempre de inscripción popular",
+    "reutilizacion": "Sin licencia abierta confirmada; captación para revisión, no publicar el conjunto sin autorización"
+  },
+  "madrid": {
+    "nombre": "Ayuntamiento de Madrid · Próximas carreras urbanas",
+    "url": "https://datos.madrid.es/dataset/300261-0-agenda-proximas-carreras/resource/300261-2-agenda-proximas-carreras-json/download/300261-2-agenda-proximas-carreras-json.json",
+    "origen": "https://datos.madrid.es/dataset/300261-0-agenda-proximas-carreras",
+    "licencia": "CC BY 4.0",
+    "alcance": "Madrid capital"
+  },
+  "madrid-anual": {
+    "nombre": "Ayuntamiento de Madrid · Calendario anual",
+    "url": "https://datos.madrid.es/dataset/300302-0-carreras-urbanas/resource/300302-0-carreras-urbanas-xlsx/download/300302-0-carreras-urbanas-xlsx",
+    "origen": "https://datos.gob.es/es/catalogo/l01280796-calendario-de-carreras-urbanas-temporada-vigente",
+    "licencia": "CC BY 4.0",
+    "alcance": "Madrid capital, calendario provisional"
+  },
+  "agenda-runner": {
+    "nombre": "Agenda Runner",
+    "url": "https://agenda-runner.com/calendarios/carreras-{slug}.ics",
+    "origen": "https://agenda-runner.com/calendarios.html",
+    "provincias": {"valencia": "Valencia", "alicante": "Alicante", "murcia": "Murcia", "almeria": "Almería"},
+    "reutilizacion": "Solo activar con permiso de reutilización del proveedor"
+  }
+}
