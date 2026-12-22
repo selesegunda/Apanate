@@ -1,0 +1,89 @@
+{
+  "https://www.huelva.cloud/agenda/algo-camina-hacia-el-infinito-jose-caballero-5-dic": {
+    "status": "gratis"
+  },
+  "https://www.huelva.cloud/agenda/zambomba-un-canto-a-la-navidad-encinasola-23-dic-2026": {
+    "status": "gratis",
+    "time": "18:00"
+  },
+  "https://www.huelva.cloud/agenda/zambomba-una-zambomba-de-luz-beas-26-dic-2026": {
+    "status": "gratis",
+    "time": "18:30"
+  },
+  "https://www.huelva.cloud/agenda/orquesta-clasica-de-huelva-en-navidad-isla-cristina-26-dic": {
+    "status": "gratis",
+    "place": "Confirmar iglesia con la organización",
+    "time": "20:00"
+  },
+  "https://www.huelva.cloud/agenda/zambomba-sones-de-navidad-de-abel-moreno-villarrasa-27-dic-2026": {
+    "status": "gratis",
+    "time": "18:30"
+  },
+  "https://www.huelva.cloud/agenda/orquesta-clasica-de-huelva-en-la-catedral-de-la-merced-29-dic": {
+    "status": "gratis",
+    "time": "20:00"
+  },
+  "https://www.huelva.cloud/agenda/xxviii-carrera-nocturna-san-antonio-abad-trigueros-9-ene-2027": {
+    "status": "gratis"
+  },
+  "https://www.huelva.cloud/agenda/taller-infantil-mosaicos-romanos-museo-de-huelva-23-dic": {
+    "status": "condicional",
+    "price": "Entrada gratuita con reserva previa.",
+    "time": "17:00"
+  },
+  "https://www.huelva.cloud/agenda/algo-camina-hacia-el-infinito-visita-teatralizada-26-dic": {
+    "status": "condicional",
+    "price": "Entrada gratuita con reserva previa.",
+    "time": "18:00"
+  },
+  "https://www.huelva.cloud/agenda/tras-la-estrella-de-belen-visita-en-el-museo-29-dic": {
+    "status": "condicional",
+    "price": "Entrada gratuita con reserva previa.",
+    "time": "11:00"
+  },
+  "https://www.huelva.cloud/agenda/yincana-detectives-del-pasado-museo-de-huelva-2-ene": {
+    "status": "condicional",
+    "price": "Entrada gratuita con reserva previa.",
+    "time": "12:00"
+  },
+  "https://www.huelva.cloud/agenda/taller-infantil-monedas-romanas-museo-de-huelva-2-ene": {
+    "status": "condicional",
+    "price": "Entrada gratuita con reserva previa.",
+    "time": "17:00"
+  },
+  "https://www.huelva.cloud/agenda/concierto-de-navidad-de-la-banda-sinfonica-municipal-22-dic-2026": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/belen-viviente-de-beas-del-25-al-27-de-diciembre-25-dic-2026": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/cantajuego-yo-quiero-ser-casa-colon-de-huelva-29-dic": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/san-silvestre-onupolis-huelva-30-dic-2026": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/el-cascanueces-del-ballet-de-kiev-casa-colon-de-huelva-30-dic": {
+    "status": "pago",
+    "time": "20:00"
+  },
+  "https://www.huelva.cloud/agenda/belen-viviente-de-beas-del-1-al-3-de-enero-1-ene-2027": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/gran-concierto-de-ano-nuevo-de-la-banda-sinfonica-de-lepe-2-ene-2027": {
+    "status": "pago"
+  },
+  "https://www.huelva.cloud/agenda/iv-carrera-popular-de-villanueva-de-los-castillejos-3-ene-2027": {
+    "status": "condicional",
+    "price": "Gratis hasta sub-16. Desde sub-18, 5 €."
+  },
+  "https://www.huelva.cloud/agenda/preliminares-del-carnaval-de-isla-cristina-26-ene-2027": {
+    "end": "2027-01-28"
+  },
+  "https://www.huelva.cloud/agenda/zambomba-flamenca-en-beas-26-dic-2026": {
+    "omitir": true
+  },
+  "https://www.huelva.cloud/agenda/zambomba-sones-de-navidad-en-villarrasa-27-dic-2026": {
+    "omitir": true
+  }
+}
