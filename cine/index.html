@@ -50,7 +50,7 @@ a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-vis
 </head>
 <body>
 <header class="topbar"><div class="shell topinner"><a class="brand" href="/" aria-label="¡Apáñate! — Inicio"><span class="coral">¡</span>Ap<span class="coral">á</span>ñate<span class="coral">!</span></a><a class="topback" href="/">← Volver a la portada</a></div></header>
-<nav class="apanate-secciones" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/" aria-current="page">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a></nav>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/" aria-current="page">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
 <section class="hero"><div class="shell heroarea"><div><div class="eyebrow">La pantalla se enciende · Cine en España</div><h1>Que empiece<br>la <em>película.</em></h1><p class="lead">Una sesión para cada noche. Descubre qué películas ponen en la tele y dónde ver cine gratis y legal, en español y de todo el mundo.</p><div class="herolinks"><a class="cta" href="#filmoteca">♡ Mi filmoteca ↗</a><a class="cta secondary" href="#tele">Próximamente en TDT ↗</a><a class="cta secondary" href="#gratis">Cine gratis ↗</a></div><p class="smallprint">Sin registro. Sin reproducir películas ajenas. Solo caminos para encontrarlas.</p></div>
 <div class="projector-stage"><div class="beam"></div>
 <svg class="projector" viewBox="0 0 540 410" role="img" aria-label="Ilustración original de un proyector de cine antiguo con dos bobinas y haz de luz">
@@ -112,7 +112,7 @@ async function updateTV(){
 function getSaved(){try{const saved=JSON.parse(localStorage.getItem('apanate-filmoteca-v1'));return Array.isArray(saved)?saved:[]}catch(e){return []}}
 let saved=getSaved();function persist(){try{localStorage.setItem('apanate-filmoteca-v1',JSON.stringify(saved))}catch(e){}}
 function key(item){return item.titulo.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function toggle(item,source){const k=key(item);if(saved.some(x=>x.id===k))saved=saved.filter(x=>x.id!==k);else saved.push({id:k,titulo:item.titulo,fuente:source,fecha:new Date().toISOString().slice(0,10)});persist();renderAll()}
+function toggle(item,source){saved=getSaved();const k=key(item);if(saved.some(x=>x.id===k))saved=saved.filter(x=>x.id!==k);else saved.push({id:k,titulo:item.titulo,fuente:source,fecha:new Date().toISOString().slice(0,10)});persist();renderAll()}
 function favButton(item,source){const yes=saved.some(x=>x.id===key(item));return `<button class="save" type="button" data-film="${esc(key(item))}" data-source="${source}" aria-pressed="${yes}" aria-label="${yes?'Quitar de':'Guardar en'} mi filmoteca">${yes?'♥ Guardada':'♡ Guardar para ver'}</button>`}
 function freeTheme(n){return ({'RTVE Play':'rtve','ARTE en español':'arte','Pluto TV':'pluto','Rakuten TV Gratis':'rakuten','Plex':'plex','eFilm':'efilm','JustWatch TV Free':'justwatch','Runtime TV':'runtime','Cinemargentino':'cinemargentino','TV5MONDEplus':'tv5','Filmzie':'filmzie','Rakuten Viki':'viki','JFF Theater':'jff','Libreflix':'libreflix','Korean Film Archive':'korean','Chinese Film Classics':'chinese'})[n]||'other'}
 function freeMark(n){return ({'RTVE Play':'RTVE','ARTE en español':'ARTE','Pluto TV':'PLUTO','Rakuten TV Gratis':'RAKUTEN','Plex':'PLEX','eFilm':'eFILM','JustWatch TV Free':'JUSTWATCH','Runtime TV':'RUNTIME','Cinemargentino':'CINE AR','TV5MONDEplus':'TV5','Filmzie':'FILMZIE','Rakuten Viki':'VIKI','JFF Theater':'JFF','Libreflix':'LIBRE','Korean Film Archive':'KOFA','Chinese Film Classics':'CFC'})[n]||n}
@@ -132,10 +132,10 @@ function renderFree(){
 function renderShelf(){$('saved-counter').textContent=saved.length;$('shelf-list').innerHTML=saved.length?saved.map(f=>`<div class="saveditem"><div><b>${esc(f.titulo)}</b><small>${f.fuente==='tv'?'Descubierta en televisión':'Guardada anteriormente'}</small></div><button type="button" class="remove" data-remove="${esc(f.id)}">Quitar</button></div>`).join(''):'<p>Tu filmoteca está vacía. Pulsa ♡ en una película para guardarla.</p>'}
 function renderAll(){renderTV();renderShelf()}
 function findItem(id,source){return tvItems.find(f=>key(f)===id)||null}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-film]');if(b){const film=findItem(b.dataset.film,b.dataset.source);if(film)toggle(film,b.dataset.source)}let r=e.target.closest('[data-remove]');if(r){saved=saved.filter(f=>f.id!==r.dataset.remove);persist();renderAll()}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-film]');if(b){const film=findItem(b.dataset.film,b.dataset.source);if(film)toggle(film,b.dataset.source)}let r=e.target.closest('[data-remove]');if(r){saved=getSaved();saved=saved.filter(f=>f.id!==r.dataset.remove);persist();renderAll()}});
 $('open-shelf').addEventListener('click',e=>{let open=$('shelf-list').classList.toggle('open');$('open-shelf').setAttribute('aria-expanded',String(open));if(open)$('shelf-list').scrollIntoView({behavior:'smooth',block:'nearest'})});
-renderFree();renderAll();updateTV();
-window.addEventListener('pageshow',e=>{if(e.persisted)updateTV()});
+renderFree();renderAll();updateTV();if(new URLSearchParams(location.search).get('mi')==='1'){$('shelf-list').classList.add('open');$('open-shelf').setAttribute('aria-expanded','true');}window.addEventListener('storage',e=>{if(e.key==='apanate-filmoteca-v1'||e.key===null){saved=getSaved();renderAll();}});
+window.addEventListener('pageshow',e=>{if(e.persisted){saved=getSaved();renderAll();updateTV();}});
 setInterval(()=>{if(!document.hidden)renderTV()},30000);
 })();
 </script></body></html>

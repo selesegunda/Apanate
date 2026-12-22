@@ -57,3 +57,7 @@
  .portada .footer .author-signature{justify-content:flex-start;}
 }
 @media(prefers-reduced-motion:reduce){.portada .topic-card,.portada .button{transition:none;transform:none;}}
+
+.portada .topbar-links{display:flex;align-items:center;gap:14px;}
+.portada .topbar .mi-top{color:#234a37;background:#e1eed9;padding:7px 10px;border-radius:10px;text-decoration:none;}
+@media(max-width:510px){.portada .topbar-links{gap:7px}.portada .topbar .mi-top{padding:7px 8px;white-space:nowrap;}.portada .topbar .brand{font-size:1.55rem;}}

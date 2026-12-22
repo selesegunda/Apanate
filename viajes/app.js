@@ -104,6 +104,7 @@ function renderCard(o, budget, people, nights, dates, mode, item, kind) {
     <div class="trip-estimate"><span>${escapeHTML(status)}</span><strong>≈ ${formatMoney(item.estimate)}</strong></div>
     <small class="estimate-note">${escapeHTML(note)}</small>
     <div class="actions"><a target="_blank" rel="noopener noreferrer" href="${escapeHTML(transport)}">🚆 Transporte ↗</a><a target="_blank" rel="noopener noreferrer" href="${escapeHTML(lodging)}">🏡 Alojamiento ↗</a><a target="_blank" rel="noopener noreferrer" href="${escapeHTML(activities)}">🎟️ Planes ↗</a></div>
+    ${ApanateMi.buttonHTML(ApanateMi.trip(item.name,item.region,item.estimate,dates))}
   </article>`;
 }
 function renderGroup(title,description,items,kind,origin,budget,people,nights,dates,mode){

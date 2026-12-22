@@ -8,11 +8,13 @@
  let storageAvailable = true;
  try { const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(data)) saved = data.filter(p=>p && typeof p.id==='string' && typeof p.name==='string').slice(0,100); }
  catch (_) { storageAvailable = false; }
+ const refreshGarden=()=>{try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(data))saved=data.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string').slice(0,100);}catch(_){} };
  const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); storageAvailable=true; } catch (_) { storageAvailable=false; } };
  const keyFor = (kind, id) => kind + ':' + id;
  const findSaved = key => saved.some(x=>x.id===key);
  const buttonLabel = key => findSaved(key) ? '♥ Guardada en mi jardín' : '♡ Guardar en mi jardín';
  function toggle(entry) {
+   refreshGarden();
    if (findSaved(entry.id)) saved = saved.filter(x=>x.id!==entry.id);
    else {saved.unshift(entry); saved=saved.slice(0,100);}
    persist(); renderGarden(); syncButtons();
@@ -74,7 +76,7 @@
      else if(card && card.dataset.trefleSlug && card.dataset.trefleName) toggle(trefleEntry(card));
      return;
    }
-   const remove=e.target.closest('[data-remove-plant]'); if(remove){saved=saved.filter(x=>x.id!==remove.dataset.removePlant);persist();renderGarden();syncButtons();return;}
+   const remove=e.target.closest('[data-remove-plant]'); if(remove){refreshGarden();saved=saved.filter(x=>x.id!==remove.dataset.removePlant);persist();renderGarden();syncButtons();return;}
    const open=e.target.closest('[data-open-plant]'); if(open){
      const key=open.dataset.openPlant;
      const local=key.startsWith('local:');
@@ -100,5 +102,6 @@
    };
    const observer=new MutationObserver(decorate);observer.observe(catalogue,{childList:true,subtree:false});decorate();
  }
+ window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null){refreshGarden();renderGarden();syncButtons();}});window.addEventListener('pageshow',e=>{if(e.persisted){refreshGarden();renderGarden();syncButtons();}});
  renderGarden();
 })();

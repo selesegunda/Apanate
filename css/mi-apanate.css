@@ -1,0 +1,7 @@
+.mi-fav{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #aeb8a2;border-radius:10px;background:#fffdf6;color:#234a37;font:700 13px/1.2 system-ui,sans-serif;padding:8px 12px;cursor:pointer;margin:8px 0 0;align-self:flex-start;text-decoration:none}
+.mi-fav[aria-pressed="true"]{background:#e2efd9;border-color:#789269;color:#234a37}
+.mi-fav:hover{background:#f1e7d6}
+.mi-fav:focus-visible{outline:2px solid #a4492b;outline-offset:3px}
+.mi-fav-status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10000;max-width:calc(100% - 24px);width:max-content;padding:12px 18px;border-radius:12px;background:#234a37;color:white;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px #0002}
+.mi-fav-status[hidden]{display:none}
+.mi-restore-note{padding:10px 12px;background:#e1eed9;border-radius:10px;color:#234a37;font-weight:650}

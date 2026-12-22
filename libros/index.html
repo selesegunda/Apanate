@@ -165,7 +165,7 @@ body{background:linear-gradient(180deg,#fffaf2 0%,#f5efe4 260px,#f1f2ea 900px,#f
 <body>
 <div class="wrapper">
 <header class="mast"><a class="brand" href="../" aria-label="¡Apáñate! inicio"><span class="coral">¡</span>Ap<span class="coral">á</span>ñate<span class="coral">!</span></a><a class="return" href="../">← Volver a la portada</a></header>
-<nav class="apanate-secciones" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/" aria-current="page">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a></nav>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/" aria-current="page">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
 <main>
 <section class="hero"><div><span class="eyebrow">¡Apáñate! Libros</span><h1>Un libro.<br><em>Otro mundo.</em></h1><p class="lead">Los <strong>20 más vendidos de Ficción</strong> y los <strong>20 de No ficción</strong>, sin ruido ni recomendaciones interesadas. Descubre qué se está leyendo, encuentra tu próxima historia y guárdala para después.</p><div class="hero-foot"><span class="dot"></span><span>Dos rankings reales</span><span class="dot"></span><span>Actualización por semana publicada</span></div></div><div class="hero-visual" aria-hidden="true"><div class="seal">40<br>lecturas<br>por explorar</div><div class="openbook"><div class="page left"></div><div class="page right"></div><span class="quote">«</span><div class="spine"></div></div><div class="ribbon"></div></div></section>
 <section class="library-box" aria-labelledby="bibliotecas-heading">
@@ -206,6 +206,7 @@ const key='apanate-libros-estanteria-v1';
 let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[];}catch(e){saved=[];}
 const snapshotsKey='apanate-libros-estanteria-fichas-v1';
 let savedBooks={};try{savedBooks=JSON.parse(localStorage.getItem(snapshotsKey)||'{}');if(!savedBooks||typeof savedBooks!=='object'||Array.isArray(savedBooks))savedBooks={};}catch(e){savedBooks={};}
+function refreshShelf(){try{const next=JSON.parse(localStorage.getItem(key)||'[]'),fichas=JSON.parse(localStorage.getItem(snapshotsKey)||'{}');if(Array.isArray(next))saved=next;if(fichas&&typeof fichas==='object'&&!Array.isArray(fichas))savedBooks=fichas;}catch(_){}}
 function persistShelf(){try{localStorage.setItem(key,JSON.stringify(saved));localStorage.setItem(snapshotsKey,JSON.stringify(savedBooks));}catch(e){}}
 
 // Migrate prior no-ISBN favorites that were stored by ranking position.
@@ -298,6 +299,7 @@ function coverFeatures(b){return coverMarkup(b,135,200);}
 function features(){let a=catalog.find(b=>b.grupo==='ficcion'&&b.puesto===1),b=catalog.find(b=>b.grupo==='no-ficcion'&&b.puesto===1);$('features').innerHTML=[a,b].map((v,i)=>`<article class="feature"><div class="art">${coverFeatures(v)}</div><div><span class="rankpill">N.º 1 · ${i===0?'Ficción':'No ficción'}</span><h3>${esc(v.titulo)}</h3><p class="author">${esc(v.autor)}</p><p class="hint">${i===0?'La historia que encabeza las ventas de ficción.':'La obra que encabeza las ventas de no ficción.'}</p><a href="#ranking-heading" data-jump="${v.grupo}">Explorar la lista</a></div></article>`).join('');hydrateCovers();}
 function card(b){let mv=movement(b),v=buy(b),active=saved.includes(isbn(b));return `<article class="item"><div>${cover(b)}</div><div class="item-body"><div class="item-head"><span class="rank">N.º ${b.puesto}</span><span class="movement ${mv.c==='down'?'down':''}">${mv.label}</span></div><h3>${esc(b.titulo)}</h3><p class="author">${esc(b.autor)}</p><p class="edition">${esc(b.editorial)}${b.isbn?` · ISBN ${esc(b.isbn)}`:''}</p><p data-ttl-price="${esc(ttlId(b))}" class="price ${b.precio_comprobado && b.pvp_editorial?'':'unverified'}">${b.precio_comprobado&&b.pvp_editorial?`${euro(b.pvp_editorial)} · PVP editorial`:'Precio: consultar en librería'}</p><div class="actions"><a class="library-action" href="https://catalogos.cultura.gob.es/CCBIP/ccbipopac/" target="_blank" rel="noopener noreferrer" aria-label="Buscar ${esc(b.titulo)} en bibliotecas públicas">📚 Biblioteca ↗</a><a class="buy" href="${v.todostuslibros}" target="_blank" rel="noopener noreferrer">Librería ↗</a><button class="details" type="button" data-details="${esc(isbn(b))}" aria-expanded="false">Otras opciones</button><button class="fav" type="button" data-save="${esc(isbn(b))}" aria-pressed="${active}" aria-label="${active?'Quitar de':'Añadir a'} mi estantería">${active?'♥':'♡'}</button></div></div><div class="more" id="details-${esc(isbn(b))}" hidden><div class="review">Opiniones de España: <a href="${reviewSearch('quelibroleo.com',b)}" target="_blank" rel="noopener noreferrer">buscar en Quelibroleo</a> · <a href="${reviewSearch('lecturalia.com',b)}" target="_blank" rel="noopener noreferrer">buscar en Lecturalia</a>.</div><p>En el ranking durante ${b.semanas_en_lista||'?'} semanas · Puesto anterior: ${b.semana_anterior?`n.º ${b.semana_anterior}`:'nueva entrada'}. ${b.pvp_editorial&&b.pvp_fecha?`Precio comprobado el ${b.pvp_fecha.split('-').reverse().join('/')}.`:''}</p><div class="shop-links"><a href="${v.casa}" target="_blank" rel="noopener noreferrer">Casa del Libro</a><a href="${v.amazon}" target="_blank" rel="noopener noreferrer">Amazon</a><a href="${v.corte}" target="_blank" rel="noopener noreferrer">El Corte Inglés</a><a href="${v.todostuslibros}" target="_blank" rel="noopener noreferrer">Todos Tus Libros</a></div></div></article>`;}
 function render(){
+refreshShelf();
 // Keep a local copy of saved books even if future weekly rankings drop them.
 for(const b of catalog){if(saved.includes(isbn(b)))savedBooks[isbn(b)]=b;}
 persistShelf();
@@ -316,7 +318,7 @@ $('nonfiction').addEventListener('click',()=>setGroup('no-ficcion'));
 $('saved').addEventListener('click',()=>{ query=''; $('search').value=''; setGroup('saved'); $('ranking-heading').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}); });
 $('search').addEventListener('input',e=>{query=e.target.value;render();});
 $('features').addEventListener('click',e=>{let a=e.target.closest('[data-jump]');if(a)setGroup(a.dataset.jump);});
-$('books').addEventListener('click',e=>{let s=e.target.closest('[data-save]');if(s){let k=s.dataset.save;if(saved.includes(k)){saved=saved.filter(x=>x!==k);delete savedBooks[k];}else{saved=[...saved,k];const book=catalog.find(b=>isbn(b)===k)||savedBooks[k];if(book)savedBooks[k]=book;}persistShelf();render();return;}let d=e.target.closest('[data-details]');if(d){let el=document.getElementById('details-'+d.dataset.details),open=d.getAttribute('aria-expanded')==='true';d.setAttribute('aria-expanded',String(!open));el.hidden=open;d.textContent=open?'Otras opciones':'Ocultar opciones';}});
+$('books').addEventListener('click',e=>{let s=e.target.closest('[data-save]');if(s){refreshShelf();let k=s.dataset.save;if(saved.includes(k)){saved=saved.filter(x=>x!==k);delete savedBooks[k];}else{saved=[...saved,k];const book=catalog.find(b=>isbn(b)===k)||savedBooks[k];if(book)savedBooks[k]=book;}persistShelf();render();return;}let d=e.target.closest('[data-details]');if(d){let el=document.getElementById('details-'+d.dataset.details),open=d.getAttribute('aria-expanded')==='true';d.setAttribute('aria-expanded',String(!open));el.hidden=open;d.textContent=open?'Otras opciones':'Ocultar opciones';}});
 
 // Comprobar siempre al entrar; si no hay edición nueva, conservar la última real.
 const rankingCacheKey='apanate-libros-ranking-verificado-v1';
@@ -439,7 +441,7 @@ const lastSource=catalog[0]?.fuente_ranking||'';
 updateDateUI(latestDate,lastSource);
 checkRanking();cleanupCovers();
 
-features();render();
+features();if(new URLSearchParams(location.search).get('mi')==='1')group='saved';render();window.addEventListener('storage',e=>{if(e.key===key||e.key===null)render();});window.addEventListener('pageshow',e=>{if(e.persisted)render();});
 })();
 </script>
 </body></html>

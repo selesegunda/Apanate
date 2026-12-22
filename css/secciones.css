@@ -20,3 +20,8 @@ nav.apanate-secciones > a:focus-visible { outline: 2px solid #b04d30; outline-of
   nav.apanate-secciones { display: flex; flex-wrap: nowrap; gap: 6px; }
   nav.apanate-secciones > a { flex: 1 0 auto; padding-inline: 12px; }
 }
+
+nav.apanate-secciones.apanate-secciones--mi {grid-template-columns:repeat(7,minmax(0,1fr)) minmax(110px,1.3fr);}
+nav.apanate-secciones > a.mi-nav-link {background:#e2efd9;color:#234a37;border-color:#aec29e;}
+nav.apanate-secciones > a.mi-nav-link:hover{background:#d2e6c6;}
+@media(max-width:850px){nav.apanate-secciones.apanate-secciones--mi{display:flex;flex-wrap:nowrap;}nav.apanate-secciones.apanate-secciones--mi>a{flex:1 0 auto;padding-inline:12px;}}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi ¡Apáñate! | Tus favoritos y preferencias</title>
+<meta name="description" content="Reúne tus recetas, plantas, películas, libros, planes y escapadas guardadas en un solo lugar, sin registro.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#fff9ed">
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/secciones.css"><link rel="stylesheet" href="/css/mi-apanate.css">
+<link rel="stylesheet" href="/css/mi-panel.css"><script src="/js/mi-apanate.js" defer></script><script src="/js/mi-panel.js" defer></script></head>
+<body class="mi-panel"><header class="wrapper topbar"><a class="brand" href="/" aria-label="¡Apáñate!, inicio"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a><a href="/sobre/" class="navlink">Sobre ¡Apáñate!</a></header>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a href="/mi/" data-mi-link aria-current="page">Mi ¡Apáñate!</a></nav>
+<main class="wrapper">
+<section class="mi-hero"><div><h1>Mi <em>¡Apáñate!</em></h1><p>Tus ideas favoritas, listas para cuando las necesites.</p><small>Sin registro. Se guarda en este navegador; no se sincroniza entre dispositivos.</small></div><div class="mi-hero-count"><strong id="mi-total">–</strong><span>guardados</span></div></section>
+<p id="mi-warning" class="mi-warning" role="status" hidden></p>
+<section class="mi-section" aria-labelledby="favoritos-title"><div class="mi-heading"><h2 id="favoritos-title">Mis favoritos</h2><label class="mi-search" for="mi-search"><span>Buscar</span><input id="mi-search" type="search" placeholder="Receta, libro, destino…"></label></div>
+<div class="mi-tabs" id="mi-tabs" aria-label="Filtrar favoritos"><button type="button" class="active" aria-pressed="true" data-filter="all">Todos</button><button type="button" aria-pressed="false" data-filter="cocina">Recetas</button><button type="button" aria-pressed="false" data-filter="plantas">Plantas</button><button type="button" aria-pressed="false" data-filter="cine">Cine</button><button type="button" aria-pressed="false" data-filter="libros">Libros</button><button type="button" aria-pressed="false" data-filter="planes">Planes</button><button type="button" aria-pressed="false" data-filter="viajes">Escapadas</button></div>
+<div id="mi-results" class="mi-collections" aria-live="polite"></div></section>
+<section class="mi-section mi-pref" aria-labelledby="pref-title"><h2 id="pref-title">Mis preferencias</h2><p class="mi-local">Localidad de planes: <strong id="mi-localidad">Sin elegir</strong> · <a href="/planes-gratis/#agenda">Cambiar en Planes</a></p>
+<form id="mi-pref-form">
+<div class="mi-fields"><label>Origen habitual de escapadas<input id="pref-origen" name="origen" maxlength="90" placeholder="Ej.: Sevilla"></label><label>Presupuesto orientativo (€)<input id="pref-presupuesto" name="presupuesto" type="number" min="20" max="100000" step="10" placeholder="Ej.: 250"></label>
+<label class="wide">Ingredientes que suelo tener<input id="pref-ingredientes" name="ingredientes" maxlength="200" placeholder="Ej.: patata, huevo, arroz"></label><label class="wide">Mis notas<textarea id="pref-notas" name="notas" maxlength="500" rows="3" placeholder="Ideas pendientes, cosas que quiero recordar…"></textarea></label></div>
+<div class="mi-pref-actions"><button type="submit" class="button">Guardar preferencias</button><a href="/cocina/?preferencias=1#buscador">Cocinar con mi despensa →</a><a href="/viajes/?preferencias=1#descubrir">Buscar escapadas →</a></div>
+<p id="mi-pref-status" role="status"></p></form></section>
+<noscript><p>Activa JavaScript para consultar tus favoritos locales.</p></noscript>
+</main><footer class="footer wrapper"><span>¡Apáñate! · Vive más con lo que tienes.</span><span><a href="/sobre/">Sobre ¡Apáñate!</a> · <a href="/privacidad.html">Privacidad</a></span></footer>
+</body></html>
