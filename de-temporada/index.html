@@ -68,11 +68,18 @@ footer{border-top:1px solid var(--border);background:#eeeee4}.footer-inner{displ
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Frutas, verduras y pescado de temporada en España | ¡Apáñate!">
 <meta name="twitter:description" content="Consulta qué frutas, verduras y pescados están de temporada este mes en España. Calendario mensual, disponibilidad e indicadores de precios.">
+<style>
+/* Misma marca de inicio que las demás secciones de ¡Apáñate!. */
+.masthead .apanate-home-brand{display:inline-block;font-family:Georgia,serif;font-size:2rem;font-weight:900;letter-spacing:-.055em;line-height:1.15;color:#234a37;text-decoration:none;white-space:nowrap}
+.masthead .apanate-home-brand .accent{color:#df7552}
+.masthead .apanate-home-brand:focus-visible{outline:2px solid #234a37;outline-offset:4px;border-radius:4px}
+@media(max-width:560px){.masthead .apanate-home-brand{font-size:1.7rem}}
+</style>
 </head>
 <body>
 <header class="masthead">
   <div class="shell header-inner">
-    <a class="wordmark" href="#" id="home"><span class="sun" aria-hidden="true">✳</span><span>de temporada<span class="brand-period">.</span></span></a>
+    <a class="apanate-home-brand" href="/" aria-label="¡Apáñate! — Inicio"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a>
     <nav aria-label="Navegación principal">
       <button class="nav-link active" data-view="month" aria-current="page">En temporada</button>
       <button class="nav-link" data-view="year">Calendario anual</button>
@@ -313,7 +320,6 @@ document.addEventListener('click',event=>{
 byId('date').addEventListener('change',e=>chooseDate(e.target.value));
 byId('search').addEventListener('input',e=>{state.search=e.target.value;renderResults();byId('reset').hidden=state.category==='all'&&!state.search&&state.level==='all'});
 byId('level').addEventListener('change',e=>{state.level=e.target.value;render()});
-byId('home').addEventListener('click',event=>{event.preventDefault();state.view='month';state.category='all';state.level='all';state.search='';byId('search').value='';chooseDate(todayISO());window.scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 render();
 loadPrices();
