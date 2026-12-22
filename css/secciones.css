@@ -1,0 +1,22 @@
+/* Navegación compartida entre las siete secciones. */
+nav.apanate-secciones {
+  box-sizing: border-box; position: static; width: min(1120px, calc(100% - 32px));
+  margin: 12px auto 16px; padding: 2px 0 5px; background: transparent;
+  display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 7px;
+  align-items: stretch; border: 0; box-shadow: none; overflow-x: auto;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+nav.apanate-secciones > a {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  font: 700 14px/1.2 system-ui,sans-serif; text-decoration: none; text-align: center;
+  white-space: nowrap; padding: 9px 5px; margin: 0; min-height: 38px;
+  border: 1px solid #d6cec2; border-radius: 9px; color: #3e352c; background: #fffaf3;
+  box-shadow: none; letter-spacing: normal;
+}
+nav.apanate-secciones > a:hover { background: #f0e2d3; color: #30251d; }
+nav.apanate-secciones > a[aria-current="page"] { color: #fff; background: #78503e; border-color: #78503e; }
+nav.apanate-secciones > a:focus-visible { outline: 2px solid #b04d30; outline-offset: -3px; }
+@media (max-width: 700px) {
+  nav.apanate-secciones { display: flex; flex-wrap: nowrap; gap: 6px; }
+  nav.apanate-secciones > a { flex: 1 0 auto; padding-inline: 12px; }
+}

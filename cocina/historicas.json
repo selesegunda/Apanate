@@ -7,7 +7,17 @@
     "originalText": "Cuando las judías están á medio cocer se escurren del\nagua y se les pone aceite crudo, cebollas, una cabeza de ajos,\n\nun punto de pimienta, sal y una cucharada de pimentón, ba¬\nñándolo todo con alguna agua de la que sirvió para cocer las\njudías. Se pone un papel de estraza debajo del tiesto y se ha¬\ncen cocer á ruego lento.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "judías blancas",
+      "agua",
+      "aceite",
+      "cebolla",
+      "ajo",
+      "pimienta",
+      "sal",
+      "pimentón"
+    ]
   },
   {
     "name": "Judías blancas en ensalada",
@@ -17,7 +27,14 @@
     "originalText": "Se meten las judías blancas en agua fría y se colocan al\nfuego. Cuando empiezan á hervir se les escurre el agua y se\nles pone otra agua fría, haciéndolas cocer de nuevo á fuego\nno muy vivo.\nCuando están cocidas se salan, se les escurre el agua, se\nsazonan con aceite y vinagre y se sirven.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "judías blancas",
+      "agua",
+      "sal",
+      "aceite",
+      "vinagre"
+    ]
   },
   {
     "name": "«Manchetas» en «salpiquet»",
@@ -27,7 +44,16 @@
     "originalText": "Plato típico catalán. Las munchetas en Cataluña son, sen¬\ncillamente, las habas, como las llamamos los gallegos, ó alu¬\nbias, ó judias blancas, nombres con que suelen conocerlas en\nlas demás regiones.\nPara guisarlas tal y como el título indica es necesario ba¬\nñarlas con agua fría, ponerlas al fuego y al romper el hervor\nretirarlas, escurrirles el agua, lavarlas de nuevo en agua fría y\nponerlas otra vez en agua fría, no muy abundante, á hervir á\nfuego lento.\nCuando las munchetas están cocidas se pisan ajos y pere¬\njil y se les incorpora este picadillo con unas cuantas cuchar^,^.\ndas de aceite crudo. ^ *\nu;£ -¿9\ni »* :{■\n\nSe sazonan con sal y pimienta y se hacen hervir unos mi¬\nnutos antes de servirlas.\nSi el agua se les consumiese demasiado al tiempo de cocer\nse les añade agua completamente fría, pero siempre en muy\npequeña cantidad.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "alubias",
+      "agua",
+      "ajo",
+      "perejil",
+      "aceite",
+      "sal",
+      "pimienta"
+    ]
   },
   {
     "name": "Habas en ensalada",
@@ -37,7 +63,15 @@
     "originalText": "Las habas propiamente dichas son lo que los gallegos co¬\nnocemos con el nombre de faballós.\nSe cuecen y una vez que estén tiernas se les prepara el\nclásico refrito de aceite, cebolla,-ajos y perejil, todo picado, y\npimentón, se les incorpora el refrito y después se sirven.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "habas",
+      "aceite",
+      "cebolla",
+      "ajo",
+      "perejil",
+      "pimentón"
+    ]
   },
   {
     "name": "Habas con tomate",
@@ -47,7 +81,16 @@
     "originalText": "Se cuecen las habas. Se pican seis tomates, dos cebollas,\nun diente de ajo y una rama de perejil, y se coioca todo en\nuna tartera poniéndolo al fuego y sazonándolo con sal y pi¬\nmienta.\nCuando empieza á ablandarse el guiso se añaden las ha¬\nbas y se continúa la cocción hasta que el plato esté en punto.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "habas",
+      "tomate",
+      "cebolla",
+      "ajo",
+      "perejil",
+      "sal",
+      "pimienta"
+    ]
   },
   {
     "name": "Lentejas a la madrileña",
@@ -57,7 +100,18 @@
     "originalText": "Se cuecen las lentejas con tres ó cuatro cebollas enteras y\nla sal necesaria. Se escurre el agua, sin tirarla, cuando estén\ncocidas. Se dejan templar y se les pone un poco aceite, vina¬\ngre, perejil, un poco del agua en que cocieron, pimentón y un\npoquito vino blanco.\nSe tapa la tartera con un papel de estraza debajo del tiesto\ny se dejan cocer las lentejas durante media hora.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "lentejas",
+      "cebolla",
+      "sal",
+      "agua",
+      "aceite",
+      "vinagre",
+      "perejil",
+      "pimentón",
+      "vino blanco"
+    ]
   },
   {
     "name": "Ensalada de garbanzos",
@@ -67,7 +121,21 @@
     "originalText": "Se cuecen los garbanzos, salándolos convenientemente y\nañadiéndoles una cebolla entera y un ramillete de perejil cuan¬\ndo estén á medio cocer, retirando ambas cosas al terminar la\ncocción.\nSe escurre el agua y se colocan los garbanzos en una.\nfuente, sazonando con sal, pimienta, aceite y vinagre y colo¬\ncando alrededor un cordón de trozos de huevo cocido, rodajas\nde zanahoria, aceitunas deshuesadas, cogollos de lechuga, etc..",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "garbanzos",
+      "sal",
+      "cebolla",
+      "perejil",
+      "agua",
+      "pimienta",
+      "aceite",
+      "vinagre",
+      "huevo duro",
+      "zanahoria",
+      "aceitunas sin hueso",
+      "lechuga"
+    ]
   },
   {
     "name": "Guisantes en salpicón",
@@ -77,7 +145,18 @@
     "originalText": "Picad cebolla, perejil y huevo cocido; colocad el picadillo\nen un recipiente y añadidle aceite y vinagre; sazonadlo con\nsal y pimienta.\nCoced los guisantes hasta que estén bien tiernos, y una\n-vez cocidos escurridles el agua, colocadlos en una fuente\nhonda y bañadlos con el salpicón.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "guisantes",
+      "cebolla",
+      "perejil",
+      "huevo duro",
+      "aceite",
+      "vinagre",
+      "sal",
+      "pimienta",
+      "agua"
+    ]
   },
   {
     "name": "Judías verdes en ensalada",
@@ -87,7 +166,16 @@
     "originalText": "Se escogen las judías quitándoles con cuidado los filamen-\ntos verdes, que resultan tan desagradables si la operación\nse hace con delicada escrupulosidad, se cuecen y una vez co-^\n5\n\ncidas se les escurre el agua mezclándoles el indispensable re¬\nfrito de aceite, ajos y pimentón, y ya colocadas en la fuente\nse espolvorean con picadillo de huevo cocido.\nJudías verdes en salsa amarilla.\nPreparad una salsa deshaciendo en el mortero cuatro\nyemas de huevo, cocidas, y una patata. Cuando están bien\ndeshechas agregadle poco á poco aceite muy bueno y revol¬\nved para que se mezcle bien; terminad añadiendo vinagre, pi¬\nmienta y sal, y bañad con esta salsa las judías calientes, colo¬\ncadas en una fuente y escurridas del agua de la cocción.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "judías verdes",
+      "agua",
+      "aceite",
+      "ajo",
+      "pimentón",
+      "huevo duro"
+    ],
+    "ingredientsUncertain": true
   },
   {
     "name": "Fríjoles negros",
@@ -97,7 +185,22 @@
     "originalText": "Póngase á cocer un cuarterón de fríjoles. Cuando aun no\nestán cocidos y conservan alguna agua se retiran.\nEn uná'cacerola se pone aceite con dos dientes de ajo y\nunas cuantas cebollas picadas.\nSe hacen dorar á fuego vivo. Unanse al refrito unos cuan¬\ntos pimientos morrones, tomates y jamón, todo ello reducido\ná picadillo, una hoja de laurel, cominos, una cucharada de vi¬\nnagre, sal y pimienta. Cuando todo está á punto se unen los\nfríjoles con la pequeña cantidad de agua que conservan, ha¬\nciendo espesar la salsa con los mismos fríjoles reducidos á\npasta fina en el mortero.\nDespués de haber cocido un cuarto de hora se separan\ndel fuego y se dejan al lado de éste un momento, sirviéndolos\ndespués.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "frijoles negros",
+      "agua",
+      "aceite",
+      "ajo",
+      "cebolla",
+      "pimiento",
+      "tomate",
+      "jamón",
+      "laurel",
+      "comino",
+      "vinagre",
+      "sal",
+      "pimienta"
+    ]
   },
   {
     "name": "Judías con tomate",
@@ -107,7 +210,19 @@
     "originalText": "Cocidas las judías en agua con sal se les escurre el agua\ny se les hace un refrito de aceite, ajos, cebolla, perejil y pi¬\nmentón.\nSe colocan en la fuente, se bañan con salsa de tomate y se\nsirven con picadillo de huevo cocido.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "judías blancas",
+      "agua",
+      "sal",
+      "aceite",
+      "ajo",
+      "cebolla",
+      "perejil",
+      "pimentón",
+      "salsa de tomate",
+      "huevo duro"
+    ]
   },
   {
     "name": "Patatas estofadas",
@@ -117,7 +232,19 @@
     "originalText": "Se cuecen á medio cocer patatas cortadas en dos ó tres\npedazos y convenientemente mondadas. Se les escurre el agua\ny se rocían con aceite crudo y vino blanco, agregándoles ade¬\nmás una cabeza de ajo, una rama de perejil, dos cebollas, la\nsal necesaria, pimienta y una hoja de laurel. Se tapa la tartera\ncolocando un papel de estraza debajo del tiesto y se hacen\ncocer las patatas á fuego lento. Cuando las cebollas estén\nblandas se colocan las patatas en la fuente y se vierte por en¬\ncima de ellas el resto del contenido de la tartera.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "patata",
+      "agua",
+      "aceite",
+      "vino blanco",
+      "ajo",
+      "perejil",
+      "cebolla",
+      "sal",
+      "pimienta",
+      "laurel"
+    ]
   },
   {
     "name": "Coliflor al natural",
@@ -127,7 +254,14 @@
     "originalText": "Se pone á hervir agua con bastante cantidad de sal.\nSe escogen piñas bien blancas de coliflor y se hacen cocer\nhasta que estén en punto.\nSe escurren y se sirven en una fuente y sobre una servi¬\nlleta. Aparte se sirve aceite y vinagre, salpicón ó salsa cruda.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "coliflor",
+      "agua",
+      "sal",
+      "aceite",
+      "vinagre"
+    ]
   },
   {
     "name": "Calabacines guisados",
@@ -137,7 +271,15 @@
     "originalText": "Hay dias en que uno no tiene gana absolutamente ninguna\nde escribir. A los que somos algo vagos nos pasa esto con\nmás frecuencia que á los mortales indiferentes á la holganza ó\nque saben sobreponerse á ella y la dominan y aun la despre¬\ncian en el momento de ser acometidos de sus efectos.\n¡Pero lo tratan á uno con tanto cariño!\n—Picadillo, ¿no se te ocurre nada sobre cualquier cosa?\nA todo esto, sonrisa del demandante y palmadita en el\nhombro.\n—Ya veremos, contesto; y busca y rebusca allá en el inte¬\nrior del cráneo algo sobre qué escribir; y, en efecto, el cráneo\nse siente olmo y dice que no da peras. Pero la pluma está en¬\ntintada en la mano, las cuartillas en el bade, y la mano desean¬\ndo hacer garabatos en las cuartillas. La vista fija en la pared\nde enfrente, como si la pared pudiese proporcionar lo que\nfalta, y... nada.\nEncendamos un cigarrillo. Fumémoslo, miremos la boca¬\nnada de humo por si de ella deducimos algo, por si nos sumi¬\nnistra ideas, por si nos da aunque no sea más que un pretexto.\nNada tampoco. El humo se deshace,» y tú, Picadillo, te\nquedas sentado en la esquina del escaño rojo con la mirada\nen la pared de enfrente, la pluma entintada en la mano y las\ncuartillas en el bade.\nVienen urros, se marchan los otros, tú contestas con indi¬\nferencia á los que te saludan, y en la misma indiferencia te\ndespides de los que te dicen adiós.\nNo te das cuenta de lo que pasa á tu alrededor, cuando\nun cajista te despierta de tu letargo y entregándote un papel\nte dice: «Aquí tiene usted la prueba».\n\nEs un pliego de mi libro de Cocina; puede que esto me\nsuministre la idea. Leamos: «Calabacines guisados.» Bueno.\nResultó la idea un calabacín, pero otras hay que resultan\npeores. A fusilar la receta, que con esto no hago daño á na¬\ndie, puesto que me fusilo á mi mismo, y al propio tiempo\ncumplo con el amigo de la sonrisa cariñosa y la palmadita en\nel hombro.\nSe mondan los calabacines y después se cortan en el sen¬\ntido de su longitud, extrayéndoles las semillas. Se colocan en\nuna tartera y se cubren con buen caldo, haciéndolos cocer á\nfuego lento. Se fríen cebollas y ajo, todo picado, y se les in¬\ncorpora. Cuando los calabacines estén blandos se deshacen en\nel mortero dos yemas de huevo cocido y se unen á la salsa\n•que se liga además con una yema de huevo batido. Hecho es-",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "calabacín",
+      "caldo",
+      "cebolla",
+      "ajo",
+      "huevo"
+    ],
+    "ingredientsUncertain": true
   },
   {
     "name": "Huevos guisados con patatas",
@@ -147,7 +289,18 @@
     "originalText": "Cortadas las patatas en dos ó tres trozos, según el tamaño^\nse cuecen con sal, perejil y un par de cebollas enteras.\nCuando están cocidas se les escurre el agua casi en su to¬\ntalidad y se le añaden huevos cocidos y partidos á la mitad.\nSe hace un refrito de aceite, ajos, cebollas y perejil, todo\npicado, y pimentón, y se une á los huevos y á las patatas, sir¬\nviéndolos después.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "patata",
+      "sal",
+      "perejil",
+      "cebolla",
+      "agua",
+      "huevo duro",
+      "aceite",
+      "ajo",
+      "pimentón"
+    ]
   },
   {
     "name": "Sardinas cocidas con patatas",
@@ -157,7 +310,16 @@
     "originalText": "Hácese hervir agua y tan pronto está hirviendo se le agre¬\ngan patatas pequeñas, mondadas y cortadas á la mitad, sal y\ntres ó cuatro cebollas enteras.\nCuando las patatas están cocidas se añaden las sardinas\ndespojadas de cabeza y tripa y convenientemente lavadas. A\nlos cuatro ó cinco minutos se retiran del fuego, se les escurre\ncasi toda el agua y se ponen en la fuente, en donde se sazo¬\nnan con aceite y vinagre, sirviéndolas inmediatamente.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "sardinas",
+      "patata",
+      "agua",
+      "sal",
+      "cebolla",
+      "aceite",
+      "vinagre"
+    ]
   },
   {
     "name": "Sardinas guisadas",
@@ -167,7 +329,16 @@
     "originalText": "Limpias las sardinas como hemos indicado ya en diferentes\nrecetas, se colocan en una cazuela por capas, alternando cada\nuna de éstas con otra de cebolla y perejil picado. Cuando el\nrecipiente está lleno se les pone á las sardinas la sal necesaria,\nespolvoreándolas con pimentón y rociándolas de aceite y\nagua. Se colocan á la lumbre, procurando que hiervan á fuego\n\nSentó para que el guiso no se pegue al fondo de la vasija, y\nal transcurrir media hora se retiran y se sirven en la misma\n•\ncazuela.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "sardinas",
+      "cebolla",
+      "perejil",
+      "sal",
+      "pimentón",
+      "aceite",
+      "agua"
+    ]
   },
   {
     "name": "Sardinas con arroz",
@@ -177,7 +348,14 @@
     "originalText": "Se prepara un refrito de cebollas picadas con un poco de\npimentón. Cuando la cebolla empieza á ablandarse, se incor¬\npora á las sardinas que se deseen preparar, bien limpias y li¬\nbres de las escamas. Se les dan unas vueltas sobre fuego vivo\ny se le añade luego caldo de carne.\nAl entrar en ebullición se echa el arroz (una medida por\ncada dos de caldo), revolviéndolo nada más que lo preciso\npara que no se pegue al fondo de la vasija, y teniendo cuidado\nde no deshacer los pescados.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "sardinas",
+      "cebolla",
+      "pimentón",
+      "caldo de carne",
+      "arroz"
+    ]
   },
   {
     "name": "Sardinas con tomate",
@@ -187,7 +365,15 @@
     "originalText": "Tal como vienen del mar las sardinas se secan con un trapo\n■y se les pone alguna sal molida, colocándolas sobre el fuego\nen un asador.\nCuando están asadas se les quita la piel.\nSe colocan en la fuente, se adornan con lechugas, pepinos\n[y aceitunas deshuesadas, y al tiempo de servirlas se bañan con\nsalsa de tomate del tiempo, ó de conserva, en defecto de\naquélla.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "sardinas",
+      "sal",
+      "lechuga",
+      "pepino",
+      "aceitunas sin hueso",
+      "salsa de tomate"
+    ]
   },
   {
     "name": "Sardinas con pimientos y tomates",
@@ -197,7 +383,16 @@
     "originalText": "Se parten en cuatro trozos los pimientos y tomates; se'\ndividen en ruedas las cebollas necesarias y se pica perejil. Se-\nreúne todo, y se extiende en el fondo de una cazuela una capa\nde la mezcla. Cuando la tartera está llena se sala su contenido\ny se rocía con aceite.\nSe hace cocer á fuego lento hasta que todo esté en punto,\nteniendo cuidado de colocar debajo del tiesto un papel de¬\nestraza.",
     "origin": "Manuel María Puga y Parga (Picadillo), La cocina práctica, 4.ª edición (1913), Tip. de «El Noroeste». Texto original, transcripción digital pendiente de cotejo con la página impresa. Dominio público en España.",
     "originKind": "historical",
-    "historical": true
+    "historical": true,
+    "ingredients": [
+      "sardinas",
+      "pimiento",
+      "tomate",
+      "cebolla",
+      "perejil",
+      "sal",
+      "aceite"
+    ]
   },
   {
     "name": "Sopa económica",
@@ -208,7 +403,18 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 7 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 7
+    "page": 7,
+    "ingredients": [
+      "aceite",
+      "cebolla",
+      "ajo",
+      "tomate",
+      "perejil",
+      "sal",
+      "agua",
+      "pan",
+      "huevo"
+    ]
   },
   {
     "name": "Sopa de pescado",
@@ -219,7 +425,19 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 15 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 15
+    "page": 15,
+    "ingredients": [
+      "pescado",
+      "aceite",
+      "patata",
+      "cebolla",
+      "ajo",
+      "laurel",
+      "perejil",
+      "agua",
+      "sal",
+      "pan"
+    ]
   },
   {
     "name": "Sopa Julién",
@@ -230,7 +448,18 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 20 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 20
+    "page": 20,
+    "ingredients": [
+      "caldo de cocido",
+      "nabo",
+      "zanahoria",
+      "cebolleta",
+      "patata",
+      "coles de Bruselas",
+      "hierbas Julién",
+      "pan"
+    ],
+    "ingredientsUncertain": true
   },
   {
     "name": "Habichuelas rehogadas",
@@ -241,7 +470,18 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 23 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 23
+    "page": 23,
+    "ingredients": [
+      "habichuelas",
+      "ajo",
+      "cebolla",
+      "aceite",
+      "vinagre",
+      "sal",
+      "laurel",
+      "pimienta",
+      "agua"
+    ]
   },
   {
     "name": "Potaje de habichuelas blancas",
@@ -252,7 +492,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 25 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 25
+    "page": 25,
+    "ingredients": [
+      "habichuelas blancas",
+      "ajo",
+      "aceite",
+      "cebolla",
+      "tomate",
+      "butifarra catalana",
+      "agua",
+      "huevo duro"
+    ]
   },
   {
     "name": "Pescado a la vinagreta",
@@ -263,7 +513,16 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 105 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 105
+    "page": 105,
+    "ingredients": [
+      "huevo duro",
+      "aceitunas",
+      "pepinillos",
+      "cebolla",
+      "aceite",
+      "vinagre",
+      "pescado"
+    ]
   },
   {
     "name": "Pescado aragonés",
@@ -274,7 +533,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 107 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 107
+    "page": 107,
+    "ingredients": [
+      "pescado",
+      "harina",
+      "cebolla",
+      "salsa de tomate",
+      "perejil",
+      "pimentón",
+      "aceite",
+      "caldo"
+    ]
   },
   {
     "name": "Pescado al horno",
@@ -285,7 +554,21 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 114 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 114
+    "page": 114,
+    "ingredients": [
+      "pescado",
+      "sal",
+      "aceite",
+      "tomate",
+      "laurel",
+      "orégano",
+      "pimentón",
+      "perejil",
+      "ajo",
+      "cebolla",
+      "vino seco",
+      "huevo duro"
+    ]
   },
   {
     "name": "Bacalao ligero",
@@ -296,7 +579,16 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 118 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 118
+    "page": 118,
+    "ingredients": [
+      "bacalao",
+      "agua",
+      "sal",
+      "pimienta",
+      "aceite",
+      "ajo",
+      "perejil"
+    ]
   },
   {
     "name": "Bacalao en cazuela",
@@ -307,7 +599,15 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 119 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 119
+    "page": 119,
+    "ingredients": [
+      "bacalao",
+      "pan rallado",
+      "ajo",
+      "perejil",
+      "aceite",
+      "agua"
+    ]
   },
   {
     "name": "Bacalao zaragozano",
@@ -318,7 +618,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 120 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 120
+    "page": 120,
+    "ingredients": [
+      "bacalao",
+      "aceite",
+      "cebolla",
+      "patata",
+      "tomate",
+      "agua",
+      "perejil",
+      "pimienta"
+    ]
   },
   {
     "name": "Bacalao estofado",
@@ -329,7 +639,14 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 125 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 125
+    "page": 125,
+    "ingredients": [
+      "bacalao",
+      "cebolla",
+      "ajo",
+      "laurel",
+      "aceite"
+    ]
   },
   {
     "name": "Coliflor a la Pepeta",
@@ -340,7 +657,16 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 150 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 150
+    "page": 150,
+    "ingredients": [
+      "coliflor",
+      "ajo",
+      "perejil",
+      "apio",
+      "pan",
+      "vinagre",
+      "aceite"
+    ]
   },
   {
     "name": "Judías verdes alborotadas",
@@ -351,7 +677,15 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 151 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 151
+    "page": 151,
+    "ingredients": [
+      "judías verdes",
+      "agua",
+      "sal",
+      "aceite",
+      "perejil",
+      "pimiento"
+    ]
   },
   {
     "name": "Alcachofas guisadas",
@@ -362,7 +696,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 155 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 155
+    "page": 155,
+    "ingredients": [
+      "alcachofa",
+      "agua",
+      "caldo",
+      "sal",
+      "pimienta",
+      "cebolla",
+      "aceite",
+      "harina"
+    ]
   },
   {
     "name": "Verdura de alcachofas",
@@ -373,7 +717,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 157 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 157
+    "page": 157,
+    "ingredients": [
+      "alcachofa",
+      "agua",
+      "sal",
+      "ajo",
+      "perejil",
+      "pimienta",
+      "aceite",
+      "vinagre"
+    ]
   },
   {
     "name": "Habichuelas tiernas en su jugo",
@@ -384,7 +738,16 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 158 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 158
+    "page": 158,
+    "ingredients": [
+      "habichuelas tiernas",
+      "cebolla",
+      "ajo",
+      "pimienta",
+      "sal",
+      "jamón",
+      "aceite"
+    ]
   },
   {
     "name": "Patatas salpiqué",
@@ -395,7 +758,17 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 170 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 170
+    "page": 170,
+    "ingredients": [
+      "patata",
+      "sal",
+      "pimienta",
+      "huevo duro",
+      "ajo",
+      "perejil",
+      "aceite"
+    ],
+    "ingredientsUncertain": true
   },
   {
     "name": "Ensalada inglesa",
@@ -406,7 +779,15 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 187 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 187
+    "page": 187,
+    "ingredients": [
+      "carne del cocido",
+      "huevo duro",
+      "ajo",
+      "aceite",
+      "vinagre",
+      "sal"
+    ]
   },
   {
     "name": "Ensalada rusa",
@@ -417,7 +798,23 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 189 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 189
+    "page": 189,
+    "ingredients": [
+      "habichuelas tiernas",
+      "patata",
+      "guisantes",
+      "remolacha",
+      "zanahoria",
+      "huevo duro",
+      "anchoas",
+      "alcaparras",
+      "aceitunas",
+      "lechuga",
+      "aceite",
+      "vinagre",
+      "sal",
+      "pimienta"
+    ]
   },
   {
     "name": "Bacalao guisado",
@@ -428,7 +825,21 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 120 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 120
+    "page": 120,
+    "ingredients": [
+      "bacalao",
+      "aceite",
+      "ajo",
+      "cebolla",
+      "tomate",
+      "patata",
+      "agua",
+      "almendras",
+      "perejil",
+      "azafrán",
+      "harina",
+      "sal"
+    ]
   },
   {
     "name": "Bacalao hervido con huevos duros",
@@ -439,7 +850,19 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 125 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 125
+    "page": 125,
+    "ingredients": [
+      "bacalao",
+      "agua",
+      "patata",
+      "ajo",
+      "cebolla",
+      "boniato",
+      "huevo duro",
+      "aceite",
+      "vinagre",
+      "perejil"
+    ]
   },
   {
     "name": "Pescado en salsa verde",
@@ -450,7 +873,15 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 115 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 115
+    "page": 115,
+    "ingredients": [
+      "merluza",
+      "sal",
+      "ajo",
+      "perejil",
+      "harina",
+      "agua"
+    ]
   },
   {
     "name": "Habichuelas alfonsinas",
@@ -461,7 +892,18 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 25 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 25
+    "page": 25,
+    "ingredients": [
+      "habichuelas",
+      "aceite",
+      "cebolla",
+      "ajo",
+      "tomate",
+      "costillas de cerdo",
+      "almendras",
+      "piñones",
+      "avellanas"
+    ]
   },
   {
     "name": "Ensalada francesa a lo Saint-Philippe",
@@ -472,7 +914,14 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 189 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 189
+    "page": 189,
+    "ingredients": [
+      "anchoas",
+      "aceite",
+      "vinagre",
+      "perejil",
+      "huevo duro"
+    ]
   },
   {
     "name": "Bacalao a la americana",
@@ -483,7 +932,19 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 121 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 121
+    "page": 121,
+    "ingredients": [
+      "bacalao",
+      "aceite",
+      "cebolla",
+      "ajo",
+      "perejil",
+      "almendras",
+      "pasas",
+      "laurel",
+      "tomate",
+      "pimiento"
+    ]
   },
   {
     "name": "Carne al gratén",
@@ -494,7 +955,18 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 49 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 49
+    "page": 49,
+    "ingredients": [
+      "carne",
+      "caldo",
+      "vino blanco",
+      "pepinillo",
+      "perejil",
+      "cebolleta",
+      "sal",
+      "pimienta",
+      "pan rallado"
+    ]
   },
   {
     "name": "Conejo guisado",
@@ -505,7 +977,20 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 70 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 70
+    "page": 70,
+    "ingredients": [
+      "conejo",
+      "aceite",
+      "perejil",
+      "ajo",
+      "pimienta",
+      "agua",
+      "laurel",
+      "clavo de olor",
+      "canela",
+      "alcaparras o limón"
+    ],
+    "ingredientsUncertain": true
   },
   {
     "name": "Estofado de carne",
@@ -516,6 +1001,19 @@
     "origin": "Eladia Martorell Faure (Eladia M., viuda de Carpinell), Carmencita o La buena cocinera, Barcelona, 1899, p. 50 (impresa, aproximada). Transcripción digital pendiente de cotejo; obra original en dominio público en España.",
     "originKind": "historical",
     "historical": true,
-    "page": 50
+    "page": 50,
+    "ingredients": [
+      "carne",
+      "pimienta",
+      "sal",
+      "aceite",
+      "ajo",
+      "tomate",
+      "cebolla",
+      "patata",
+      "laurel",
+      "vino",
+      "agua"
+    ]
   }
 ]
