@@ -1,0 +1,8 @@
+# Cádiz · captación provincial
+Copiar los archivos de este ZIP a la raíz del repositorio respetando las carpetas. Sustituir solo functions/api/planes-gratis.js. La portada y demás provincias no se modifican.
+GitHub Actions > Cádiz · captación provincial > Run workflow (también se inicia con push a la carpeta y está programado cada lunes a las 06:05 UTC).
+Reutiliza los secrets CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID, variables SEVILLA_D1_DATABASE_ID y SEVILLA_D1_DATABASE_NAME, y binding ACTIVIDADES_DB. No crear otra D1.
+La tabla cadiz_captacion es independiente. La integración usa la paginación y filtros existentes. La fuente institucional de la Junta ya conectada se conserva; no se vuelve a descargar en el nuevo captador.
+Fuentes automáticas: Campo de Gibraltar (calendario HTML y hasta 24 fichas Schema.org por actualización), Grazalema con Encanto (iCalendar), Cádiz (HTML), Jerez (HTML), Chiclana (HTML), Guía de Cádiz (HTML), Carnaval de Cádiz (REST JSON).
+No se infiere gratuidad por falta de precio, ni se descartan planes de pago. La selección inicial añade enlaces de programación y visitas revisadas, con caducidad; verificar festivos y horarios en origen. Consultar el resumen.json de cada ejecución para saber qué fuente ha fallado. Si falla una fuente, los registros vigentes ya almacenados se conservan hasta su fecha final; las cancelaciones no se garantizan si la fuente no las publica. La extracción de Guía de Cádiz es la primera página y la de Chiclana el listado visible. Ampliar paginación en futuras iteraciones.
+El proceso prueba SQL dos veces en SQLite y comprueba paginación y filtros con D1 simulado. No escribe en D1 hasta que GitHub Actions use los secrets existentes.
