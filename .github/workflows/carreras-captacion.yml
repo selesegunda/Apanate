@@ -1,0 +1,46 @@
+name: ¡Sal corriendo! · Descarga de carreras
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 6 * * 1'
+  push:
+    branches: [main, master]
+    paths:
+      - 'herramientas/carreras/**'
+      - '.github/workflows/carreras-captacion.yml'
+permissions:
+  contents: read
+concurrency:
+  group: carreras-captacion
+  cancel-in-progress: false
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: python -m pip install -r herramientas/carreras/requirements.txt
+      - name: Comprobar el descargador
+        run: python -m unittest discover -s herramientas/carreras -p 'test_*.py'
+      - name: Descargar las carreras
+        env:
+          RFEA_REUTILIZACION: ${{ vars.RFEA_REUTILIZACION }}
+          AGENDA_RUNNER_REUTILIZACION: ${{ vars.AGENDA_RUNNER_REUTILIZACION }}
+        run: |
+          set -eu
+          args=()
+          if [ "$RFEA_REUTILIZACION" = "1" ]; then args+=(--permitir-rfea); fi
+          if [ "$AGENDA_RUNNER_REUTILIZACION" = "1" ]; then args+=(--permitir-agenda-runner); fi
+          python herramientas/carreras/descargar.py "${args[@]}"
+      - name: Guardar resultados y diagnóstico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sal-corriendo
+          path: herramientas/carreras/salida/
+          if-no-files-found: warn
+          retention-days: 28
