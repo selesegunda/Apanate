@@ -2,39 +2,40 @@
   "schema_version": 1,
   "title": "¡Sal corriendo!",
   "from": "2026-12-22",
-  "to": "2027-12-31",
-  "total": 115,
+  "to": "2027-12-22",
+  "total": 150,
   "provinces": {
     "A Coruña": 2,
     "Albacete": 1,
-    "Alicante": 15,
-    "Almería": 5,
+    "Alicante": 20,
+    "Almería": 6,
     "Barcelona": 4,
-    "Bizkaia": 5,
-    "Burgos": 2,
-    "Cantabria": 4,
+    "Bizkaia": 7,
+    "Burgos": 5,
+    "Cantabria": 7,
     "Castellón": 3,
     "Ciudad Real": 4,
     "Cáceres": 1,
-    "Cádiz": 5,
+    "Cádiz": 6,
     "Gipuzkoa": 7,
     "Granada": 1,
-    "Huelva": 4,
-    "Illes Balears": 3,
+    "Huelva": 5,
+    "Illes Balears": 4,
     "Jaén": 1,
     "León": 2,
     "Madrid": 7,
-    "Murcia": 9,
+    "Murcia": 17,
     "Málaga": 2,
+    "Palencia": 1,
     "Salamanca": 1,
-    "Santa Cruz de Tenerife": 1,
-    "Segovia": 2,
-    "Sevilla": 4,
-    "Toledo": 3,
-    "Valencia": 12,
-    "Valladolid": 2,
+    "Santa Cruz de Tenerife": 2,
+    "Segovia": 3,
+    "Sevilla": 5,
+    "Toledo": 4,
+    "Valencia": 15,
+    "Valladolid": 3,
     "Zaragoza": 1,
-    "Álava": 1,
+    "Álava": 2,
     "Ávila": 1
   },
   "events": [
@@ -183,6 +184,42 @@
       "id": "carrera-e6854bb8073366d349b9"
     },
     {
+      "title": "XXXVIII SAN SILVESTRE DE HUÉRCAL OVERA 2026",
+      "city": "Huércal-Overa",
+      "province": "Almería",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/xxxviii-san-silvestre-de-huercal-overa-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/xxxviii-san-silvestre-de-huercal-overa-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-58c1e4a5fb2238c9@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/xxxviii-san-silvestre-de-huercal-overa-2026"
+        }
+      ],
+      "id": "carrera-254574527d9a39b82a7d"
+    },
+    {
       "title": "SAN SILVESTRE POPULAR CEHEGINERA",
       "city": "Cehegín",
       "province": "Murcia",
@@ -217,6 +254,44 @@
         }
       ],
       "id": "carrera-bb1b1d705b1c41bdffbb"
+    },
+    {
+      "title": "XVIII CARRERA POPULAR SOLIDARIA NAVIDEÑA DE JUMILLA 2026",
+      "city": "Jumilla",
+      "province": "Murcia",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/xviii-carrera-popular-solidaria-navidena-de-jumilla-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/xviii-carrera-popular-solidaria-navidena-de-jumilla-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-dd778b39197cd59c@agenda-runner.com",
+      "tags": [
+        "solidaria"
+      ],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/xviii-carrera-popular-solidaria-navidena-de-jumilla-2026"
+        }
+      ],
+      "id": "carrera-cc632e9de0edb7d860e6"
     },
     {
       "title": "1º CARRERA POPULAR ESPINARDO, POR UN CORAZÓN SANO",
@@ -363,6 +438,44 @@
       "id": "carrera-16fd79344d0a07b12ceb"
     },
     {
+      "title": "XIII SAN SILVESTRE SOLIDARIA ABARÁN 2026",
+      "city": "Murcia",
+      "province": "Murcia",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/xiii-san-silvestre-solidaria-abaran-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/xiii-san-silvestre-solidaria-abaran-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-8db3c3db7005afe6@agenda-runner.com",
+      "tags": [
+        "solidaria"
+      ],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/xiii-san-silvestre-solidaria-abaran-2026"
+        }
+      ],
+      "id": "carrera-3dab4c0b3fbe171736b1"
+    },
+    {
       "title": "XXXIX SAN SILVESTRE EL EJIDO 2026",
       "city": "El Ejido",
       "province": "Almería",
@@ -472,6 +585,78 @@
       ]
     },
     {
+      "title": "XVI SAN SILVESTRE ARCHENA 2026",
+      "city": "Archena",
+      "province": "Murcia",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/xvi-san-silvestre-archena-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/xvi-san-silvestre-archena-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-f7a4b61e2b21c8fa@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/xvi-san-silvestre-archena-2026"
+        }
+      ],
+      "id": "carrera-c7b4dd0d054e87ebb3c9"
+    },
+    {
+      "title": "CARRERA POPULAR LA PARROQUIA EN MARCHA 2026",
+      "city": "Lorca",
+      "province": "Murcia",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/carrera-popular-la-parroquia-en-marcha-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/carrera-popular-la-parroquia-en-marcha-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-de1c5a776e7af662@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/carrera-popular-la-parroquia-en-marcha-2026"
+        }
+      ],
+      "id": "carrera-0efeebcec6342c6724b1"
+    },
+    {
       "title": "IV SAN SILVESTRE MULA 2026",
       "city": "Mula",
       "province": "Murcia",
@@ -506,6 +691,42 @@
         }
       ],
       "id": "carrera-187d913d83f17df5105f"
+    },
+    {
+      "title": "VI TRAIL MAJAL BLANCO",
+      "city": "Torreguil",
+      "province": "Murcia",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "trail",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/vi-trail-majal-blanco",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/vi-trail-majal-blanco",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-75ef8e3c03310755@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/vi-trail-majal-blanco"
+        }
+      ],
+      "id": "carrera-f07fe3f96e3e3fbec236"
     },
     {
       "title": "RUNCÁNCER ALCÀSSER 2026",
@@ -799,6 +1020,42 @@
       "id": "carrera-df3bbac8a88147546773"
     },
     {
+      "title": "XX SANT SILVESTRE ALCOIANA 2026",
+      "city": "Alcoy",
+      "province": "Alicante",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://sportmaniacs.com/races/xx-sant-silvestre-alcoiana-2026",
+      "registration_url": null,
+      "source": "sportmaniacs.com · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://sportmaniacs.com/races/xx-sant-silvestre-alcoiana-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-9f8349e88e7effe5@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "sportmaniacs.com · ficha de la prueba",
+          "url": "https://sportmaniacs.com/races/xx-sant-silvestre-alcoiana-2026"
+        }
+      ],
+      "id": "carrera-50a1640af1288d131a02"
+    },
+    {
       "title": "SAN SILVESTRE INTERNACIONAL CREVILLENTINA",
       "city": "Crevillent",
       "province": "Alicante",
@@ -979,6 +1236,78 @@
           "url": "https://atletismorfea.es/calendario/campeonato/san-silvestre-eldense"
         }
       ]
+    },
+    {
+      "title": "12ª SAN SILVESTRE PILAREÑA 2026",
+      "city": "Pilar de la Horadada",
+      "province": "Alicante",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/12a-san-silvestre-pilarena-2026-1290508",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/12a-san-silvestre-pilarena-2026-1290508",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-984f5603909e777f@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/12a-san-silvestre-pilarena-2026-1290508"
+        }
+      ],
+      "id": "carrera-06b876d672f691d291b0"
+    },
+    {
+      "title": "SAN SILVESTRE SANTA POLA",
+      "city": "Santa Pola",
+      "province": "Alicante",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://sansilvestre.clubatletismosantapola.com/",
+      "registration_url": null,
+      "source": "sansilvestre.clubatletismosantapola.com · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://sansilvestre.clubatletismosantapola.com/",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-4aba55fed5103e5e@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "sansilvestre.clubatletismosantapola.com · ficha de la prueba",
+          "url": "https://sansilvestre.clubatletismosantapola.com/"
+        }
+      ],
+      "id": "carrera-8a2f0f9b7795a99bc10c"
     },
     {
       "title": "B100 Cursa dels Nassos",
@@ -1198,6 +1527,150 @@
         }
       ],
       "id": "carrera-21b76dbe4f7b1bd9b120"
+    },
+    {
+      "title": "SAN SILVESTRE DE CARTAGENA 2026",
+      "city": "Cartagena",
+      "province": "Murcia",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/san-silvestre-de-cartagena-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/san-silvestre-de-cartagena-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-2afe985464353707@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/san-silvestre-de-cartagena-2026"
+        }
+      ],
+      "id": "carrera-c00358dd74ea01e16123"
+    },
+    {
+      "title": "SAN SILVESTRE CIUDAD DE LORCA 2026",
+      "city": "Murcia",
+      "province": "Murcia",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/san-silvestre-ciudad-de-lorca-2026-1291516",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/san-silvestre-ciudad-de-lorca-2026-1291516",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-127f32db22320174@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/san-silvestre-ciudad-de-lorca-2026-1291516"
+        }
+      ],
+      "id": "carrera-9a5d30bc5caf63504a4d"
+    },
+    {
+      "title": "SAN SILVESTRE DE MURCIA 2026",
+      "city": "Murcia",
+      "province": "Murcia",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "san-silvestre",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://www.alcanzatumeta.es/san-silvestre-de-murcia-2026",
+      "registration_url": null,
+      "source": "www.alcanzatumeta.es · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://www.alcanzatumeta.es/san-silvestre-de-murcia-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-7c1b03521f656f93@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "www.alcanzatumeta.es · ficha de la prueba",
+          "url": "https://www.alcanzatumeta.es/san-silvestre-de-murcia-2026"
+        }
+      ],
+      "id": "carrera-5be6ed1aca26072f43c2"
+    },
+    {
+      "title": "CIRCUIT VALL DE SEGO CARRERES POPULARS 2026",
+      "city": "Faura",
+      "province": "Valencia",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://sportmaniacs.com/races/circuit-vall-de-sego-carreres-populars-2026",
+      "registration_url": null,
+      "source": "sportmaniacs.com · ficha de la prueba",
+      "source_id": "organizador-enlace",
+      "source_url": "https://sportmaniacs.com/races/circuit-vall-de-sego-carreres-populars-2026",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "carrera-06c2eecb25496ebb@agenda-runner.com",
+      "tags": [],
+      "sources": [
+        {
+          "source_id": "organizador-enlace",
+          "name": "sportmaniacs.com · ficha de la prueba",
+          "url": "https://sportmaniacs.com/races/circuit-vall-de-sego-carreres-populars-2026"
+        }
+      ],
+      "id": "carrera-23863c07623c51978567"
     },
     {
       "title": "I CARRERA LA DE INVIERNO ALQUERÍAS",
@@ -3406,6 +3879,201 @@
       ]
     },
     {
+      "title": "XXX Medio Maratón Las Galletas 2027",
+      "city": "AroNa",
+      "province": "Santa Cruz de Tenerife",
+      "start": "2027-04-04",
+      "end": "2027-04-04",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/xxx-medio-maraton-las-galletas-2027",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xxx-medio-maraton-las-galletas-2027",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-04119ca819f8170b3008",
+      "official_url": "https://www.mediomaratongalletas.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/xxx-medio-maraton-las-galletas-2027"
+        }
+      ]
+    },
+    {
+      "title": "10 Km en Ruta Villa de Laredo",
+      "city": "Laredo",
+      "province": "Cantabria",
+      "start": "2027-04-10",
+      "end": "2027-04-10",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [
+        10.0
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/10-km-en-ruta-villa-de-laredo-4",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/10-km-en-ruta-villa-de-laredo-4",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-adeba2996499ac456e25",
+      "official_url": "https://10kmlaredo.es/reglamento/",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/10-km-en-ruta-villa-de-laredo-4"
+        }
+      ]
+    },
+    {
+      "title": "Santa Eularia Ibiza Marathon",
+      "city": "Ibiza",
+      "province": "Illes Balears",
+      "start": "2027-04-10",
+      "end": "2027-04-10",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "maraton",
+      "distance_km": [
+        42.195
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/santa-eularia-ibiza-marathon-4",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/santa-eularia-ibiza-marathon-4",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-99013dced85d961d5407",
+      "official_url": "https://www.ibizamarathon.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/santa-eularia-ibiza-marathon-4"
+        }
+      ]
+    },
+    {
+      "title": "54ª Media Maratón Internacional Ciudad de Elche y III 10K",
+      "city": "Elche",
+      "province": "Alicante",
+      "start": "2027-04-11",
+      "end": "2027-04-11",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        10.0,
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/54a-media-maraton-internacional-ciudad-de-elche-y-iii-10k",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/54a-media-maraton-internacional-ciudad-de-elche-y-iii-10k",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-d90828556b7ec21da405",
+      "official_url": "https://www.mediaelche.es",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/54a-media-maraton-internacional-ciudad-de-elche-y-iii-10k"
+        }
+      ]
+    },
+    {
+      "title": "Viamed Media Maratón Ciudad de Chiclana",
+      "city": "Chiclana de la Frontera",
+      "province": "Cádiz",
+      "start": "2027-04-11",
+      "end": "2027-04-11",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/viamed-media-maraton-ciudad-de-chiclana-0",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/viamed-media-maraton-ciudad-de-chiclana-0",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-3679dc1095524d12b156",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/viamed-media-maraton-ciudad-de-chiclana-0"
+        }
+      ]
+    },
+    {
       "title": "XV Carrera Bomberos de Madrid - Decimas",
       "city": "Madrid",
       "province": "Madrid",
@@ -3595,6 +4263,81 @@
       ]
     },
     {
+      "title": "43 Milla Urbana de Aranda de Duero",
+      "city": "Aranda De Duero",
+      "province": "Burgos",
+      "start": "2027-05-15",
+      "end": "2027-05-15",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/43-milla-urbana-de-aranda-de-duero",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/43-milla-urbana-de-aranda-de-duero",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-ecc070912667ce5dc477",
+      "official_url": "https://www.arandactiva.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/43-milla-urbana-de-aranda-de-duero"
+        }
+      ]
+    },
+    {
+      "title": "IX Edición 10K Huelva Puerto del Descubrimiento",
+      "city": "Huelva",
+      "province": "Huelva",
+      "start": "2027-05-29",
+      "end": "2027-05-29",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [
+        10.0
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/ix-edicion-10k-huelva-puerto-del-descubrimiento",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/ix-edicion-10k-huelva-puerto-del-descubrimiento",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-641cd8212511b6174120",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/ix-edicion-10k-huelva-puerto-del-descubrimiento"
+        }
+      ]
+    },
+    {
       "title": "Carrera de la Primavera",
       "city": "Jerez de la Frontera",
       "province": "Cádiz",
@@ -3633,6 +4376,83 @@
       "id": "carrera-1e917863d3291dbf0493"
     },
     {
+      "title": "10K Internacional Summer Race Santa Pola 2027",
+      "city": "Santa Pola",
+      "province": "Alicante",
+      "start": "2027-06-05",
+      "end": "2027-06-05",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [
+        10.0
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/10k-internacional-summer-race-santa-pola-2027",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/10k-internacional-summer-race-santa-pola-2027",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-6c8cf9988d361263ecc9",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/10k-internacional-summer-race-santa-pola-2027"
+        }
+      ]
+    },
+    {
+      "title": "III Media Maratón y 10K Briviesca",
+      "city": "Briviesca",
+      "province": "Burgos",
+      "start": "2027-06-13",
+      "end": "2027-06-13",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        10.0,
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/iii-media-maraton-y-10k-briviesca",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/iii-media-maraton-y-10k-briviesca",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-e0fd511ea34c63a5289c",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/iii-media-maraton-y-10k-briviesca"
+        }
+      ]
+    },
+    {
       "title": "Carrera Urbana Javier Andrade Muñoz",
       "city": "Pozuelo de Calatrava",
       "province": "Ciudad Real",
@@ -3667,6 +4487,44 @@
         }
       ],
       "id": "carrera-116a691fd4e9ddad3c16"
+    },
+    {
+      "title": "10 KM Ribamontan Al Mar",
+      "city": "Galizano",
+      "province": "Cantabria",
+      "start": "2027-08-21",
+      "end": "2027-08-21",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [
+        10.0
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/10-km-ribamontan-al-mar",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/10-km-ribamontan-al-mar",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-37b4cf9c75773f41fe54",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/10-km-ribamontan-al-mar"
+        }
+      ]
     },
     {
       "title": "47 Festival de Ultrafondo de Cantabria - Ciudad de Santander",
@@ -3853,6 +4711,386 @@
           "source_id": "rfea-ficha",
           "name": "RFEA · ficha oficial de la prueba",
           "url": "https://atletismorfea.es/calendario/campeonato/6o-medio-maraton-de-san-sebastian-caja-rural"
+        }
+      ]
+    },
+    {
+      "title": "XXXIX Milla Internacional de Berango",
+      "city": "Berango",
+      "province": "Bizkaia",
+      "start": "2027-10-09",
+      "end": "2027-10-09",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/xxxix-milla-internacional-de-berango",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xxxix-milla-internacional-de-berango",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-4045f9756ec94d440e91",
+      "official_url": "https://www.berangoatletismo.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/xxxix-milla-internacional-de-berango"
+        }
+      ]
+    },
+    {
+      "title": "19 Bilbao Night Half Marathon & 10K",
+      "city": "Bilbao",
+      "province": "Bizkaia",
+      "start": "2027-10-16",
+      "end": "2027-10-16",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        10.0,
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/19-bilbao-night-half-marathon-10k",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/19-bilbao-night-half-marathon-10k",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-8b7c1cf0ce17f9c193dd",
+      "official_url": "https://info@bilbaonightrun.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/19-bilbao-night-half-marathon-10k"
+        }
+      ]
+    },
+    {
+      "title": "XXX Media Maratón y 10km \"Villa del Tratado\" de Tordesillas",
+      "city": "Tordesillas",
+      "province": "Valladolid",
+      "start": "2027-10-17",
+      "end": "2027-10-17",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        10.0,
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/xxx-media-maraton-y-10km-villa-del-tratado-de-tordesillas",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xxx-media-maraton-y-10km-villa-del-tratado-de-tordesillas",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-42b71a7e34b22b434405",
+      "official_url": "https://mmaratontordesillas.es",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/xxx-media-maraton-y-10km-villa-del-tratado-de-tordesillas"
+        }
+      ]
+    },
+    {
+      "title": "48º Media Maratón Sevilla Los Palacios",
+      "city": "Sevilla",
+      "province": "Sevilla",
+      "start": "2027-10-19",
+      "end": "2027-10-19",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/48o-media-maraton-sevilla-los-palacios",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/48o-media-maraton-sevilla-los-palacios",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-8d4bb4a0a8bc66def58e",
+      "official_url": "https://mediamaratonlospalacios.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/48o-media-maraton-sevilla-los-palacios"
+        }
+      ]
+    },
+    {
+      "title": "41 Cross de la Constitución de Aranda de Duero",
+      "city": "Aranda de Duero",
+      "province": "Burgos",
+      "start": "2027-10-23",
+      "end": "2027-10-23",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "cross",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/41-cross-de-la-constitucion-de-aranda-de-duero",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/41-cross-de-la-constitucion-de-aranda-de-duero",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-84fd53494c73dbd36492",
+      "official_url": "https://www.arandactiva.es",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/41-cross-de-la-constitucion-de-aranda-de-duero"
+        }
+      ]
+    },
+    {
+      "title": "73 Cross Internacional Zornotza",
+      "city": "Amorebieta-Etxano",
+      "province": "Bizkaia",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "cross",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/73-cross-internacional-zornotza",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/73-cross-internacional-zornotza",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-a1843cb740fcb7e1443e",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/73-cross-internacional-zornotza"
+        }
+      ]
+    },
+    {
+      "title": "XXXII Carrera Popular Costa de Ajo",
+      "city": "Ajo",
+      "province": "Cantabria",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/xxxii-carrera-popular-costa-de-ajo",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xxxii-carrera-popular-costa-de-ajo",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-a0b7b8ebd409459ab39a",
+      "official_url": "https://www.costadeajo.blogspot.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/xxxii-carrera-popular-costa-de-ajo"
+        }
+      ]
+    },
+    {
+      "title": "XLIV Cross Nacional Castellano Manchego \"Villa de Quintanar\"",
+      "city": "Quintanar de la Orden",
+      "province": "Toledo",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "cross",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/xliv-cross-nacional-castellano-manchego-villa-de-quintanar",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xliv-cross-nacional-castellano-manchego-villa-de-quintanar",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-4e7c3917d55a014e60fd",
+      "official_url": "https://www.quintanardelaorden.es",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/xliv-cross-nacional-castellano-manchego-villa-de-quintanar"
+        }
+      ]
+    },
+    {
+      "title": "Medio Maratón Valencia Trinidad Alfonso Wizz Air",
+      "city": "Valencia",
+      "province": "Valencia",
+      "start": "2027-10-24",
+      "end": "2027-10-24",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "media-maraton",
+      "distance_km": [
+        21.0975
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/medio-maraton-valencia-trinidad-alfonso-wizz-air",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/medio-maraton-valencia-trinidad-alfonso-wizz-air",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-3ba69bc70564e5961c7b",
+      "official_url": "https://valenciaciudaddelrunning.com/medio/medio-maraton/",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/medio-maraton-valencia-trinidad-alfonso-wizz-air"
+        }
+      ]
+    },
+    {
+      "title": "VIII Gran Carrera del Mediterraneo 21K Alicante-Santa Pola",
+      "city": "Alicante",
+      "province": "Alicante",
+      "start": "2027-11-07",
+      "end": "2027-11-07",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "popular",
+      "distance_km": [
+        21.0
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/viii-gran-carrera-del-mediterraneo-21k-alicante-santa-pola",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/viii-gran-carrera-del-mediterraneo-21k-alicante-santa-pola",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-7e6addc7e57090d2f781",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/viii-gran-carrera-del-mediterraneo-21k-alicante-santa-pola"
         }
       ]
     },
@@ -4239,6 +5477,82 @@
       ]
     },
     {
+      "title": "Maratón Valencia Trinidad Alfonso Zurich",
+      "city": "Valencia",
+      "province": "Valencia",
+      "start": "2027-12-05",
+      "end": "2027-12-05",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "maraton",
+      "distance_km": [
+        42.195
+      ],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich-0",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich-0",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-2e1c158ae2f5e12ee60c",
+      "official_url": "https://www.valenciaciudaddelrunning.com",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/maraton-valencia-trinidad-alfonso-zurich-0"
+        }
+      ]
+    },
+    {
+      "title": "LV Cross Nacional Ayuntamiento de Cantimpalos",
+      "city": "Cantimpalos",
+      "province": "Segovia",
+      "start": "2027-12-08",
+      "end": "2027-12-08",
+      "kind": "carreras",
+      "kinds": [
+        "carreras"
+      ],
+      "schedule_type": "sesion",
+      "modality": "cross",
+      "distance_km": [],
+      "distance_text": "",
+      "time": "",
+      "status": "pendiente",
+      "price": "",
+      "url": "https://atletismorfea.es/calendario/campeonato/lv-cross-nacional-ayuntamiento-de-cantimpalos",
+      "registration_url": null,
+      "source": "RFEA · ficha oficial de la prueba",
+      "source_id": "rfea-ficha",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/lv-cross-nacional-ayuntamiento-de-cantimpalos",
+      "license": null,
+      "publicable": true,
+      "provisional": true,
+      "external_id": "",
+      "tags": [],
+      "id": "carrera-cf55e0692e94c05fba5c",
+      "official_url": "https://cantimpalos.es",
+      "sources": [
+        {
+          "source_id": "rfea-ficha",
+          "name": "RFEA · ficha oficial de la prueba",
+          "url": "https://atletismorfea.es/calendario/campeonato/lv-cross-nacional-ayuntamiento-de-cantimpalos"
+        }
+      ]
+    },
+    {
       "title": "10K de Daimiel",
       "city": "Daimiel",
       "province": "Ciudad Real",
@@ -4277,76 +5591,76 @@
       "id": "carrera-033612c803af9c0eeee9"
     },
     {
-      "title": "XLI San Silvestre Internacional Crevillentina Enercoop 2027",
-      "city": "Crevillente",
-      "province": "Alicante",
-      "start": "2027-12-31",
-      "end": "2027-12-31",
+      "title": "XLVII Cross Internacional de Venta de Baños",
+      "city": "Venta de Baños",
+      "province": "Palencia",
+      "start": "2027-12-19",
+      "end": "2027-12-19",
       "kind": "carreras",
       "kinds": [
         "carreras"
       ],
       "schedule_type": "sesion",
-      "modality": "san-silvestre",
+      "modality": "cross",
       "distance_km": [],
       "distance_text": "",
       "time": "",
       "status": "pendiente",
       "price": "",
-      "url": "https://atletismorfea.es/calendario/campeonato/xli-san-silvestre-internacional-crevillentina-enercoop-2027",
+      "url": "https://atletismorfea.es/calendario/campeonato/xlvii-cross-internacional-de-venta-de-banos",
       "registration_url": null,
       "source": "RFEA · ficha oficial de la prueba",
       "source_id": "rfea-ficha",
-      "source_url": "https://atletismorfea.es/calendario/campeonato/xli-san-silvestre-internacional-crevillentina-enercoop-2027",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/xlvii-cross-internacional-de-venta-de-banos",
       "license": null,
       "publicable": true,
       "provisional": true,
       "external_id": "",
       "tags": [],
-      "id": "carrera-7bb0b2bba87fee3e324c",
-      "official_url": "https://www.marathoncrevillent.com",
+      "id": "carrera-f1f3e7706e3dc4c30556",
+      "official_url": "https://www.ventadebanos.es",
       "sources": [
         {
           "source_id": "rfea-ficha",
           "name": "RFEA · ficha oficial de la prueba",
-          "url": "https://atletismorfea.es/calendario/campeonato/xli-san-silvestre-internacional-crevillentina-enercoop-2027"
+          "url": "https://atletismorfea.es/calendario/campeonato/xlvii-cross-internacional-de-venta-de-banos"
         }
       ]
     },
     {
-      "title": "LVII Circuito Noche Vieja Memorial Ramón Gil",
-      "city": "Galdakao",
-      "province": "Bizkaia",
-      "start": "2027-12-31",
-      "end": "2027-12-31",
+      "title": "Amurrioko IX Nazioarteko Krosa - IX Cross Internacional de Amurrio",
+      "city": "Amurrio",
+      "province": "Álava",
+      "start": "2027-12-19",
+      "end": "2027-12-19",
       "kind": "carreras",
       "kinds": [
         "carreras"
       ],
       "schedule_type": "sesion",
-      "modality": "popular",
+      "modality": "cross",
       "distance_km": [],
       "distance_text": "",
       "time": "",
       "status": "pendiente",
       "price": "",
-      "url": "https://atletismorfea.es/calendario/campeonato/lvii-circuito-noche-vieja-memorial-ramon-gil",
+      "url": "https://atletismorfea.es/calendario/campeonato/amurrioko-ix-nazioarteko-krosa-ix-cross-internacional-de-amurrio",
       "registration_url": null,
       "source": "RFEA · ficha oficial de la prueba",
       "source_id": "rfea-ficha",
-      "source_url": "https://atletismorfea.es/calendario/campeonato/lvii-circuito-noche-vieja-memorial-ramon-gil",
+      "source_url": "https://atletismorfea.es/calendario/campeonato/amurrioko-ix-nazioarteko-krosa-ix-cross-internacional-de-amurrio",
       "license": null,
       "publicable": true,
       "provisional": true,
       "external_id": "",
       "tags": [],
-      "id": "carrera-d1469cf850eb903dbbc2",
-      "official_url": "https://www.galdakaoat.com",
+      "id": "carrera-b07ee41722f37f4989c2",
+      "official_url": "https://www.atletismo-oinkariak.com",
       "sources": [
         {
           "source_id": "rfea-ficha",
           "name": "RFEA · ficha oficial de la prueba",
-          "url": "https://atletismorfea.es/calendario/campeonato/lvii-circuito-noche-vieja-memorial-ramon-gil"
+          "url": "https://atletismorfea.es/calendario/campeonato/amurrioko-ix-nazioarteko-krosa-ix-cross-internacional-de-amurrio"
         }
       ]
     }
