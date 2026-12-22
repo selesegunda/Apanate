@@ -24,7 +24,22 @@
     "nombre": "Agenda Runner",
     "url": "https://agenda-runner.com/calendarios/carreras-{slug}.ics",
     "origen": "https://agenda-runner.com/calendarios.html",
-    "provincias": {"valencia": "Valencia", "alicante": "Alicante", "murcia": "Murcia", "almeria": "Almería"},
+    "provincias": {
+      "valencia": "Valencia",
+      "alicante": "Alicante",
+      "murcia": "Murcia",
+      "almeria": "Almería"
+    },
     "reutilizacion": "Solo activar con permiso de reutilización del proveedor"
+  },
+  "rfea-ficha": {
+    "nombre": "RFEA · ficha oficial de la prueba",
+    "origen": "https://atletismorfea.es/calendario/campeonato",
+    "reutilizacion": "Enlaces y datos factuales contrastados en fichas individuales; no se reproduce el documento ni el calendario completo"
+  },
+  "organizador": {
+    "nombre": "Organizador de la prueba",
+    "origen": "https://atletismorfea.es/calendario/campeonato",
+    "reutilizacion": "Información factual publicada por el organizador y enlazada"
   }
 }

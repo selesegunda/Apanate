@@ -1,0 +1,181 @@
+[
+  {
+    "city": "Jerez de la Frontera",
+    "province": "Cádiz",
+    "source": "Ayuntamiento de Jerez",
+    "url": "https://www.jerez.es/webs-municipales/sala-de-prensa/nota-de-prensa/el-iii-circuito-local-de-carreras-populares-vuelve-a-unir-los-proyectos-sociales-y-el-deporte",
+    "events": [
+      [
+        "2027-01-24",
+        "Carrera Marianistas"
+      ],
+      [
+        "2027-02-07",
+        "Carrera Don Bosco"
+      ],
+      [
+        "2027-03-14",
+        "Carrera Upacesur"
+      ],
+      [
+        "2027-04-04",
+        "Carrera Popular de Cruz Roja"
+      ],
+      [
+        "2027-05-30",
+        "Carrera de la Primavera"
+      ]
+    ],
+    "tags": [
+      "solidaria"
+    ]
+  },
+  {
+    "city": "Cantalpino",
+    "province": "Salamanca",
+    "source": "Ayuntamiento y Diputación de Salamanca · Campus Pini",
+    "url": "https://atletismosalmantino.org/Cantalpino/index.html",
+    "events": [
+      [
+        "2027-01-10",
+        "Carrera Popular Campus Pini",
+        "10,3 km",
+        "10 €; desde el 1 de enero 12 €",
+        "11:00"
+      ]
+    ]
+  },
+  {
+    "city": "Valencia",
+    "province": "Valencia",
+    "source": "Fundación Deportiva Municipal de Valencia",
+    "url": "https://carreras.fdmvalencia.es/es/",
+    "events": [
+      [
+        "2027-01-17",
+        "Carrera Popular Galápagos 3F",
+        "5 km",
+        "",
+        "09:00"
+      ],
+      [
+        "2027-01-31",
+        "Carrera Never Stop Running",
+        "5 km",
+        "",
+        "09:00"
+      ],
+      [
+        "2027-02-14",
+        "Volta a Peu Runners Ciutat de València",
+        "5 km",
+        "",
+        "09:00"
+      ]
+    ]
+  },
+  {
+    "city": "Pozuelo de Calatrava",
+    "province": "Ciudad Real",
+    "source": "Ayuntamiento de Pozuelo de Calatrava",
+    "url": "https://www.pozuelodecalatrava.es/actualidad/2444/pozuelo-de-calatrava-entra-en-el-circuito-provincial-de-carreras-populares-y-estrenara-su-carrera-en-el-calendario-el-7-de-agosto-de-2027",
+    "events": [
+      [
+        "2027-08-07",
+        "Carrera Urbana Javier Andrade Muñoz"
+      ]
+    ]
+  },
+  {
+    "city": "Villarrubia de los Ojos",
+    "province": "Ciudad Real",
+    "source": "Circuito de Carreras Populares de Ciudad Real",
+    "url": "https://carrerasciudadreal.es/el-circuito-de-carreras-aprueba-las-inscripciones-al-circuito-y-sus-carreras-a-traves-de-su-app-oficial/",
+    "events": [
+      [
+        "2027-01-31",
+        "10K de Villarrubia de los Ojos",
+        "10 km"
+      ]
+    ]
+  },
+  {
+    "city": "Daimiel",
+    "province": "Ciudad Real",
+    "source": "Circuito de Carreras Populares de Ciudad Real",
+    "url": "https://carrerasciudadreal.es/el-circuito-de-carreras-aprueba-las-inscripciones-al-circuito-y-sus-carreras-a-traves-de-su-app-oficial/",
+    "events": [
+      [
+        "2027-12-12",
+        "10K de Daimiel",
+        "10 km"
+      ]
+    ]
+  },
+  {
+    "city": "Valdepeñas",
+    "province": "Ciudad Real",
+    "source": "Circuito de Carreras Populares de Ciudad Real",
+    "url": "https://carrerasciudadreal.es/listado-inscritos-media-y-10k-valdepenas-2027/",
+    "events": [
+      [
+        "2027-02-28",
+        "Media Maratón y 10K de Valdepeñas",
+        "21,097 km y 10 km",
+        "18 €; condiciones y descuentos en origen",
+        "10:30"
+      ]
+    ]
+  },
+  {
+    "city": "San Silvestre de Guzmán",
+    "province": "Huelva",
+    "source": "Diputación de Huelva",
+    "url": "https://www.diphuelva.es/deportes/agenda/ATLETISMO-XXII-CROSS-SAN-SILVESTRE/",
+    "events": [
+      [
+        "2026-12-27",
+        "Cross San Silvestre"
+      ]
+    ]
+  },
+  {
+    "city": "Villanueva de los Castillejos",
+    "province": "Huelva",
+    "source": "Diputación de Huelva",
+    "url": "https://control.diphuelva.es/deportes/agenda/ATLETISMO-IV-CARRERA-POPULAR-VILLANUEVA-DE-LOS-CASTILLEJOS/",
+    "events": [
+      [
+        "2027-01-03",
+        "Carrera Popular Villanueva de los Castillejos",
+        "",
+        "5 € para Sub18, Sub23, Senior y Veteranos; resto gratuito",
+        "11:00"
+      ]
+    ]
+  },
+  {
+    "city": "Trigueros",
+    "province": "Huelva",
+    "source": "Diputación de Huelva",
+    "url": "https://www.diphuelva.es/deportes/agenda/ATLETISMO-XXVIII-CARRERA-NOCTURNA-SAN-ANTONIO-ABAD/",
+    "events": [
+      [
+        "2027-01-09",
+        "Carrera Nocturna San Antonio Abad"
+      ]
+    ]
+  },
+  {
+    "city": "Berrocal",
+    "province": "Huelva",
+    "source": "Diputación de Huelva",
+    "url": "https://www.diphuelva.es/deportes/agenda/MONTANISMO-13-CXM-LA-SONRISA-DE-RAFA/",
+    "events": [
+      [
+        "2027-01-23",
+        "Trail CXM La Sonrisa de Rafa"
+      ]
+    ]
+  }
+]

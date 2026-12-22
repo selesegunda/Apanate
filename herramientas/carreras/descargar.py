@@ -219,6 +219,8 @@ def main():
     p.add_argument('--salida',type=Path,default=HERE/'salida')
     p.add_argument('--permitir-rfea',action='store_true',help='Solo si existe autorización para publicar los datos RFEA.')
     p.add_argument('--permitir-agenda-runner',action='store_true',help='Solo con permiso para reutilizar los cuatro calendarios ICS.')
+    p.add_argument('--cache-publico',type=Path,default=HERE.parents[1]/'planes-gratis/carreras-publicables.json')
+    p.add_argument('--offline-fichas',type=Path,help='Directorio de fichas oficiales para pruebas reproducibles')
     p.add_argument('--offline',type=Path,help='Directorio de archivos de prueba: rfea-xlsx-26, madrid-json, etc.')
     args=p.parse_args()
     end=args.hasta or args.desde+timedelta(days=365)
@@ -242,8 +244,49 @@ def main():
     if args.permitir_agenda_runner:
         for slug,province in SOURCES['agenda-runner']['provincias'].items():
             run('agenda-runner-'+slug,SOURCES['agenda-runner']['url'].format(slug=slug),lambda b,p=province:parse_ics(b,p),'ics-'+slug)
+    # Los calendarios agregados siguen como descubrimiento. Publicar datos
+    # factuales únicamente si se han contrastado con fichas oficiales individuales.
+    from verificar import verify_rfea
+    try:
+        prev=json.loads(args.cache_publico.read_text()) if args.cache_publico.exists() else {'events':[]}
+        cache={e['url']:e for e in prev.get('events',[]) if e.get('source_id')=='rfea-ficha' and e.get('publicable') is True}
+        candidates=dedup([e for e in records if e['source_id']=='rfea'])
+        verified,diag=verify_rfea(candidates,fetch,norm,resolve,offline=args.offline_fichas,cache=cache)
+        records.extend(verified)
+        reports.append({'id':'rfea-fichas','estado':'ok' if verified or not candidates else 'error',**diag})
+    except Exception as exc:
+        reports.append({'id':'rfea-fichas','estado':'error','error':str(exc)[:400]})
+    # El ICS se utiliza como índice de enlaces, y no como catálogo publicable.
+    # Cada carrera se contrasta en la ficha individual de su organizador/plataforma.
+    try:
+        from verificar import verify_levante
+        leads=[];feed_errors=0
+        for slug,province in SOURCES['agenda-runner']['provincias'].items():
+            try:
+                raw=(args.offline/('ics-'+slug)).read_bytes() if args.offline else fetch(SOURCES['agenda-runner']['url'].format(slug=slug))
+                leads.extend(e for e in parse_ics(raw,province)[0] if args.desde.isoformat()<=e['start']<=end.isoformat())
+            except Exception:
+                feed_errors+=1
+        prior=json.loads(args.cache_publico.read_text()) if args.cache_publico.exists() else {'events':[]}
+        cache={e['url']:e for e in prior.get('events',[]) if e.get('source_id')=='organizador-enlace' and e.get('publicable') is True}
+        verified,diag=verify_levante(leads,fetch,norm,offline=args.offline_fichas,cache=cache)
+        records.extend(verified)
+        reports.append({'id':'organizadores-levante','estado':'ok' if feed_errors<4 else 'error','feeds_fallidos':feed_errors,**diag})
+    except Exception as exc:
+        reports.append({'id':'organizadores-levante','estado':'error','error':str(exc)[:400]})
+    for source in json.loads((HERE/'organizadores.json').read_text(encoding='utf-8')):
+        for values in source['events']:
+            day,title,*fields=values
+            d=date.fromisoformat(day)
+            if not args.desde<=d<=end:continue
+            dist,price,time=(fields+['','',''])[:3]
+            e=row('organizador',title,source['city'],source['province'],d,d,dist=dist,price=price,time=time,url=source['url'],publication=True,provisional=True)
+            e.update(source=source['source'],source_url=source['url'],tags=source.get('tags',e['tags']))
+            if 'resto gratuito' in norm(price):e['status']='condicional'
+            records.append(e)
+    reports.append({'id':'organizadores','estado':'ok','en_intervalo':sum(e['source_id']=='organizador' for e in records)})
     # Separar antes de deduplicar: nunca se mezclan datos no autorizados en la salida publicable.
-    all_rows=dedup(records);public_rows=dedup([e for e in records if e['publicable']])
+    all_rows=dedup(sorted(records,key=lambda e:not e['publicable']));public_rows=dedup([e for e in records if e['publicable']])
     def payload(rows):
         return {'schema_version':1,'title':'¡Sal corriendo!','from':args.desde.isoformat(),'to':end.isoformat(),'total':len(rows),'provinces':dict(sorted(Counter(e['province'] for e in rows).items())),'events':rows}
     success=any(r['estado']=='ok' for r in reports)
