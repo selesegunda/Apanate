@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="google-site-verification" content="D1ekWWPZZtfnIrTPij6gF5i_4tx4GSusQRCxKpqZ5c4" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Vive más con lo que tienes: recetas por ingredientes, alimentos de temporada, plantas, cine gratis, libros, planes y escapadas según tu presupuesto.">
+  <meta name="theme-color" content="#fff9ed" />
+  <title>¡Apáñate! | Cocina, planes gratis y herramientas para el día a día</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* Logotipo exactamente como en Cocina; no modifica otros elementos. */
+    .topbar .brand { display: inline-block; gap: 0; font-family: Georgia, serif; font-size: 2rem; font-weight: 900; letter-spacing: -.055em; color: #234a37; text-decoration: none; white-space: nowrap; }
+    .topbar .brand .accent { color: #df7552; }
+    @media (max-width: 510px) { .topbar .brand { font-size: 1.7rem; } }
+    /* Firma de autoría discreta y legible en la portada. */
+    .author-signature {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: #315841;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .98rem;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: .018em;
+      white-space: nowrap;
+    }
+    .author-signature::before {
+      content: "✿";
+      font-style: normal;
+      font-size: .91rem;
+      color: #cf795c;
+    }
+    .author-signature .author-year {
+      font-size: .82rem;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: #65786a;
+    }
+    @media (max-width: 660px) {
+      .footer .author-signature { width: 100%; justify-content: center; margin-block: .25rem; }
+    }
+    .topic-card.seasonal { background: #f3e8cd; }
+    /* Iconos vectoriales en las tarjetas: independientes de los emojis de Windows. */
+    .topic-card .card-icon svg { display: block; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* La bienvenida conserva su contenido y ocupa aproximadamente dos tercios de su altura anterior. */
+    .hero.wrapper { min-height: 263px; padding: 27px 38px; gap: 18px; align-items: center; }
+    .hero h1 { font-size: clamp(30px, 4vw, 45px); letter-spacing: -1.6px; margin: 8px 0; }
+    .hero p { font-size: 15px; line-height: 1.48; margin: 8px 0 14px; }
+    .hero .main-button { padding: 10px 18px; }
+    .hero-art { min-height: 195px; }
+    .hero-art .art-sun { font-size: 83px; top: -12px; }
+    .hero-art .art-bowl { font-size: 85px; bottom: -5px; }
+    .hero-art .art-plant { font-size: 101px; bottom: 4px; }
+    .hero-art .art-book { font-size: 50px; top: 43px; }
+    .hero-art .art-spark { font-size: 45px; top: 23px; }
+    .hoy { padding-top: 32px; }
+    .hoy .section-head { margin-bottom: 12px; align-items: baseline; }
+    .hoy .section-head h2 { margin: 0; }
+    .hoy-date { color: #53665b; font-size: .9rem; margin: 0; }
+    .hoy-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 11px; }
+    .hoy-card { display: flex; flex-direction: column; min-width: 0; border-radius: 17px; padding: 15px 13px; border: 1px solid #dcdacb; background: #fffdf6; }
+    .hoy-card[data-kind="food"] { background: #f3edda; }
+    .hoy-card[data-kind="recipe"] { background: #fce8d9; }
+    .hoy-card[data-kind="film"] { background: #eee8f5; }
+    .hoy-card[data-kind="book"] { background: #f8e6e8; }
+    .hoy-card[data-kind="plan"] { background: #e4eff0; }
+    .hoy-card .hoy-label { color: #42604c; font-size: .75rem; font-weight: 800; line-height: 1.3; }
+    .hoy-card h3 { font-family: Georgia,serif; font-size: 1.12rem; margin: 8px 0 5px; line-height: 1.2; overflow-wrap: anywhere; }
+    .hoy-card p { color: #45554a; line-height: 1.4; font-size: .82rem; margin: 0 0 12px; overflow-wrap: anywhere; }
+    .hoy-card a.hoy-action { color: #234a37; font-weight: 750; font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; margin-top: auto; }
+    .hoy-card a:focus-visible { outline: 2px solid #234a37; outline-offset: 4px; border-radius: 3px; }
+    #herramientas.section { padding-top: 40px; }
+    @media(max-width: 800px) {
+      .hero.wrapper { grid-template-columns: 1.5fr .65fr; padding: 25px; }
+      .hero-art { min-height: 145px; }
+      .hero-art .art-sun { font-size: 64px; right: 3%; }
+      .hero-art .art-bowl { font-size: 62px; left: 0; }
+      .hero-art .art-plant { font-size: 70px; right: 0; }
+      .hero-art .art-book { font-size: 35px; right: 30%; top: 40px; }
+      .hero-art .art-spark { font-size: 28px; left: 0; }
+      .hoy-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+    @media(max-width: 510px) {
+      .hero.wrapper { grid-template-columns: 1fr; min-height: 0; padding: 19px 21px; gap: 5px; }
+      .hero h1 { font-size: 32px; line-height: 1.08; letter-spacing: -1px; }
+      .hero p { font-size: 14px; line-height: 1.45; }
+       .hero-art { display: block; min-height: 76px; }
+      .hero-art .art-sun { font-size: 45px; right: 24%; top: -4px; }
+      .hero-art .art-bowl { font-size: 52px; left: 10%; bottom: -3px; }
+      .hero-art .art-plant { font-size: 56px; right: 9%; bottom: -2px; }
+      .hero-art .art-book { font-size: 31px; right: 43%; top: 21px; }
+      .hero-art .art-spark { font-size: 26px; left: 3%; top: 0; }
+      .hoy { padding-top: 24px; }
+      .hoy .section-head { display: flex; flex-wrap: wrap; gap: 5px; }
+      .hoy-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      .hoy-card { padding: 12px; }
+      .hoy-card:last-child { grid-column: 1 / -1; }
+      #herramientas.section { padding-top: 32px; }
+    }
+  </style>
+
+<link rel="canonical" href="https://apanate.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="¡Apáñate!">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="¡Apáñate! | Cocina, planes gratis y herramientas para el día a día">
+<meta property="og:description" content="Vive más con lo que tienes: recetas por ingredientes, alimentos de temporada, plantas, cine gratis, libros, planes y escapadas según tu presupuesto.">
+<meta property="og:url" content="https://apanate.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="¡Apáñate! | Cocina, planes gratis y herramientas para el día a día">
+<meta name="twitter:description" content="Vive más con lo que tienes: recetas por ingredientes, alimentos de temporada, plantas, cine gratis, libros, planes y escapadas según tu presupuesto.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "¡Apáñate!", "url": "https://apanate.pages.dev/", "inLanguage": "es", "description": "Vive más con lo que tienes: recetas por ingredientes, alimentos de temporada, plantas, cine gratis, libros, planes y escapadas según tu presupuesto."}</script>
+<link rel="stylesheet" href="/css/secciones.css">
+<link rel="stylesheet" href="/css/portada.css">
+<style>
+@supports(content-visibility:auto){.portada .hoy{content-visibility:auto;contain-intrinsic-size:auto 620px}@media(max-width:600px){.portada .hoy{contain-intrinsic-size:auto 850px}}}
+</style>
+</head>
+<body class="portada">
+  <header class="topbar wrapper"><a class="brand" href="/" aria-label="¡Apáñate!, inicio"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a><div class="topbar-links"><a class="navlink mi-top" href="/mi/">♡ Mi ¡Apáñate!</a><a class="navlink" href="/sobre/">Sobre</a></div></header>
+  <nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
+  <main>
+    <section class="hero wrapper">
+      <div class="hero-copy"><h1>Vive más <em>con lo que tienes.</em></h1><p>Ideas y herramientas gratuitas para disfrutar del día a día: cocinar, comprar de temporada, cuidar tus plantas, ver cine, leer, salir y viajar.</p><a href="#herramientas" class="button main-button">¡Vamos allá! <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-art" aria-hidden="true"><span class="art-sun">☀</span><span class="art-bowl">🍲</span><span class="art-plant">🪴</span><span class="art-book">📚</span><span class="art-spark">✦</span></div>
+    </section>
+    <section id="herramientas" class="wrapper section"><div class="section-head"><div><h2>¿Qué necesitas hoy?</h2></div><p>Elige una de las siete herramientas.</p></div>
+      <div class="cards">
+        <a class="topic-card orange" href="/cocina/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="pot" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFAD7B"/><stop offset="1" stop-color="#D94F43"/></linearGradient><linearGradient id="lid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#FFF1B8"/><stop offset="1" stop-color="#E5B972"/></linearGradient></defs>
+<path d="M13 8c-3-3 2-5 0-7M23 7c-3-3 2-5 0-7M33 8c-3-3 2-5 0-7" stroke="#65A68B" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="40" cy="11" r="3" fill="#F7CE63"/><path d="M40 5v2M40 15v2M34 11h2M44 11h2" stroke="#DCA34D" stroke-linecap="round"/>
+<path d="M7 25H4a4 4 0 0 0 0 8h3M41 25h3a4 4 0 0 1 0 8h-3" stroke="#934739" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M9 20h30v12c0 7-5 11-15 11S9 39 9 32Z" fill="url(#pot)" stroke="#8B493D" stroke-width="2" stroke-linejoin="round"/>
+<path d="M11 20a13 13 0 0 1 26 0Z" fill="url(#lid)" stroke="#8B493D" stroke-width="2"/>
+<path d="M20 12c-1-3 1-5 4-5s5 2 4 5" fill="none" stroke="#8B493D" stroke-width="2"/>
+<path d="M13 27v5c0 3 2 5 4 6" fill="none" stroke="#FFD6AC" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<path d="M16 19c1-3 4-4 6-2 3-3 7-1 9 2" fill="none" stroke="#5C9A68" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M19 36h10" stroke="#FFE7C9" stroke-width="2.4" stroke-linecap="round"/></svg></span><h3>¡A cocinar!</h3><p>Recetas por ingredientes y lo que te falta.</p><span class="card-action">Probar ↗</span></a>
+        <a class="topic-card seasonal" href="/de-temporada/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="season-basket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7D39A"/><stop offset="1" stop-color="#D39A58"/></linearGradient></defs>
+<path d="M12 26V18a12 12 0 0 1 24 0v8" stroke="#99734D" stroke-width="2.6" fill="none"/>
+<path d="M10 19c-4-5 0-9 5-7 2-1 5 0 6 3 2 6-2 12-5 12s-7-3-6-8Z" fill="#E57760" stroke="#904B40"/>
+<path d="M15 12c-1-3 0-6 3-7M15 10c-4 0-6-2-6-5 4-1 7 1 6 5Z" fill="#8CCB82" stroke="#47835B"/>
+<path d="M24 25c-5-5-6-12-2-15 3-3 5-1 7 0 4-1 7 1 7 4 0 5-4 10-7 12Z" fill="#F4B94E" stroke="#B4773F"/>
+<path d="M28 10c0-4 2-7 6-7 0 4-2 6-6 7Z" fill="#6BAE79" stroke="#47835B"/>
+<path d="M34 22l6-9 3 2-3 11Z" fill="#ED9E53" stroke="#A96838"/>
+<path d="m40 13-1-5m1 5 5-5m-4 6 5-1" stroke="#398B5D" stroke-width="2.2"/>
+<path d="M6 26h36l-4 14a4 4 0 0 1-4 3H14a4 4 0 0 1-4-3Z" fill="url(#season-basket)" stroke="#99734D" stroke-width="2"/>
+<rect x="4" y="23" width="40" height="6" rx="3" fill="#F9DDA9" stroke="#99734D" stroke-width="1.8"/>
+<path d="M13 33h22M15 38h18M18 30l1 11M29 30l-1 11" stroke="#AA7749" opacity=".8" stroke-width="1.6"/>
+</svg></span><h3>De temporada</h3><p>Frutas, hortalizas y pescados de temporada, mes a mes.</p><span class="card-action">Consultar ↗</span></a>
+        <a class="topic-card green" href="/plantas/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="flowerpot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F5B889"/><stop offset="1" stop-color="#C66B54"/></linearGradient><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B5DF87"/><stop offset="1" stop-color="#47A36E"/></linearGradient></defs>
+<circle cx="39" cy="9" r="5" fill="#F8D77A" opacity=".9"/><path d="M39 1v3M39 14v3M31 9h3M44 9h3" stroke="#E2B65D" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M24 28V8M24 22c-7-6-10-9-11-14M24 18c5-8 8-10 12-12" stroke="#34805B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M24 19C13 20 9 14 10 6c9-1 14 4 14 13Z" fill="url(#leaf)" stroke="#31855E" stroke-width="1.7"/>
+<path d="M24 16c0-9 5-13 14-13 0 8-5 13-14 13Z" fill="#7FCF9B" stroke="#31855E" stroke-width="1.7"/>
+<path d="M24 26c-7 0-11-4-11-9 7-1 11 3 11 9Z" fill="#9CD57B" stroke="#31855E" stroke-width="1.7"/>
+<path d="M11 29h26l-4 13H15l-4-13Z" fill="url(#flowerpot)" stroke="#985841" stroke-width="2" stroke-linejoin="round"/>
+<rect x="9" y="26" width="30" height="6" rx="2" fill="#F4C092" stroke="#985841" stroke-width="1.8"/>
+<path d="M18 35h12M20 39h8" stroke="#FFE1C3" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+<circle cx="8" cy="20" r="2" fill="#F4BB68"/><circle cx="39" cy="23" r="1.6" fill="#9ACDB7"/></svg></span><h3>Mi rincón verde</h3><p>Plantas para tu casa y tu clima.</p><span class="card-action">Probar ↗</span></a>
+        <a class="topic-card purple" href="/cine/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A88BDF"/><stop offset="1" stop-color="#6A4E9D"/></linearGradient></defs>
+<path d="m39 5 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="#F5C963"/><circle cx="8" cy="11" r="2" fill="#F3A49B"/>
+<rect x="7" y="18" width="34" height="25" rx="4" fill="url(#film)" stroke="#493967" stroke-width="2.2"/>
+<path d="M7 18v-8a3 3 0 0 1 3-3h31v11Z" fill="#F5D17E" stroke="#493967" stroke-width="2.2"/>
+<path d="m12 7 7 11M24 7l7 11M36 7l4 7" stroke="#8B64A2" stroke-width="3"/>
+<rect x="11" y="22" width="26" height="17" rx="2" fill="#7050A1" stroke="#BAA6E1" stroke-width="1.5"/>
+<path d="m21 25 11 6-11 6Z" fill="#FFF0BB"/><path d="M12 21h23" stroke="#DCCBFB" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+<path d="m4 30 1.2 2.5L8 34l-2.8 1.3L4 38l-1.2-2.7L0 34l2.8-1.5Z" fill="#E8A4B5"/></svg></span><h3>¿Qué vemos?</h3><p>Películas en TDT y cine gratis legal.</p><span class="card-action">Explorar ↗</span></a>
+        <a class="topic-card pink" href="/libros/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="booka" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9B89B"/><stop offset="1" stop-color="#D97881"/></linearGradient><linearGradient id="bookb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BDE7C9"/><stop offset="1" stop-color="#63AFA8"/></linearGradient></defs>
+<path d="m40 2 1.5 3.5L45 7l-3.5 1.5L40 12l-1.5-3.5L35 7l3.5-1.5Z" fill="#F3CE78"/>
+<rect x="5" y="12" width="11" height="30" rx="2" fill="url(#booka)" stroke="#9E5967" stroke-width="2"/>
+<rect x="17" y="8" width="12" height="34" rx="2" fill="url(#bookb)" stroke="#3F8084" stroke-width="2"/>
+<path d="m31 12 10-2 5 30-10 2Z" fill="#F2C971" stroke="#99764D" stroke-width="2"/>
+<path d="M8 19h5M8 35h5M20 16h6M20 34h6M35 18l5-1M38 35l5-1" stroke="#FFF5DB" stroke-width="2.2" stroke-linecap="round"/>
+<path d="m23 21 1.2 2.7 2.8 1.3-2.8 1.2L23 29l-1.2-2.8L19 25l2.8-1.3Z" fill="#FFF3BF"/>
+<path d="M3 44h43" stroke="#B27875" stroke-width="2" stroke-linecap="round"/></svg></span><h3>¡A leer!</h3><p>Rankings, bibliotecas y lecturas pendientes.</p><span class="card-action">Explorar ↗</span></a>
+        <a class="topic-card blue" href="/planes-gratis/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="ticket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94DBDC"/><stop offset="1" stop-color="#4B9EC9"/></linearGradient></defs>
+<path d="m39 4 1.4 3.6L44 9l-3.6 1.4L39 14l-1.4-3.6L34 9l3.6-1.4Z" fill="#F4CB69"/>
+<path d="M5 15h38v8a5 5 0 0 0 0 10v5H5v-5a5 5 0 0 0 0-10Z" fill="url(#ticket)" stroke="#38779C" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M26 15v5m0 4v4m0 4v6" stroke="#E8FFFF" stroke-width="2" stroke-dasharray="2 3"/>
+<circle cx="16" cy="26" r="8" fill="#FCE5A7" stroke="#D39A55" stroke-width="1.5"/>
+<path d="m12 26 3 3 5-6" stroke="#4D9D7B" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 21h7M32 26h5M32 31h7" stroke="#E9FAFF" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Planes gratis</h3><p>Museos, fiestas, actividades y carreras populares.</p><span class="card-action">Descubrir ↗</span></a>
+        <a class="topic-card yellow" href="/viajes/"><span class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFDD94"/><stop offset="1" stop-color="#DF9958"/></linearGradient></defs>
+<path d="m8 7 1.5 3.5L13 12l-3.5 1.5L8 17l-1.5-3.5L3 12l3.5-1.5Z" fill="#6CB9AE"/><path d="M35 8c3-3 7-3 10-1" stroke="#87BDD0" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M17 15V9a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v6" fill="none" stroke="#956C4E" stroke-width="3"/>
+<rect x="9" y="14" width="30" height="29" rx="5" fill="url(#case)" stroke="#956C4E" stroke-width="2.4"/>
+<path d="M16 22v15M32 22v15" stroke="#C28552" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M15 43v3M33 43v3" stroke="#956C4E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="24" cy="28" r="7" fill="#6BBCAA" stroke="#397F78" stroke-width="1.6"/>
+<path d="M24 22v12M19 28h10M21 23c-4 3-4 7 0 10M27 23c4 3 4 7 0 10" stroke="#E3FFF1" stroke-width="1.3" fill="none"/>
+<path d="M13 18h22" stroke="#FFF2C8" stroke-width="2" opacity=".8" stroke-linecap="round"/></svg></span><h3>¡Nos escapamos!</h3><p>Escapadas según tu presupuesto y fechas.</p><span class="card-action">Descubrir ↗</span></a>
+      </div>
+    </section>
+    <section class="wrapper hoy" id="hoy" aria-labelledby="hoy-title">
+      <div class="section-head"><h2 id="hoy-title">Hoy en ¡Apáñate!</h2><p class="hoy-date" id="hoy-date"></p></div>
+      <div class="hoy-grid">
+        <article class="hoy-card" data-kind="food" id="hoy-food" aria-live="polite"><div class="hoy-card-top"><span class="hoy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hoy-food-season-basket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7D39A"/><stop offset="1" stop-color="#D39A58"/></linearGradient></defs>
+<path d="M12 26V18a12 12 0 0 1 24 0v8" stroke="#99734D" stroke-width="2.6" fill="none"/>
+<path d="M10 19c-4-5 0-9 5-7 2-1 5 0 6 3 2 6-2 12-5 12s-7-3-6-8Z" fill="#E57760" stroke="#904B40"/>
+<path d="M15 12c-1-3 0-6 3-7M15 10c-4 0-6-2-6-5 4-1 7 1 6 5Z" fill="#8CCB82" stroke="#47835B"/>
+<path d="M24 25c-5-5-6-12-2-15 3-3 5-1 7 0 4-1 7 1 7 4 0 5-4 10-7 12Z" fill="#F4B94E" stroke="#B4773F"/>
+<path d="M28 10c0-4 2-7 6-7 0 4-2 6-6 7Z" fill="#6BAE79" stroke="#47835B"/>
+<path d="M34 22l6-9 3 2-3 11Z" fill="#ED9E53" stroke="#A96838"/>
+<path d="m40 13-1-5m1 5 5-5m-4 6 5-1" stroke="#398B5D" stroke-width="2.2"/>
+<path d="M6 26h36l-4 14a4 4 0 0 1-4 3H14a4 4 0 0 1-4-3Z" fill="url(#hoy-food-season-basket)" stroke="#99734D" stroke-width="2"/>
+<rect x="4" y="23" width="40" height="6" rx="3" fill="#F9DDA9" stroke="#99734D" stroke-width="1.8"/>
+<path d="M13 33h22M15 38h18M18 30l1 11M29 30l-1 11" stroke="#AA7749" opacity=".8" stroke-width="1.6"/>
+</svg></span><span class="hoy-label">De temporada</span></div><h3>Alimento del día</h3><p>Consulta el calendario de temporada.</p><a class="hoy-action" href="/de-temporada/">Ver temporada ↗</a></article>
+        <article class="hoy-card" data-kind="recipe" id="hoy-recipe" aria-live="polite"><div class="hoy-card-top"><span class="hoy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hoy-recipe-pot" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFAD7B"/><stop offset="1" stop-color="#D94F43"/></linearGradient><linearGradient id="hoy-recipe-lid" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#FFF1B8"/><stop offset="1" stop-color="#E5B972"/></linearGradient></defs>
+<path d="M13 8c-3-3 2-5 0-7M23 7c-3-3 2-5 0-7M33 8c-3-3 2-5 0-7" stroke="#65A68B" stroke-width="2" stroke-linecap="round" fill="none"/>
+<circle cx="40" cy="11" r="3" fill="#F7CE63"/><path d="M40 5v2M40 15v2M34 11h2M44 11h2" stroke="#DCA34D" stroke-linecap="round"/>
+<path d="M7 25H4a4 4 0 0 0 0 8h3M41 25h3a4 4 0 0 1 0 8h-3" stroke="#934739" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M9 20h30v12c0 7-5 11-15 11S9 39 9 32Z" fill="url(#hoy-recipe-pot)" stroke="#8B493D" stroke-width="2" stroke-linejoin="round"/>
+<path d="M11 20a13 13 0 0 1 26 0Z" fill="url(#hoy-recipe-lid)" stroke="#8B493D" stroke-width="2"/>
+<path d="M20 12c-1-3 1-5 4-5s5 2 4 5" fill="none" stroke="#8B493D" stroke-width="2"/>
+<path d="M13 27v5c0 3 2 5 4 6" fill="none" stroke="#FFD6AC" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<path d="M16 19c1-3 4-4 6-2 3-3 7-1 9 2" fill="none" stroke="#5C9A68" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M19 36h10" stroke="#FFE7C9" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="hoy-label">Cocina</span></div><h3>Receta del día</h3><p>Una idea con un ingrediente de temporada.</p><a class="hoy-action" href="/cocina/">Ver recetas ↗</a></article>
+        <article class="hoy-card" data-kind="film" id="hoy-film" aria-live="polite"><div class="hoy-card-top"><span class="hoy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hoy-film-film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A88BDF"/><stop offset="1" stop-color="#6A4E9D"/></linearGradient></defs>
+<path d="m39 5 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="#F5C963"/><circle cx="8" cy="11" r="2" fill="#F3A49B"/>
+<rect x="7" y="18" width="34" height="25" rx="4" fill="url(#hoy-film-film)" stroke="#493967" stroke-width="2.2"/>
+<path d="M7 18v-8a3 3 0 0 1 3-3h31v11Z" fill="#F5D17E" stroke="#493967" stroke-width="2.2"/>
+<path d="m12 7 7 11M24 7l7 11M36 7l4 7" stroke="#8B64A2" stroke-width="3"/>
+<rect x="11" y="22" width="26" height="17" rx="2" fill="#7050A1" stroke="#BAA6E1" stroke-width="1.5"/>
+<path d="m21 25 11 6-11 6Z" fill="#FFF0BB"/><path d="M12 21h23" stroke="#DCCBFB" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+<path d="m4 30 1.2 2.5L8 34l-2.8 1.3L4 38l-1.2-2.7L0 34l2.8-1.5Z" fill="#E8A4B5"/></svg></span><span class="hoy-label">Cine en abierto</span></div><h3>Una película esta noche</h3><p>Consulta la programación de hoy.</p><a class="hoy-action" href="/cine/#tele">Ver programación ↗</a></article>
+        <article class="hoy-card" data-kind="book" id="hoy-book" aria-live="polite"><div class="hoy-card-top"><span class="hoy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hoy-book-booka" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9B89B"/><stop offset="1" stop-color="#D97881"/></linearGradient><linearGradient id="hoy-book-bookb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BDE7C9"/><stop offset="1" stop-color="#63AFA8"/></linearGradient></defs>
+<path d="m40 2 1.5 3.5L45 7l-3.5 1.5L40 12l-1.5-3.5L35 7l3.5-1.5Z" fill="#F3CE78"/>
+<rect x="5" y="12" width="11" height="30" rx="2" fill="url(#hoy-book-booka)" stroke="#9E5967" stroke-width="2"/>
+<rect x="17" y="8" width="12" height="34" rx="2" fill="url(#hoy-book-bookb)" stroke="#3F8084" stroke-width="2"/>
+<path d="m31 12 10-2 5 30-10 2Z" fill="#F2C971" stroke="#99764D" stroke-width="2"/>
+<path d="M8 19h5M8 35h5M20 16h6M20 34h6M35 18l5-1M38 35l5-1" stroke="#FFF5DB" stroke-width="2.2" stroke-linecap="round"/>
+<path d="m23 21 1.2 2.7 2.8 1.3-2.8 1.2L23 29l-1.2-2.8L19 25l2.8-1.3Z" fill="#FFF3BF"/>
+<path d="M3 44h43" stroke="#B27875" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hoy-label">Lectura</span></div><h3>Libro destacado</h3><p>Descubre qué se está leyendo.</p><a class="hoy-action" href="/libros/">Ver libros ↗</a></article>
+        <article class="hoy-card" data-kind="plan" id="hoy-plan" aria-live="polite"><div class="hoy-card-top"><span class="hoy-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+<defs><linearGradient id="hoy-plan-ticket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94DBDC"/><stop offset="1" stop-color="#4B9EC9"/></linearGradient></defs>
+<path d="m39 4 1.4 3.6L44 9l-3.6 1.4L39 14l-1.4-3.6L34 9l3.6-1.4Z" fill="#F4CB69"/>
+<path d="M5 15h38v8a5 5 0 0 0 0 10v5H5v-5a5 5 0 0 0 0-10Z" fill="url(#hoy-plan-ticket)" stroke="#38779C" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M26 15v5m0 4v4m0 4v6" stroke="#E8FFFF" stroke-width="2" stroke-dasharray="2 3"/>
+<circle cx="16" cy="26" r="8" fill="#FCE5A7" stroke="#D39A55" stroke-width="1.5"/>
+<path d="m12 26 3 3 5-6" stroke="#4D9D7B" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 21h7M32 26h5M32 31h7" stroke="#E9FAFF" stroke-width="2" stroke-linecap="round"/></svg></span><span class="hoy-label">Planes gratis</span></div><h3>Un plan cerca de ti</h3><p>Elige tu localidad para encontrar planes.</p><a class="hoy-action" href="/planes-gratis/#agenda">Elegir localidad ↗</a></article>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer wrapper"><span>© <span id="year">2026</span> ¡Apáñate!</span><span class="author-signature" aria-label="Autoría:  ¡Apáñate!"> ¡Apáñate! <span class="author-year">· 2026</span></span><span class="footer-links"><a href="/mi/">Mi ¡Apáñate!</a> · <a href="/sobre/">Sobre ¡Apáñate!</a> · <a href="/privacidad.html">Privacidad</a></span></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();(()=>{const section=document.getElementById('hoy');let started=false;const start=()=>{if(started)return;started=true;const script=document.createElement('script');script.src='/js/hoy.js';script.async=true;document.head.append(script)};if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}},{rootMargin:'120px'});observer.observe(section);section.addEventListener('focusin',()=>{observer.disconnect();start()},{once:true})}else start()})();</script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9923cc398e43437fa45d84914d0e9f90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

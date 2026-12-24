@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#F8F8EE" name="theme-color"/>
+<meta name="description" content="Dinos qué tienes en la nevera o despensa. Encuentra recetas por ingredientes, descubre qué puedes cocinar y qué te falta, y consulta recetarios históricos.">
+<title>Qué cocinar con lo que tienes | Recetas por ingredientes · ¡Apáñate!</title>
+<style>
+:root{--forest:#234a37;--green:#54815b;--mint:#e5efd9;--lime:#bad39d;--coral:#df7552;--butter:#f8ce73;--cream:#faf8ec;--white:#fffef9;--ink:#253b2b;--muted:#657365;--line:#e1e6d5;--shadow:0 15px 42px #355a3915}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a45d32;outline-offset:3px}header,.wrap,footer{max-width:1120px;margin:auto;width:calc(100% - 32px)}header{display:flex;align-items:center;justify-content:space-between;padding:21px 0;gap:12px}.brand{font-family:Georgia,serif;font-size:2rem;font-weight:900;letter-spacing:-.055em;color:var(--forest);text-decoration:none}.accent{color:var(--coral)}.back{font-size:.91rem;font-weight:750;text-decoration:underline;text-underline-offset:5px}.hero{display:grid;grid-template-columns:1.4fr .75fr;align-items:center;min-height:310px;border-radius:30px;overflow:hidden;background:linear-gradient(130deg,#e3eed2,#f5e7ba 80%);border:1px solid #d9e2c3}.hero-copy{padding:clamp(24px,5vw,58px)}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.35rem,5.8vw,4.7rem);letter-spacing:-.04em;margin:8px 0 16px;max-width:740px}h1 em{font-style:normal;color:#cc6342}.hero p{max-width:650px;font-size:1.1rem;margin:0}.eyebrow{font-weight:800;color:#587258;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}.pot{position:relative;min-height:260px;display:grid;place-items:center;font-size:clamp(7rem,15vw,12rem);filter:drop-shadow(0 16px 10px #54724f35);animation:float 5.2s ease-in-out infinite}.pot:before{content:'✦';position:absolute;font-size:2.5rem;top:15%;left:18%;color:#e9a650}.pot:after{content:'✿';position:absolute;font-size:2.2rem;right:10%;bottom:17%;color:#8eac79}@keyframes float{50%{transform:translateY(-11px) rotate(-4deg)}}@media(prefers-reduced-motion:reduce){.pot{animation:none}html{scroll-behavior:auto}}.section{margin:26px 0}.panel{background:var(--white);border:1px solid var(--line);border-radius:25px;padding:clamp(18px,3vw,31px);box-shadow:var(--shadow)}h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 8px;letter-spacing:-.018em}.muted{color:var(--muted)}.lead{margin:0 0 17px;color:#536a54}.entry{display:flex;gap:10px}.entry input{flex:1;min-width:0;padding:15px 18px;border:2px solid #c4d4bd;border-radius:14px;background:#fff}.btn{border:0;background:var(--forest);color:#fff;border-radius:13px;font-weight:800;padding:14px 19px}.btn:hover{background:#396a49}.btn-coral{background:var(--coral)}.btn-coral:hover{background:#bc5538}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chip{border:1px solid #c9dcb9;background:#edf4e4;border-radius:99px;color:#385b42;padding:7px 13px;font-weight:700;font-size:.85rem}.chip:hover{background:#d8e9cc}.filters{display:flex;flex-wrap:wrap;gap:14px;margin-top:19px}.filters label{display:grid;gap:5px;font-weight:700;font-size:.86rem}.filters select{padding:10px;border-radius:10px;border:1px solid #c3d0b9;background:white;max-width:320px}.hint{color:var(--muted);font-size:.87rem;margin:14px 0 0}.navtile{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:25px 0}.tile{background:#e7efdc;border:1px solid #d5dfc8;border-radius:20px;padding:17px 20px;min-height:100px;text-decoration:none}.tile:nth-child(2){background:#f9edcd}.tile:nth-child(3){background:#f9e4d9}.tile b{display:block;font-size:1rem}.tile span{font-size:1.9rem;display:block;margin-bottom:3px}.tile small{color:#596a59}.alert{padding:17px 19px;border-radius:15px;background:#e4efdd;border-left:5px solid #80a47b;margin:18px 0 0;font-weight:700}.empty{padding:22px;border-radius:15px;background:#f6f1e4;color:#605e51}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 13px;flex-wrap:wrap}.sectionhead h2{margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.recipe{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 23px #355b3710}.illustration{height:112px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:radial-gradient(circle at 50% 80%,#fff9d8 0 15%,transparent 16%),linear-gradient(130deg,#e1efda,#f8efd5)}.recipe[data-cat="Ensaladas"] .illustration{background:linear-gradient(130deg,#dcf0d2,#f2f7e6)}.recipe[data-cat="Pescado"] .illustration{background:linear-gradient(130deg,#deede4,#e3f1f4)}.recipe[data-cat="Pollo"] .illustration{background:linear-gradient(130deg,#f7e0bb,#f6efe0)}.recipe[data-cat="Despensa"] .illustration{background:linear-gradient(130deg,#f6e8cb,#f4ddcf)}.recipebody{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1}.micro{color:#637762;font-size:.79rem;font-weight:800;letter-spacing:.035em}.recipe h3{font-size:1.38rem;margin:0}.recipe p{margin:0}.quip{font-size:.92rem;color:#596b5d}.facts{display:flex;gap:7px;flex-wrap:wrap}.fact{font-size:.77rem;background:#f2f6ec;border-radius:12px;padding:4px 8px;color:#567058}.status{font-size:.82rem;font-weight:800;color:#316541;background:#e4f2d9;border-radius:9px;padding:6px 9px;align-self:start}.status.missing{color:#925b2e;background:#fff0dc}.ingredients{font-size:.88rem}.short{font-size:.87rem;font-weight:700;color:#9a5a2d}.recipe details{margin-top:auto;padding-top:9px;border-top:1px solid #e8ecdf}.recipe summary{font-weight:800;color:#315f43;cursor:pointer}.steps{padding-left:23px;font-size:.9rem}.steps li{margin:0 0 8px}.origin{font-size:.79rem;color:#546657;margin-top:12px;border-top:1px dashed #d8e1d1;padding-top:10px}.note{font-size:.81rem;color:#786c58}.poke{background:linear-gradient(130deg,#dcebd2,#f9efd5);border:1px solid #cbdaba;border-radius:25px;padding:clamp(21px,3vw,34px)}.poke-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.poke-group{border:1px solid #d3dfca;background:#fffefa;border-radius:17px;padding:16px}.poke-group h3{margin:0 0 9px;font-size:1.18rem}.poke-group label{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:.9rem}.poke-group input{accent-color:#44764d;margin-top:5px}.poke-result{margin-top:16px;padding:20px;border-radius:15px;background:#fffef8;border:1px solid #d4dec8}.bridge{background:#e6f2db;border:1px solid #b8d4a7;border-radius:19px;padding:20px;margin:19px 0;display:grid;gap:9px}.bridge h3{margin:0;font-size:1.33rem}.bridge p{margin:0;color:#426348}.bridge-link{display:inline-block;justify-self:start;background:var(--forest);color:white;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 17px}.bridge-link:hover{background:#376749}.bridge small{color:#526d57}.about{font-size:.92rem;background:#eef2e5;border-radius:19px;padding:24px}.about p{margin:7px 0}.about a{color:#305c44;text-decoration:underline}footer{padding:26px 0 45px;color:var(--muted);font-size:.85rem}.hide{display:none!important}.footrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:780px){.hero{grid-template-columns:1fr}.pot{min-height:145px;font-size:6rem}.hero-copy{padding-bottom:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.navtile{grid-template-columns:1fr 1fr}.poke-grid{grid-template-columns:1fr}.pot{max-height:155px}}@media(max-width:540px){.cards{grid-template-columns:1fr}.entry{flex-direction:column}.btn{width:100%}.navtile{grid-template-columns:1fr 1fr}.tile{padding:12px;min-height:97px}.hero h1{font-size:2.45rem}.filters>*{flex:1;min-width:140px}.filters select{width:100%}}
+.historical-text{white-space:pre-wrap;line-height:1.65;font-family:Georgia,serif;font-size:.96rem;margin-top:14px;padding:14px;background:#faf8ef;border-radius:10px}.historical-text:first-letter{font-size:1.1em}.historical-preview{margin-bottom:22px;background:#f2f7eb;border-color:#c4d9b9}.hist-more{font-weight:800;color:#356a44}.historic-quick{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hist-short{border-left:4px solid #82a97e;background:#eff6e9;border-radius:11px;padding:12px 14px;font-size:.91rem}.history-card .recipebody{padding:16px}.history-card summary{cursor:pointer}.history-card .historical-text{max-height:350px;overflow:auto}.hist-flag{font-size:.76rem;color:#49664b;background:#e3eedc;padding:5px 8px;border-radius:7px;font-weight:750;display:inline-block}@media(max-width:900px){.navtile{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.navtile{grid-template-columns:repeat(2,1fr)}.hist-more{font-size:.85rem}}
+
+/* Accesos y tres recetas históricas del día */
+.navtile{margin:21px 0;grid-template-columns:repeat(4,minmax(0,1fr))}.tile{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}.tile span{font-size:2.2rem}.tile:nth-child(1){background:#e0edd7}.tile:nth-child(2){background:#f8e8c5}.tile:nth-child(3){background:#e8f0df}.tile:nth-child(4){background:#f7e9d6}
+.daily-recipes{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0 14px}.daily-recipe{white-space:nowrap;background:#e8f1df;border:1px solid #c3d8b6;border-radius:12px;padding:9px 12px;color:#315d3f;font-size:.88rem;cursor:pointer;flex-shrink:0}.daily-recipe:hover{background:#d3e7c6}.daily-recipe.active{background:#356745;color:white}.historic-explorer{border-top:1px solid #dfe7d7;padding-top:12px}.historic-explorer>summary{color:#345f43;font-weight:800;cursor:pointer}.historic-explorer .filters input{padding:10px;border:1px solid #c3d0b9;border-radius:10px}.historical-feature{padding:12px 14px;margin-bottom:12px;background:#fcf8e9;border-radius:12px;white-space:pre-wrap;font-family:Georgia,serif}.historical-feature[hidden]{display:none}.historical-feature>p{margin:0 0 8px}.historical-feature .historical-text{max-height:350px;overflow:auto}
+@media(max-width:780px){.navtile{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.tile{min-height:99px}.tile span{font-size:1.65rem}.tile b{font-size:.9rem}.tile small{font-size:.75rem}.daily-recipes{gap:7px}.daily-recipe{font-size:.79rem}}
+</style>
+<link rel="stylesheet" href="/css/secciones.css">
+<link rel="canonical" href="https://apanate.pages.dev/cocina/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="¡Apáñate!">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Qué cocinar con lo que tienes | Recetas por ingredientes · ¡Apáñate!">
+<meta property="og:description" content="Dinos qué tienes en la nevera o despensa. Encuentra recetas por ingredientes, descubre qué puedes cocinar y qué te falta, y consulta recetarios históricos.">
+<meta property="og:url" content="https://apanate.pages.dev/cocina/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Qué cocinar con lo que tienes | Recetas por ingredientes · ¡Apáñate!">
+<meta name="twitter:description" content="Dinos qué tienes en la nevera o despensa. Encuentra recetas por ingredientes, descubre qué puedes cocinar y qué te falta, y consulta recetarios históricos.">
+<link rel="stylesheet" href="/css/mi-apanate.css">
+<script src="/js/mi-apanate.js"></script>
+<style>
+.btn-coral{background:#a94329!important;color:#fff!important} .apanate-related{margin:24px auto;padding:18px 22px;border:1px solid #b9cbb8;border-radius:16px;background:#edf3e6;color:#234a37;max-width:100%;overflow-wrap:anywhere}.apanate-related h2{color:#234a37;font-size:1.4rem;margin:0 0 8px;line-height:1.25}.apanate-related p{color:#344d3e;margin:0 0 10px}.apanate-related a,.apanate-related button{display:inline-block;color:#234a37;font:inherit;font-weight:700;text-decoration:underline;padding:8px 0}.apanate-related a:focus-visible,.apanate-related button:focus-visible{outline:3px solid #234a37;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a><a class="back" href="/">← Volver a la portada</a></header>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/" aria-current="page">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
+<main class="wrap">
+<section class="hero"><div class="hero-copy"><div class="eyebrow">Cocina de casa, sin complicaciones · ¡Apáñate!</div><h1>Con lo que hay, <em>algo rico sale.</em></h1><p>La nevera, la despensa y un poco de imaginación.</p><p>Cuéntanos qué tienes y te mostramos qué cocinar. <a href="/cocina/recetas-por-ingrediente/">Consultar recetas por ingrediente</a>.</p></div><div aria-label="Olla animada" class="pot" role="img">🍲</div></section>
+
+
+
+
+
+
+
+<nav aria-label="Apartados de cocina" class="navtile"><a class="tile" href="#buscador"><span>🔎</span><b>¿Qué cocino?</b><small>Por ingredientes</small></a><a class="tile" href="#recetarios-historicos"><span>📚</span><b>Recetas históricas</b><small>Tres recetas cada día</small></a><a class="tile" href="#poke"><span>🥗</span><b>¡Monta tu bol!</b><small>Combina lo que tienes</small></a><a class="tile" href="#despensa"><span>🥫</span><b>¡Tira de despensa!</b><small>Conservas y legumbres</small></a></nav><section class="panel section hide" id="receta-de-hoy"><h2>Receta seleccionada</h2><div class="cards" id="receta-hoy-card"></div><p class="hint">Comprueba qué ingredientes tienes antes de cocinar.</p><a href="#buscador">Buscar por lo que tienes en casa →</a></section><aside class="apanate-related" aria-label="Cocina con lo de temporada"><h2>Cocina con lo de temporada</h2><p>Descubre qué alimentos están en su mejor momento y busca recetas con ellos.</p><a  href="/de-temporada/">Consultar alimentos de temporada →</a></aside><section class="panel section" id="buscador"><h2>¿Qué tienes hoy en casa?</h2><p class="lead">Escribe los ingredientes principales que tienes, separados por comas. Las recetas con menos ingredientes pendientes aparecen primero.</p><form id="findForm"><div class="entry"><input aria-label="Ingredientes disponibles" autocomplete="off" id="stock" placeholder="Ej.: garbanzos cocidos, tomate, cebolla"/><button class="btn btn-coral" type="submit">¡A ver qué sale! →</button></div></form><div aria-label="Ejemplos para rellenar la búsqueda" class="chips"><button class="chip" data-stock="patata, huevo, aceite, sal" type="button">🥔 Patata y huevo</button><button class="chip" data-stock="pan, ajo, aceite, agua, sal, pimenton" type="button">🍞 Pan de ayer</button><button class="chip" data-stock="garbanzos cocidos, aceite, vinagre, sal" type="button">🫘 Garbanzos de bote</button><button class="chip" data-stock="atun de lata, tomate, aceite, sal" type="button">🥫 Atún y tomate</button></div><div class="filters"><label>Tiempo máximo<select id="maxTime"><option value="999">Sin límite</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option></select></label><label>Tipo de plato<select id="type"><option value="all">Todas las recetas</option><option value="Ensaladas">Ensaladas y picadillos</option><option value="Pescado">Pescado</option><option value="Mariscos">Mariscos</option><option value="Legumbres">Legumbres</option><option value="Sopas">Sopas</option><option value="Sopas frías">Sopas frías</option><option value="Carnes y guisos">Carnes y guisos</option><option value="Arroces">Arroces</option><option value="Croquetas">Croquetas</option><option value="Postres">Postres</option><option value="Pollo">Pollo</option><option value="Huevos">Huevos</option><option value="Pasta">Pasta</option><option value="Panes y masas">Panes y masas</option><option value="Despensa">Despensa y conservas</option><option value="Aprovechamiento">Aprovechamiento</option></select></label></div><p class="hint">Damos por hecho que tienes agua corriente, sal, aceite y vinagre. Si tienes huevos, también contamos los que puedes cocer o separar en claras y yemas. Escribe los ingredientes principales: verás tanto las recetas que puedes preparar ya como las que necesitan algo más. Comprueba las cantidades y el tipo de aceite o vinagre de cada receta.</p><div class="alert" id="status" role="status">Escribe lo que tienes para descubrir recetas.</div></section><section aria-live="polite" class="section" id="results"><div class="sectionhead"><h2 id="readyTitle">Recetas con tus ingredientes</h2><span class="muted" id="count"></span></div><div class="cards" id="ready"></div><aside class="bridge hide" id="resultBridge"><h3>🥗 ¿Y si te montas un bol?</h3><p id="resultBridgeText"></p><a class="bridge-link" data-to-poke="" href="#poke">¡Monta tu bol con estos ingredientes! →</a><small>Solo añadimos los básicos de siempre: sal, aceite y vinagre. Podrás ajustar la combinación.</small></aside><div class="sectionhead hide" id="ideasHeading"><h2>Te falta algún ingrediente</h2></div><div class="cards" id="ideas"></div><div class="sectionhead" id="histResultHeading"><h2>En los recetarios históricos</h2></div><p class="hint" id="histMatchCount">Escribe un ingrediente para buscar también en los libros.</p><div class="cards" id="histMatches"></div></section><section class="section panel" id="recetarios-historicos"><h2>📚 Recetas históricas</h2><div aria-live="polite" class="daily-recipes" id="dailyRecipes">Cargando las tres recetas de hoy…</div><details class="historic-explorer"><summary>Consultar todas las recetas de Picadillo y Eladia</summary><div class="filters"><label>Autor<select id="histAutor"><option value="all">Ambos autores</option><option value="Picadillo">Picadillo</option><option value="Eladia">Eladia Martorell</option></select></label><label>Buscar en las recetas históricas<input id="histBuscar" placeholder="Garbanzos, judías, sardinas…" type="search"/></label></div><p class="hint" id="histEstado">Cargando recetarios históricos…</p><div class="cards" id="histListado"></div></details></section><section class="section poke" id="poke"><div class="eyebrow">Un plato a tu manera</div><h2>🥗 ¡Monta tu bol!</h2><p class="lead">Selecciona solamente lo que tengas. No mezclamos pescado, carne ni marisco crudos: solo proteínas cocinadas, ahumados comerciales listos para comer o conservas.</p><div class="poke-grid" id="pokeOptions"></div><button class="btn" id="buildPoke" style="margin-top:15px" type="button">Combinar lo que tengo →</button><div class="poke-result" id="pokeResult" role="status">Elige ingredientes para ver tu bol de aprovechamiento.</div><p class="hint">El arroz, las legumbres y las proteínas cocinadas deben haberse conservado correctamente. No reutilices sobras que lleven demasiado tiempo fuera de la nevera.</p></section><section class="section panel" id="despensa"><h2>🥫 ¡Tira de despensa!</h2><p class="lead">Elige un ingrediente de despensa para buscarlo en las ensaladas y los recetarios históricos. También puedes usarlo para montar un bol.</p><div class="chips"><button class="chip" data-stock="atun de lata" type="button">Atún de lata</button><button class="chip" data-stock="alubias cocidas" type="button">Judías cocidas</button><button class="chip" data-stock="sardinas de lata" type="button">Sardinas de lata</button><button class="chip" data-stock="maiz cocido" type="button">Maíz en conserva</button></div><aside class="bridge hide" id="pantryBridge"><h3>🥗 ¿Y si te montas un bol?</h3><p id="pantryBridgeText"></p><a class="bridge-link" data-to-poke="" href="#poke">Ir a ¡Monta tu bol! →</a><small>Los ingredientes que ya has indicado pasarán marcados al generador.</small></aside></section><section class="about section" id="fuentes"><h2>Libros y fuentes de las recetas</h2><p><strong>Picadillo:</strong> Manuel María Puga y Parga (1874–1918), <em>La cocina práctica</em>, cuarta edición, Tipografía de «El Noroeste», 1913. Autor y obra originales en dominio público en España. El libro puede encontrarse todavía en librerías de viejo y en reediciones.</p><p><strong>Eladia:</strong> Eladia Martorell Faure (1848–1918), conocida como Eladia M., viuda de Carpinell, <em>Carmencita o La buena cocinera</em>, Barcelona, 1899. Recopiló inicialmente recetas para su hija. La obra original es de dominio público en España; las ediciones modernas pueden incluir elementos protegidos. El libro sigue encontrándose en librerías especializadas y de segunda mano.</p><p><strong>Sobre la fidelidad:</strong> el texto histórico se conserva en su formulación original procedente de las digitalizaciones aportadas, pero la transcripción contiene posibles errores de OCR aún no cotejados página a página. No afirmamos una edición crítica certificada. Las precauciones actuales de seguridad alimentaria se muestran fuera del texto antiguo.</p><p><strong>Otras fuentes:</strong> las fichas citan las publicaciones que aparecen en los documentos facilitados. Las recetas modernas se presentan con explicaciones resumidas y no se reproducen sus fotografías.</p></section></main>
+<footer><div class="footrow"><span>¡Ap<span class="accent">á</span>ñate<span class="accent">!</span> · Comer rico con lo que hay en casa.</span><span><a href="/privacidad.html">Privacidad</a> · <a href="/">Inicio</a></span></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const emoji={Ensaladas:'🥗', 'Sopas frías':'🥣', Sopas:'🥣', 'Carnes y guisos':'🍲', Croquetas:'🍽️', Mariscos:'🦐', Postres:'🍮',Pollo:'🍗',Pescado:'🐟',Despensa:'🥫',Aprovechamiento:'🍲',Arroces:'🍚',Huevos:'🍳',Patatas:'🥔',Legumbres:'🫘',Cuchara:'🥣',Pasta:'🍝','Panes y masas':'🍞',Huevos:'🍳'};
+const aliases={
+'patatas':'patata','calabacines':'calabacin','berenjenas':'berenjena','alcachofas':'alcachofa','boniatos':'boniato','sardina':'sardinas','manzanas':'manzana','naranjas':'naranja','peras':'pera','limas':'lima','pechugas de pollo':'filetes de pollo','filetes de pollo':'filetes de pollo','alubia':'alubias','lenteja':'lentejas','habichuela':'habichuelas','guisante':'guisantes','haba':'habas','frijol negro':'frijoles negros','huevos':'huevo','tomates':'tomate','cebollas':'cebolla','ajos':'ajo','aceites':'aceite','limones':'limon','pimientos':'pimiento','zanahorias':'zanahoria','pepinos':'pepino','garbanzo':'garbanzos','garbanzos de bote':'garbanzos cocidos','garbanzos de lata':'garbanzos cocidos','garbanzos en conserva':'garbanzos cocidos','alubias de bote':'alubias cocidas','judias blancas de bote':'alubias cocidas','judias blancas cocidas':'alubias cocidas','frijoles blancos':'alubias cocidas','judias verdes hervidas':'judias verdes cocidas','judias verdes de bote':'judias verdes cocidas','huevos duros':'huevo duro','huevo cocido':'huevo duro','huevos cocidos':'huevo duro','pollo hervido':'pollo cocido','pollo asado sobrante':'pollo cocido','pollo ya cocinado':'pollo cocido','pechuga de pollo':'filetes de pollo','filete de pollo':'filetes de pollo','atun en lata':'atun de lata','atun en conserva':'atun de lata','lata de atun':'atun de lata','bonito de lata':'atun de lata','caballa en conserva':'caballa en lata','sardinas en conserva':'sardinas de lata','tomate de lata':'tomate triturado','tomate en conserva':'tomate triturado','tomates cherry':'tomate cherry','tomates sherry':'tomate cherry','maiz en lata':'maiz cocido','maiz de lata':'maiz cocido','champinon':'champiñones','champiñon':'champiñones','champinones':'champiñones','esparragos':'esparragos','espinaca baby':'espinacas baby','fideos':'pasta','macarrones':'pasta','espaguetis':'pasta','lentejas de bote':'lentejas cocidas','manteca de vaca':'mantequilla','queso parmesano':'parmesano','canonigo':'canonigos','lechugas':'lechuga', 'pimiento italiano':'pimiento', 'pimiento verde':'pimiento', 'pimiento rojo':'pimiento'
+};
+function normalize(v){return String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim()}
+function canon(v){const k=normalize(v);return aliases[k]||k}
+function elt(tag,cls,value){let x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}
+let recipes=[];
+function readStock(){return new Set($('stock').value.split(/[,;\n]/).map(canon).filter(Boolean))}
+// Los tres básicos no bloquean recetas ni cuentan como coincidencia.
+function isPantryBasic(v){const k=canon(v);return k==='agua'||/^(sal|aceite|vinagre)( |$)/.test(k)}
+// Un huevo fresco se puede cocer o separar; un huevo duro no sustituye al fresco.
+function hasIngredient(ingredient,stock){
+ return normalize(ingredient).split(' o ').some(v=>{
+  const k=canon(v);
+  return isPantryBasic(k)||stock.has(k)||(stock.has('huevo')&&['huevo duro','claras de huevo','yema de huevo','yemas de huevo'].includes(k));
+ });
+}
+function missingFor(recipe,stock){return recipe.ingredients.filter(i=>!hasIngredient(i,stock))}
+function ingredientFamily(v){
+ const item=canon(v);
+ const families=[
+ ['pollo','filetes de pollo','pollo cocido','pollo de corral','pollo picado','contramuslos de pollo','higaditos de pollo'],
+ ['garbanzos','garbanzos cocidos','garbanzos secos'],['alubias','alubias cocidas','judias blancas','habichuelas','habichuelas blancas','fabes secas'],
+ ['lentejas','lentejas cocidas','lentejas secas'],['judias verdes','judias verdes cocidas','habichuelas tiernas'],
+ ['huevo','huevo duro','claras de huevo','yema de huevo'],['arroz','arroz cocido','arroz basmati','arroz bomba','arroz redondo'],
+ ['atun','atun de lata'],['sardinas','sardina','sardinas de lata','sardinillas en conserva'],['caballa','caballa en lata'],
+ ['tomate','tomate cherry','tomate triturado','tomate frito','tomate rosa','tomate verde','salsa de tomate','concentrado de tomate'],
+ ['patata','patata cocida'],['cebolla','cebolla morada','cebolla roja','cebolleta'],
+ ['harina','harina de trigo','harina comun','harina de fuerza','harina de reposteria','harina tipo 0','harina tipo 00'],
+ ['queso','queso crema','queso feta','queso flor de guia','queso gruyere','parmesano','mozzarella','burrata'],
+ ['pescado','merluza','besugo','dorada','bacalao','cazon','atun','sardinas','caballa'],
+ ['pan','pan duro','pan del dia anterior','pan de masa madre','pan rallado','picatostes'],
+ ['pasta','tallarines','fideos gordos'],['leche','leche entera'],['yogur','yogur griego','yogur de coco'],
+ ['pimiento','pimientos asados'],['lechuga','lechuga romana','cogollos']
+ ];
+ return families.filter(f=>f.includes(item));
+}
+function relatedMatch(ingredient,stock){
+ const item=canon(ingredient);if(stock.has(item))return true;
+ return ingredientFamily(item).some(f=>[...stock].some(x=>f.includes(x)&& (f[0]!=='pescado'||x==='pescado'||item==='pescado')));
+}
+function isMainMatch(i,r){
+ if(isPantryBasic(i)||/^agua( |$)/.test(canon(i)))return false;
+ const k=canon(i);
+ const minor=/^(ajo|perejil|pimienta|pimenton|laurel|oregano|tomillo|romero|comino|canela|azafran|clavo|cilantro|hierbabuena|cayena|nuez moscada|colorante alimenticio|especias|condimento|vainilla|albahaca|bicarbonato|levadura)( |$)/;
+ return !minor.test(k)||normalize(r.name).split(' ').includes(k.split(' ')[0]);
+}
+function recipeMatch(r,stock){
+ const hits=r.ingredients.filter(i=>isMainMatch(i,r)&&relatedMatch(i,stock));
+ const exact=hits.filter(i=>hasIngredient(i,stock)).length;
+ const title=hits.filter(i=>normalize(r.name).includes(canon(i).split(' ')[0])).length;
+ return {r,missing:missingFor(r,stock),hits,exact,title};
+}
+function card(r,missing){let el=elt('article','recipe');el.dataset.cat=r.category;let ill=elt('div','illustration',emoji[r.category]||'🍽️');ill.setAttribute('aria-hidden','true');el.append(ill);let b=elt('div','recipebody');b.append(elt('div','micro',r.category.toUpperCase()),elt('h3','',r.name),elt('p','quip',r.tip||''));let facts=elt('div','facts');facts.append(elt('span','fact',r.time==null?'⏱ Tiempo no indicado':'⏱ '+r.time+' min aprox.'),elt('span','fact','Ingredientes: '+r.ingredients.length));b.append(facts);b.append(elt('div','status'+(missing.length?' missing':''),missing.length?(missing.length===1?'Te falta 1 ingrediente':'Te faltan '+missing.length+' ingredientes'):'✓ Lo tienes todo'));b.append(elt('p','ingredients','Necesitas: '+r.ingredients.join(', ')+'.'));if(missing.length)b.append(elt('p','short','Falta: '+missing.join(', ')+'.'));if(r.optional?.length)b.append(elt('p','note','Opcionales: '+r.optional.join(', ')+'.'));let dt=elt('details');dt.append(elt('summary','','Cómo se prepara'));let ol=elt('ol','steps');r.steps.forEach(s=>ol.append(elt('li','',s)));dt.append(ol);if(r.quantities)dt.insertBefore(elt('p','note','Cantidades indicadas en la fuente: '+r.quantities),ol);if(r.servings)dt.append(elt('p','note','Raciones: '+r.servings));if(r.notes)dt.append(elt('p','note',r.notes));dt.append(elt('div','origin','Fuente: '+r.origin));if(r.sourceUrl){let a=elt('a','','Consultar publicación citada');a.href=r.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';dt.append(a);}b.append(dt,ApanateMi.button(ApanateMi.recipe(r)));el.append(b);return el}
+function render(shouldScroll=false){
+ const stock=readStock(),ready=$('ready'),ideas=$('ideas');
+ ready.replaceChildren();ideas.replaceChildren();
+ $('ideasHeading').classList.add('hide');$('readyTitle').textContent='Recetas con tus ingredientes';$('count').textContent='';
+ if(![...stock].some(i=>!isPantryBasic(i))){
+  $('status').textContent='Dinos qué ingrediente principal tienes. El agua corriente, la sal, el aceite y el vinagre ya se dan por supuestos.';
+ }else if(!recipes.length){
+  $('status').textContent='Cargando recetas…';
+ }else{
+  const max=Number($('maxTime').value),cat=$('type').value;
+  const candidates=recipes.filter(r=>(max===999||r.time!=null&&r.time<=max)&&(cat==='all'||r.category===cat)).map(r=>recipeMatch(r,stock)).filter(x=>x.hits.length);
+  const compare=(a,b)=>a.missing.length-b.missing.length||b.title-a.title||b.exact-a.exact||b.hits.length-a.hits.length||a.r.name.localeCompare(b.r.name,'es');
+  const complete=candidates.filter(x=>!x.missing.length).sort(compare);
+  const partial=candidates.filter(x=>x.missing.length).sort(compare);
+  complete.forEach(x=>ready.append(card(x.r,[])));
+  partial.forEach(x=>ideas.append(card(x.r,x.missing)));
+  $('readyTitle').textContent=complete.length?'Lo tienes todo para preparar…':'Recetas con tus ingredientes';
+  $('ideasHeading').classList.toggle('hide',!partial.length);
+  $('count').textContent=complete.length+' '+(complete.length===1?'lista':'listas')+' · '+partial.length+' con ingredientes pendientes';
+  $('status').textContent=complete.length||partial.length?'Encontramos '+(complete.length+partial.length)+' recetas relacionadas. '+(complete.length?'Puedes preparar '+complete.length+' ya. ':'')+(partial.length?'En las demás te indicamos lo que te falta.':''):'Este recetario aún no tiene coincidencias con esos ingredientes y filtros. Prueba otro ingrediente principal o amplía la búsqueda.';
+ }
+ updateBridge();if(typeof window.updateHistoryMatches==='function')window.updateHistoryMatches();
+ if(shouldScroll)$('status').scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('findForm').addEventListener('submit',e=>{e.preventDefault();render(true)});
+document.querySelectorAll('[data-category-go]').forEach(b=>b.addEventListener('click',()=>{$('type').value=b.dataset.categoryGo;$('buscador').scrollIntoView({behavior:'smooth',block:'start'});render(false)}));['maxTime','type'].forEach(id=>$(id).addEventListener('change',()=>render()));document.querySelectorAll('[data-stock]').forEach(b=>b.addEventListener('click',()=>{$('stock').value=b.dataset.stock;$('type').value='all';render(true)}));
+const pokeGroups=[{name:'Base',items:['arroz cocido','cuscus cocido','quinoa cocida','garbanzos cocidos','alubias cocidas','lentejas cocidas','patata cocida','lechuga']},{name:'Proteína preparada',items:['pollo cocido','huevo duro','atun de lata','sardinas de lata','caballa en lata','salmón ahumado','gambas cocidas','pulpo cocido','tofu cocinado']},{name:'Verduras y fruta',items:['pepino','tomate','zanahoria','maiz cocido','aguacate','espinacas baby','mango','cebolla roja','pimiento']},{name:'Aliño disponible',items:['aceite','limon','vinagre','salsa de soja','yogur','mostaza','sal','miel']}];
+const pokeChoices=new Map();pokeGroups.forEach((g,i)=>{let outer=elt('div','poke-group');outer.append(elt('h3','',g.name));g.items.forEach((v,j)=>{let label=elt('label');let input=document.createElement('input');input.type='checkbox';input.value=v;if(isPantryBasic(v)){input.checked=true;pokeChoices.set(v,true);}input.dataset.group=i;input.dataset.item=j;input.addEventListener('change',()=>pokeChoices.set(v,input.checked));label.append(input,elt('span','',v));outer.append(label)});$('pokeOptions').append(outer)});
+
+// Puente entre «Tira de despensa» y el generador de boles.
+// No inventa ingredientes: únicamente transmite los que se hayan indicado.
+const pokeInputs=[...document.querySelectorAll('#pokeOptions input[type="checkbox"]')];
+function transferablePoke(stock){
+  return pokeGroups.map(group=>group.items.filter(item=>stock.has(canon(item))));
+}
+function bowlIsPossible(groups){
+  const [base,protein,veg]=groups;
+  // No ofrecemos un plato completo si solo hay una lata suelta o solo un aliño.
+  return base.length>0 && (protein.length>0 || veg.length>0);
+}
+function updateBridge(){
+  const stock=readStock();
+  const groups=transferablePoke(stock);
+  const show=bowlIsPossible(groups);
+  const isPantry=groups.some(g=>g.some(x=>['atun de lata','sardinas de lata','caballa en lata','garbanzos cocidos','alubias cocidas','lentejas cocidas','maiz cocido'].includes(canon(x))));
+  const offered=show && isPantry;
+  $('pantryBridge').classList.toggle('hide',!offered);
+  $('resultBridge').classList.toggle('hide',!offered);
+  if(offered){
+    const chosen=groups.flat();
+    const summary='Con '+chosen.slice(0,4).join(', ')+(chosen.length>4?' y más ingredientes':'')+' tienes una base para preparar un bol de aprovechamiento.';
+    $('pantryBridgeText').textContent=summary;
+    $('resultBridgeText').textContent=summary;
+  }
+}
+function carryIngredientsToPoke(){
+  const stock=readStock();
+  pokeChoices.clear();
+  pokeInputs.forEach(input=>{
+    const selected=isPantryBasic(input.value)||stock.has(canon(input.value));
+    input.checked=selected;
+    pokeChoices.set(input.value,selected);
+  });
+  $('pokeResult').textContent='Hemos marcado tus ingredientes y los básicos (sal, aceite y vinagre). Revisa la selección y pulsa «Combinar lo que tengo». Si falta una base u otra cosa, elige únicamente lo que tengas de verdad.';
+}
+document.querySelectorAll('[data-to-poke]').forEach(link=>link.addEventListener('click',carryIngredientsToPoke));
+$('stock').addEventListener('input',()=>{render(false);});
+$('buildPoke').addEventListener('click',()=>{let groups=pokeGroups.map(g=>g.items.filter(x=>pokeChoices.get(x))),[base,protein,veg,sauce]=groups;let e=$('pokeResult');e.replaceChildren();if(!base.length&&!protein.length&&!veg.length){e.textContent='Marca lo que tienes en casa y montamos el bol sin suponer ingredientes.';return}if(!base.length){e.textContent='Para un bol completo, señala alguna base que tengas: arroz cocido, legumbres cocidas, hojas verdes…';return}if(!protein.length){e.textContent='Indica una proteína ya preparada si la tienes. Si no, puedes hacer un bol vegetal sencillo con la base y las verduras disponibles.'}let title=elt('h3','',base[0]==='lechuga'?'Tu ensalada de aprovechamiento':'Tu bol de aprovechamiento');e.append(title);e.append(elt('p','',`Base: ${base[0]}. ${protein.length?'Añade '+protein[0]+'. ':'Sin proteína extra. '}${veg.length?'Completa con '+veg.slice(0,4).join(', ')+'. ':''}`));let chosen=[];if(sauce.includes('aceite')&&sauce.includes('limon'))chosen=['aceite','limón'];else if(sauce.includes('aceite')&&sauce.includes('vinagre'))chosen=['aceite','vinagre'];else if(sauce.includes('salsa de soja'))chosen=['salsa de soja'];else if(sauce.includes('yogur')&&sauce.includes('limon'))chosen=['yogur','limón'];else if(sauce.includes('aceite'))chosen=['aceite'];else if(sauce.includes('limon'))chosen=['limón'];if(chosen.length)e.append(elt('p','','Aliño con lo que tienes: '+chosen.join(' + ')+'.'));else e.append(elt('p','','No has marcado ningún aliño.'));e.append(elt('p','note','Utiliza ingredientes lavados y proteínas completamente cocinadas o listas para consumir. Mezcla justo antes de servir y conserva en frío cuando corresponda. '))});
+fetch('./recetas.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Datos incorrectos');recipes=data;const params=new URLSearchParams(location.search);const requested=params.get('receta');const ingredientQuery=params.get('ingredientes')||(params.get('preferencias')==='1'?ApanateMi.prefs().ingredientes:'');if(ingredientQuery&&!$('stock').value.trim())$('stock').value=ingredientQuery.slice(0,200);if(requested){const selected=recipes.find(r=>r.name===requested);if(selected){const el=card(selected,selected.ingredients);el.querySelector('.status')?.remove();el.querySelector('.short')?.remove();el.querySelector('details').open=true;$('receta-hoy-card').replaceChildren(el);$('receta-de-hoy').classList.remove('hide');if(location.hash==='#receta-de-hoy')$('receta-de-hoy').scrollIntoView();}}if(readStock().size)render();else{$('status').textContent='Tenemos '+recipes.length+' recetas en el catálogo. ¡Dinos qué hay en tu cocina!';$('count').textContent=recipes.length+' recetas en catálogo';}}).catch(err=>{$('status').textContent='No se ha podido cargar el recetario. Comprueba que «recetas.json» esté junto al «index.html» en la carpeta cocina.';console.error(err)});
+</script>
+<!-- Cloudflare Web Analytics: una sola vez -->
+<script data-cf-beacon='{"token":"9923cc398e43437fa45d84914d0e9f90"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
+<script>
+// Recetas históricas: texto íntegro e inalterado, búsqueda auxiliar por palabras.
+(function(){'use strict';
+const $h=id=>document.getElementById(id);
+const target=$h('histListado'),status=$h('histEstado'),author=$h('histAutor'),query=$h('histBuscar');
+const matchBox=$h('histMatches'),matchStatus=$h('histMatchCount'),daily=$h('dailyRecipes');
+let history=[];
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const el=(tag,text,klass)=>{const x=document.createElement(tag);if(klass)x.className=klass;if(text!==undefined)x.textContent=text;return x};
+const roots={
+ 'garbanzo':['garbanzo'], 'garbanzos':['garbanzo'],
+ 'judia':['judia','habichuela','alubia','frijol'], 'judias':['judia','habichuela','alubia','frijol'],
+ 'alubia':['alubia','habichuela','judia','frijol'], 'alubias':['alubia','habichuela','judia','frijol'],
+ 'lentejas':['lenteja'], 'lenteja':['lenteja'], 'huevos':['huevo'],
+ 'patatas':['patata'], 'tomates':['tomate'], 'cebollas':['cebolla'],
+ 'ajos':['ajo'], 'pimientos':['pimiento'], 'sardinas':['sardina'],
+ 'guisantes':['guisante'],'habas':['haba'],'atun':['atun'], 'pollo':['pollo','gallina'],
+ 'espinacas':['espinaca'], 'zanahorias':['zanahoria']};
+function variants(raw){const w=norm(raw).split(' ').filter(x=>!['de','del','en','la','el','cocido','cocidos','cocida','cocidas','seco','secos','seca','secas','bote','lata','conserva'].includes(x));
+return [...new Set(w.flatMap(x=>roots[x]||[x]))].filter(x=>x.length>=3);}
+function found(r,raw){const txt=norm(r.name+' '+r.originalText);return variants(raw).some(v=>txt.split(' ').some(word=>word===v||word.startsWith(v)&&word.length-v.length<=3));}
+function card(r,hits,missing){const card=el('article',undefined,'recipe history-card'),body=el('div',undefined,'recipebody');
+body.append(el('div',r.source==='Eladia'?'ELADIA MARTORELL · 1899':'PICADILLO · 1913','micro'),el('h3',r.name));
+if(hits?.length){
+ body.append(el('div','Coincide con: '+hits.join(', '),'hist-flag'));
+ if(missing?.length)body.append(el('p','Te falta: '+missing.join(', ')+'.','short'));
+ else if(!r.ingredientsUncertain)body.append(el('div','✓ Lo tienes todo según el texto histórico','status'));
+ if(r.ingredientsUncertain)body.append(el('p','El texto no permite confirmar todos los ingredientes; revisa el original.','note'));
+ body.append(el('p','Ingredientes identificados: '+r.ingredients.join(', ')+'.','ingredients'));
+}
+const details=el('details');details.append(el('summary','Leer texto original'),el('div',r.originalText,'historical-text'),el('p',r.origin,'origin'));body.append(details,ApanateMi.button(ApanateMi.recipe(r,true)));card.append(body);return card;}
+function draw(){const term=norm(query.value),items=history.filter(r=>(author.value==='all'||r.source===author.value)&&(!term||norm(r.name+' '+r.originalText).includes(term)||found(r,term)));
+target.replaceChildren();status.textContent=items.length+' recetas históricas encontradas de '+history.length+'.';
+for(const r of items.slice(0,49))target.append(card(r));}
+function showDaily(){daily.replaceChildren();if(!history.length)return;
+const today=new Date(),day=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000;
+// La selección cambia según el día del calendario local; es igual para todas las visitas de ese día.
+const start=(day*3)%history.length;
+for(let i=0;i<3;i++){
+ const r=history[(start+i)%history.length],button=el('button',(i+1)+'. '+r.name,'daily-recipe');button.type='button';button.title='Leer el texto original de '+r.name;
+ button.addEventListener('click',()=>{daily.querySelectorAll('.daily-recipe').forEach(x=>x.classList.remove('active'));button.classList.add('active');
+ let feature=$h('historicalFeature');if(!feature){feature=el('div',undefined,'historical-feature');feature.id='historicalFeature';daily.after(feature);}feature.replaceChildren(el('p',r.source==='Eladia'?'Eladia Martorell · 1899':'Picadillo · 1913'),el('strong',r.name),el('div',r.originalText,'historical-text'),el('p',r.origin,'origin'),ApanateMi.button(ApanateMi.recipe(r,true)));feature.hidden=false;});daily.append(button);
+ }
+}
+function mainSearch(){const stock=readStock();const raw=[...stock].filter(x=>!isPantryBasic(x));matchBox.replaceChildren();
+if(!raw.length){matchStatus.textContent='Escribe un ingrediente para consultar también los recetarios históricos.';return;}
+if(!history.length){matchStatus.textContent='Cargando recetas históricas…';return;}
+const type=$h('type').value;
+// El filtro de categorías de las fichas modernas no impide encontrar recetas históricas.
+const matches=history.map(r=>recipeMatch(r,stock)).filter(x=>x.hits.length);
+matches.sort((a,b)=>a.missing.length-b.missing.length||Number(!!a.r.ingredientsUncertain)-Number(!!b.r.ingredientsUncertain)||b.title-a.title||b.exact-a.exact||b.hits.length-a.hits.length||a.r.name.localeCompare(b.r.name,'es'));
+matchStatus.textContent=matches.length?matches.length+' recetas históricas relacionadas. Los ingredientes se han identificado a partir del texto original.':'No hay recetas históricas que mencionen esos ingredientes en esta selección.';
+for(const x of matches)matchBox.append(card(x.r,x.hits,x.missing));}
+window.updateHistoryMatches=mainSearch;
+author.addEventListener('change',draw);query.addEventListener('input',draw);
+$h('stock').addEventListener('input',mainSearch);$h('type').addEventListener('change',mainSearch);
+fetch('./historicas.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Formato histórico no válido');history=data;showDaily();const params=new URLSearchParams(location.search),requested=params.get('historica');if(requested){query.value=requested.slice(0,200);const chosen=params.get('autor');if(['Picadillo','Eladia'].includes(chosen))author.value=chosen;document.querySelector('.historic-explorer').open=true;}draw();if(requested){const selected=[...target.querySelectorAll('article')].find(x=>x.querySelector('h3')?.textContent===requested);if(selected){selected.querySelector('details').open=true;if(location.hash==='#recetarios-historicos')selected.scrollIntoView({block:'center'});}}mainSearch()}).catch(e=>{status.textContent='No se han podido cargar los recetarios históricos. Revisa historicas.json.';matchStatus.textContent='Recetas históricas no disponibles.';console.error(e);});
+})();
+</script></body>
+</html>

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ef">
+<meta name="description" content="Consulta qué frutas, verduras y pescados están de temporada este mes en España. Calendario mensual, disponibilidad e indicadores de precios.">
+<title>Frutas, verduras y pescado de temporada en España | ¡Apáñate!</title>
+<style>
+:root{--ink:#243e30;--muted:#5e665a;--olive:#344d38;--paper:#f8f6ef;--white:#fffefa;--border:#e2e2d7;--terra:#b6573d;--blue:#356376;--fruit-high:#d21f39;--fruit-low:#f4a200;--veg-high:#08794f;--veg-low:#a5d44f;--sea-blue:#9dccdf;--sea-white:#fff;--sea-semi:#aaa9a1;--sea-mollusk:#45bbd8;--sea-crust:#d81828;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c06a39;outline-offset:3px}button:disabled{cursor:default;opacity:.5}a{color:inherit}button{color:inherit}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.06}h1{font-size:clamp(3.2rem,5.4vw,5.25rem);letter-spacing:-.065em}h2{font-size:clamp(2rem,3vw,3rem);letter-spacing:-.045em}h3{font-size:1.2rem;line-height:1.35}.shell{max-width:1380px;margin:auto;padding:0 45px}.masthead{border-bottom:1px solid var(--border);background:var(--paper)}.header-inner{height:81px;display:flex;align-items:center;justify-content:space-between;gap:24px}.wordmark{display:flex;gap:10px;align-items:center;white-space:nowrap;font:bold 1.65rem Georgia,serif;letter-spacing:-.07em;text-decoration:none}.brand-period{color:var(--terra)}.sun{font:normal 1.65rem Georgia,serif;color:#b96b34;letter-spacing:0}.header-inner nav{display:flex;gap:30px;align-items:center}.nav-link{padding:9px 0;border:0;background:none;color:#677162;font-size:.95rem;font-weight:600;white-space:nowrap}.nav-link.active{color:var(--ink);border-bottom:2px solid var(--terra)}.nav-link:hover{color:var(--terra)}.location{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;color:#565e50}.flag{width:20px;height:13px;border-radius:2px;background:linear-gradient(to bottom,#bd3d37 0 25%,#edbb49 25% 75%,#bd3d37 75%);box-shadow:0 0 0 1px #0000000a}.hero{margin:30px 0 0;display:grid;grid-template-columns:1fr 1.05fr;border-radius:24px;overflow:hidden;background:#efeee0;min-height:385px}.hero-main{padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.season-eyebrow,.section-label{font-size:.77rem;letter-spacing:.13em;color:#686e5b;font-weight:700;display:flex;align-items:center;gap:9px}.season-line{width:27px;height:2px;background:#b65a3d}.hero h1{margin-top:17px}.hero h1 em{color:var(--terra);font-weight:400}.hero-main p{max-width:430px;margin:17px 0 22px;color:#535d50;font-size:1.02rem;line-height:1.55}.hero-photo{position:relative;overflow:hidden;min-height:100%}.hero-photo img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.photo-caption{position:absolute;bottom:17px;right:17px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff44;padding:9px 13px;border-radius:100px;background:#283d34cb;color:#fff;font-size:.81rem;backdrop-filter:blur(8px)}.photo-caption-dot{width:7px;height:7px;border-radius:50%;background:#dfaa75}.date-wrap{width:100%;max-width:360px}.date-wrap label{font-size:.9rem;font-weight:700;display:block;margin-bottom:6px}.date-row{display:flex;gap:8px}.date-row input{min-width:0;flex:1;background:#fffefa;border:1px solid #bfc6b4;color:var(--ink);padding:11px 12px;border-radius:9px;min-height:48px;cursor:pointer}.today-button{color:white;background:var(--olive);padding:0 22px;border:1px solid var(--olive);border-radius:9px;font-weight:700}.today-button:hover{background:#203d2a}.date-wrap #date-note{font-size:.8rem;color:var(--muted);display:block;margin-top:6px}.calendar-control{padding:24px 0 29px;border-bottom:1px solid var(--border)}.calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.selected-date{font-size:.9rem;font-weight:600;color:#5a6456;text-transform:capitalize}.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.month-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:12px 5px;color:#596354;font-weight:600;font-size:.9rem}.month-btn:hover{background:#e8eadc}.month-btn.active{background:var(--olive);color:white;border-color:var(--olive);box-shadow:0 3px 8px #344d3824}.market{padding:33px 0 45px}.market-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.market-heading h2{margin-top:5px}.market-subtitle{color:var(--muted);margin-top:6px;font-size:.95rem}.view-switch{display:flex;background:#eeeee3;padding:4px;border:1px solid var(--border);border-radius:100px;white-space:nowrap}.view-switch button{border:0;background:transparent;padding:8px 17px;border-radius:100px;font-size:.9rem;font-weight:700;color:#5b6555}.view-switch button.active{background:var(--white);box-shadow:0 1px 5px #1d39221a;color:var(--ink)}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:23px}.summary-card{padding:16px 19px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);display:flex;gap:13px;align-items:center;text-align:left;min-width:0}.summary-card:hover{border-color:#9ca992}.summary-card[aria-pressed=true]{border:2px solid var(--olive);padding:15px 18px}.summary-card .summary-number{font:400 2.45rem Georgia,serif;line-height:1;letter-spacing:-.06em;min-width:48px}.summary-card .summary-name{font-weight:bold;font-size:1rem;line-height:1.3}.summary-card .summary-meta{display:block;color:#656c60;font-size:.8rem;margin-top:3px;line-height:1.35}.summary-card.fruits{border-left:4px solid var(--terra)}.summary-card.vegetables{border-left:4px solid var(--veg-high)}.summary-card.fish{border-left:4px solid var(--blue)}.summary-card.fruits .summary-number{color:var(--terra)}.summary-card.vegetables .summary-number{color:var(--veg-high)}.summary-card.fish .summary-number{color:var(--blue)}.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.categories{display:flex;gap:6px;flex-wrap:wrap}.category{border:1px solid var(--border);padding:9px 14px;background:transparent;border-radius:100px;font-size:.9rem;font-weight:600;color:#555e53;white-space:nowrap}.category.active{background:var(--olive);border-color:var(--olive);color:white}.category:hover:not(.active){border-color:#819076}.tools{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end}.search-wrap,.select-wrap{display:flex;align-items:center;position:relative;min-width:0}.search-wrap{max-width:245px;flex:1}.search-wrap input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--ink);min-height:44px;font-size:.9rem;min-width:0}.search-icon{width:13px;height:13px;border:1.8px solid #697363;border-radius:50%;position:absolute;left:13px;pointer-events:none}.search-icon:after{content:'';height:6px;width:2px;background:#697363;position:absolute;right:-4px;bottom:-3px;transform:rotate(-45deg)}.select-wrap select{appearance:none;max-width:230px;padding:10px 32px 10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--ink);min-height:44px;font-size:.9rem;width:100%}.select-wrap:after{content:'';position:absolute;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);right:13px;top:17px;pointer-events:none}.filter-note{font-size:.86rem;color:var(--muted);margin-top:10px}.legend{display:flex;flex-wrap:wrap;gap:11px 23px;background:#f0f0e7;border:1px solid var(--border);border-radius:9px;margin:16px 0 11px;padding:12px 15px;font-size:.79rem;line-height:1.45;color:#515e51}.legend-group{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}.legend-title{font-weight:700;color:var(--ink)}.legend-item{display:flex;align-items:center;gap:5px;white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}.dot.outlined{border:1px solid #9a9e90}.results-heading{display:flex;justify-content:space-between;align-items:center;color:#5b6555;font-size:.86rem;min-height:28px;margin-bottom:8px}.plain-button{border:0;padding:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--olive);font-weight:600;font-size:.88rem}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.groups.single{grid-template-columns:1fr}.group{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden}.group-header{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid var(--border)}.group-header h3{font:400 1.65rem Georgia,serif;letter-spacing:-.05em}.group-header .count{font-size:.81rem;color:var(--muted);font-weight:600;white-space:nowrap}.group-frutas .group-header{background:#f7e9e1;color:#9e4c35}.group-hortalizas .group-header{background:#e8eee0;color:#31563a}.group-pescados .group-header{background:#e3edf0;color:#315f72}.group-subhead{padding:13px 15px 5px;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#626b5d}.food-list{list-style:none;padding:0;margin:0}.food-list li:not(:last-child){border-bottom:1px solid #efeee6}.food-row{width:100%;border:0;background:none;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:51px;padding:11px 15px}.food-row:hover{background:#f4f3e8}.food-name{font-weight:600;font-size:.95rem;line-height:1.3}.food-status{font-size:.76rem;white-space:nowrap;color:#5d685a;display:flex;gap:6px;align-items:center}.fold{display:flex;align-items:center;gap:8px;min-width:0}.food-img{width:38px;height:34px;object-fit:contain;mix-blend-mode:multiply;border-radius:6px;flex:none}.mini-strip{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;width:100%;max-width:112px}.mini-cell{width:100%;height:7px;border-radius:2px;background:#e8e8e0}.single .food-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:13px;padding:0 12px 10px}.single .food-list li{border-bottom:1px solid #efeee6}.single .food-row{padding:12px 6px}.empty{padding:28px 18px;color:var(--muted);text-align:center}.source-note{margin-top:18px;color:#6b7265;font-size:.87rem;line-height:1.6}.annual{display:flex;flex-direction:column;gap:18px}.annual-table-wrap{overflow-x:auto}.annual table{border-collapse:collapse;min-width:750px;width:100%;font-size:.87rem;table-layout:fixed}.annual th,.annual td{padding:9px 3px;text-align:center;border-bottom:1px solid #efeee6}.annual th{font-weight:600;background:#f5f4ed;color:#5d6758}.annual th:first-child,.annual td:first-child{text-align:left;padding-left:13px;width:218px;position:sticky;left:0;background:var(--white);z-index:1}.annual th:first-child{background:#f5f4ed}.annual td:first-child button{border:0;background:transparent;padding:3px;text-align:left;font-weight:600;font-size:.87rem;width:100%}.annual td:first-child button:hover{text-decoration:underline}.annual .current-column{background:#eeeeda}.annual .cell-dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--dot);vertical-align:middle}.annual .cell-dot.outlined{border:1px solid #999e90}.annual td .empty-cell{color:#c4c6bc;font-size:.85rem}.annual th button{border:0;background:none;font-size:.82rem;font-weight:bold;color:inherit;padding:0}.annual .table-type{display:block;color:var(--muted);font-size:.72rem;font-weight:400}.annual .group-header h3{font-size:1.55rem}
+footer{border-top:1px solid var(--border);background:#eeeee4}.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-top:28px;padding-bottom:30px}.footer-brand{font-size:1.45rem}.footer-inner p,.footer-source span{font-size:.88rem;color:#656e60;margin-top:5px;display:block}.footer-source{display:flex;flex-direction:column;align-items:flex-start;font-size:.9rem}.footer-source .plain-button{margin-top:7px}.dialog-body{padding:28px}dialog{border:none;border-radius:18px;margin:auto;background:var(--white);color:var(--ink);width:min(640px,calc(100% - 28px));max-height:88dvh;box-shadow:0 20px 60px #102e2450;overflow:auto}dialog::backdrop{background:#1b322ab3;backdrop-filter:blur(3px)}.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:14px;margin-bottom:12px}.dialog-top h2{font-size:2.1rem;line-height:1.1}.close{background:#e9ebe0;border:0;border-radius:100px;padding:7px 13px;font-size:.87rem;font-weight:700;flex:none}.dialog-sub{color:var(--muted);margin-bottom:20px}.detail-current{background:#f0f0e6;border-radius:11px;padding:16px;display:flex;align-items:center;gap:12px;margin:18px 0 20px}.detail-current .dot{width:14px;height:14px}.detail-current strong{display:block}.detail-current span:not(.dot){font-size:.88rem;color:var(--muted)}.detail-months{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 16px}.detail-month{border:1px solid var(--border);border-radius:9px;text-align:center;padding:10px 4px;display:flex;flex-direction:column;gap:6px;align-items:center;font-size:.82rem}.detail-month.selected{border:2px solid var(--olive);padding:9px 3px;background:#f0f0e5}.detail-month .dot{width:14px;height:14px}.detail-month .detail-status{font-size:.72rem;line-height:1.1}.small-note{font-size:.87rem;color:var(--muted);margin-top:14px}.source-card{display:flex;gap:15px;border-bottom:1px solid var(--border);padding:17px 0}.source-card h3{margin:0 0 5px}.source-card p{color:var(--muted);font-size:.92rem;margin-bottom:7px}.source-card a{font-size:.9rem;text-decoration:underline;text-underline-offset:3px;font-weight:600}.source-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:9px;font:bold 1.35rem Georgia,serif}.source-icon.fruit{background:#f7e9e1;color:var(--terra)}.source-icon.veg{background:#e8eee0;color:var(--veg-high)}.source-icon.sea{background:#e3edf0;color:var(--blue)}[hidden]{display:none!important}
+@media(max-width:1100px){.shell{padding:0 28px}.hero-main{padding:33px}.group-header{padding:16px 13px}.group-header h3{font-size:1.4rem}.group-header .count{font-size:.75rem}.food-row{padding:10px 13px}.food-status{font-size:.7rem}.food-name{font-size:.88rem}.single .food-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.shell{padding:0 20px}.header-inner{height:auto;min-height:75px;flex-wrap:wrap;padding-top:15px;padding-bottom:12px;gap:8px}.header-inner nav{order:3;flex:1 0 100%;gap:22px;border-top:1px solid var(--border);padding-top:2px}.hero{grid-template-columns:1fr 1fr;min-height:345px;margin-top:19px}.hero-main{padding:26px}.hero h1{font-size:clamp(2.8rem,6.5vw,4.2rem)}.hero-main p{font-size:.93rem;margin:14px 0 19px}.months{grid-template-columns:repeat(6,1fr)}.summary-card{padding:13px;gap:9px}.summary-card[aria-pressed=true]{padding:12px}.summary-card .summary-meta{font-size:.75rem}.summary-card .summary-number{font-size:2rem;min-width:34px}.groups{grid-template-columns:1fr 1fr}.group-pescados{grid-column:1/-1}.group-pescados .food-list{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 10px 8px}.group-pescados .food-row{border-bottom:1px solid #efeee6}.tools{justify-content:flex-start;flex-basis:100%}.search-wrap{max-width:none}.select-wrap{flex:1}.select-wrap select{max-width:none}.summary-card .summary-name{font-size:.9rem}}
+@media(max-width:560px){.shell{padding:0 15px}.header-inner nav{gap:20px}.nav-link{font-size:.88rem}.wordmark{font-size:1.45rem}.location{font-size:.82rem}.hero{grid-template-columns:1fr;border-radius:17px}.hero-main{padding:25px 22px}.hero h1{font-size:3.75rem}.hero-photo{min-height:210px}.photo-caption{right:10px;bottom:10px;font-size:.72rem;padding:6px 9px}.calendar-control{padding-top:20px;padding-bottom:22px}.calendar-heading{align-items:flex-start}.calendar-heading .section-label{font-size:.7rem}.selected-date{font-size:.79rem;text-align:right}.month-btn{padding:9px 2px}.market{padding-top:25px}.market-heading{flex-direction:column;align-items:flex-start;gap:13px}.market-heading h2{font-size:2.65rem}.summary{gap:6px;margin-bottom:18px}.summary-card{display:block;padding:11px 9px;border-radius:12px}.summary-card[aria-pressed=true]{padding:10px 8px}.summary-card .summary-number{font-size:2.1rem;margin-bottom:4px;display:block}.summary-card .summary-meta{font-size:.71rem}.summary-card .summary-name{font-size:.82rem}.category{font-size:.82rem;padding:8px 11px}.tools{gap:6px}.search-wrap{flex:1}.search-wrap input,.select-wrap select{font-size:.8rem;padding-top:9px;padding-bottom:9px}.select-wrap{max-width:49%}.legend{padding:11px;font-size:.75rem;gap:8px}.legend-group{gap:5px 10px}.groups,.groups.single{grid-template-columns:1fr;gap:12px}.group-header h3{font-size:1.55rem}.group-header{padding:14px}.group-pescados .food-list,.single .food-list{display:block;padding:0}.food-row,.single .food-row{padding:12px 14px}.food-name{font-size:.98rem}.food-status{font-size:.79rem}.footer-inner{flex-direction:column}.dialog-body{padding:22px 18px}.detail-months{grid-template-columns:repeat(4,1fr)}.dialog-top h2{font-size:1.8rem}.section-label{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* La cantidad de puntos transmite la misma información que el color. */
+.dot.dot-set,.annual .cell-dot.dot-set,.detail-current .dot.dot-set,.detail-month .dot.dot-set{
+ display:inline-flex;align-items:center;justify-content:center;gap:2px;
+ width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;flex:none;vertical-align:middle
+}
+.dot-set .marker-pip{display:block;width:10px;height:10px;border:1px solid #465447;border-radius:50%;background:var(--dot);flex:none}
+.annual table{min-width:864px}
+.annual .dot-set{gap:1.5px}
+.annual .dot-set .marker-pip{width:8px;height:8px}
+.detail-month .dot-set .marker-pip{width:9px;height:9px}
+.dot-set.empty-marker{color:#626d60;font-weight:bold;line-height:1}
+@media(max-width:560px){
+ .food-status{gap:4px;white-space:normal;text-align:right}
+ .food-name{min-width:0;overflow-wrap:anywhere}
+ .detail-month .dot-set .marker-pip{width:8px;height:8px}
+ .detail-month .dot-set{gap:1px}
+}
+@media(forced-colors:active){
+ .dot-set .marker-pip{background:CanvasText;border-color:CanvasText;forced-color-adjust:none}
+}
+
+/* Indicadores calculados una vez por semana; no son precios de venta al público. */
+.price-note{color:#596354;margin:8px 0 11px;font-size:.81rem;line-height:1.5}
+.price-note a{text-decoration:underline;text-underline-offset:2px}
+.price-reference{padding:0 15px 11px;color:#596354;font-size:.75rem;line-height:1.3}
+.price-reference .price-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.price-reference .price-trend{font-weight:bold;white-space:nowrap}
+.price-trend.up{color:#a32a32}.price-trend.down{color:#20613b}
+.price-track{height:8px;background:linear-gradient(to right,#42875d 0 20%,#9fb981 20% 40%,#c9c4b0 40% 60%,#e0ad72 60% 80%,#bd5650 80%);border:1px solid #6b7164;border-radius:4px;position:relative;margin:11px 3px 4px}
+.price-marker{position:absolute;top:-8px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #243e30;transform:translateX(-50%)}
+.price-axis{display:flex;justify-content:space-between;gap:6px;font-size:.69rem}
+.price-level{font-weight:bold;display:block;margin-top:3px}
+.price-reference .price-meta{display:block;color:#656c60;font-size:.69rem;margin-top:3px}
+.price-reference.no-price{padding-top:0;color:#666c62}
+.price-reference.stale .price-track{opacity:.75}
+.single .price-reference{padding-left:6px;padding-right:6px}
+@media(max-width:560px){.single .price-reference,.price-reference{padding-left:14px;padding-right:14px}}
+@media(forced-colors:active){.price-track{background:Canvas;border:1px solid CanvasText}.price-marker{border-top-color:CanvasText;forced-color-adjust:none}}
+</style>
+
+<link rel="stylesheet" href="/css/secciones.css">
+<link rel="canonical" href="https://apanate.pages.dev/de-temporada/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="¡Apáñate!">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Frutas, verduras y pescado de temporada en España | ¡Apáñate!">
+<meta property="og:description" content="Consulta qué frutas, verduras y pescados están de temporada este mes en España. Calendario mensual, disponibilidad e indicadores de precios.">
+<meta property="og:url" content="https://apanate.pages.dev/de-temporada/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frutas, verduras y pescado de temporada en España | ¡Apáñate!">
+<meta name="twitter:description" content="Consulta qué frutas, verduras y pescados están de temporada este mes en España. Calendario mensual, disponibilidad e indicadores de precios.">
+<style>
+/* Misma marca de inicio que las demás secciones de ¡Apáñate!. */
+.masthead .apanate-home-brand{display:inline-block;font-family:Georgia,serif;font-size:2rem;font-weight:900;letter-spacing:-.055em;line-height:1.15;color:#234a37;text-decoration:none;white-space:nowrap}
+.masthead .apanate-home-brand .accent{color:#df7552}
+.masthead .apanate-home-brand:focus-visible{outline:2px solid #234a37;outline-offset:4px;border-radius:4px}
+@media(max-width:560px){.masthead .apanate-home-brand{font-size:1.7rem}}
+</style>
+<style>
+/* Lightweight seasonal artwork and mobile adjustments, scoped to this page. */
+.hero{margin-top:16px;min-height:320px;grid-template-columns:1.15fr .85fr}
+.hero-illustration{display:grid;place-items:center;min-height:100%;background:#f5e1b4;position:relative;isolation:isolate;padding:25px}
+.hero-illustration:before{content:"";position:absolute;inset:12% 18%;background:#fdf3d8;border-radius:50%;z-index:-1}
+.hero-illustration .season-art{display:block;width:min(78%,310px);height:auto;max-height:300px;stroke-linecap:round;stroke-linejoin:round}
+.header-inner nav{min-width:0}
+.source-preview-button{border:1px solid var(--border);background:#eff1e5;color:var(--ink);border-radius:8px;min-height:40px;padding:8px 12px;font-weight:650;margin:4px 0}
+.source-table-preview{margin-top:16px;padding-top:15px;border-top:1px solid var(--border)}
+.source-table-preview h3{margin:0 0 7px;font:700 1.2rem Georgia,serif}
+.source-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:8px}
+.source-table-scroll table{border-collapse:collapse;min-width:710px;width:100%;font-size:.84rem;text-align:center}
+.source-table-scroll th,.source-table-scroll td{padding:9px 5px;border-bottom:1px solid var(--border);white-space:nowrap}
+.source-table-scroll th:first-child{position:sticky;left:0;background:#f8f6ec;text-align:left;padding-left:9px;min-width:110px}
+.source-table-scroll thead{background:#e8ebdc}
+.source-value-2{background:#e0e9ce;font-weight:750;color:#234a37}
+.source-value-1{background:#fff1cd;font-weight:750;color:#664822}
+.source-empty{color:#76796c}
+dialog:not([open]){display:none}
+dialog[data-fallback][open]{display:block;position:fixed;inset:5vh 0 auto;z-index:2000;max-height:88vh;overflow:auto;box-shadow:0 0 0 100vmax #1b322ab3}
+.date-row input,.search-wrap input,.select-wrap select{font-size:16px;min-width:0}
+@media(max-width:820px){
+ .hero{grid-template-columns:1.15fr .85fr;min-height:0}
+ .hero-illustration .season-art{width:min(82%,245px)}
+ .annual-table-wrap{max-width:100%;-webkit-overflow-scrolling:touch}
+ .header-inner nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ .nav-link{min-height:44px;flex-shrink:0}
+}
+@media(max-width:560px){
+ .hero{grid-template-columns:1fr;margin-top:8px}
+ .hero-main{padding:19px 18px}
+ .hero h1{font-size:clamp(2.35rem,9vw,3.2rem);line-height:1.04}
+ .hero-main p{margin:10px 0 15px}
+ .hero-illustration{min-height:112px;padding:8px 14px}
+ .hero-illustration:before{inset:8px 28%}
+ .hero-illustration .season-art{width:100px;height:100px;max-height:none}
+ .header-inner{padding-block:10px;gap:4px}
+ .header-inner nav{gap:16px}
+ .header-inner .nav-link{font-size:.88rem}
+ .month-btn,.category,.view-switch button,.today-button,.close{min-height:44px}
+ .month-btn{padding:6px 2px}
+ .date-row input,.search-wrap input,.select-wrap select{font-size:16px}
+ .date-row input{min-width:0;width:100%}
+ .today-button{padding-inline:13px}
+ .tools{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:8px}
+ .search-wrap,.select-wrap{width:100%;max-width:none;min-width:0}
+ .search-wrap input,.select-wrap select{width:100%;max-width:none;min-height:44px}
+ .summary-card .summary-meta{overflow-wrap:anywhere}
+ .food-row{min-height:48px}
+ .food-name{overflow-wrap:anywhere}
+ .food-status{flex-shrink:0}
+ .calendar-heading{gap:8px}
+ .selected-date{max-width:58%}
+ .annual th:first-child,.annual td:first-child{width:132px}
+ .annual table{min-width:680px}
+ .dialog-body{padding:16px 13px}
+ .dialog-top{gap:8px}
+}
+@media(max-width:360px){.summary-card .summary-name{font-size:.75rem}.summary-card{padding:8px 5px}.months{gap:4px}.food-row{gap:6px;padding-inline:10px}.header-inner nav{gap:12px}}
+</style>
+<style>
+.dialog-recipe{display:inline-block;background:#314b38;color:#fff;padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;margin:12px 0}.dialog-recipe:focus-visible{outline:3px solid #a34a32;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="shell header-inner">
+    <a class="apanate-home-brand" href="/" aria-label="¡Apáñate! — Inicio"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a>
+    <nav aria-label="Navegación principal">
+      <button class="nav-link active" data-view="month" aria-current="page">En temporada</button>
+      <button class="nav-link" data-view="year">Calendario anual</button>
+      <button class="nav-link" id="sourcesButton">Fuentes</button>
+    </nav>
+    <span class="location"><span class="flag" aria-hidden="true"></span> España</span>
+  </div>
+</header>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/">Cocina</a><a href="/de-temporada/" aria-current="page">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
+<main class="shell">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-main">
+      <span class="season-eyebrow"><span class="season-line"></span> CALENDARIO DE ALIMENTOS</span>
+      <h1 id="heroTitle">Cada cosa,<br> <em>a su tiempo.</em></h1>
+      <p>Descubre qué frutas, hortalizas y pescados están de temporada este mes en España. Consulta también el calendario de cualquier mes.</p>
+      <div class="date-wrap">
+        <label for="date">Elige una fecha</label>
+        <div class="date-row"><input type="date" id="date" aria-describedby="date-note"><button class="today-button" id="today">Hoy</button></div>
+        <span id="date-note">La temporada se consulta por mes.</span>
+      </div>
+    </div>
+    <div class="hero-photo hero-illustration"><svg class="season-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Cesta ilustrada de frutas y hortalizas" focusable="false">
+<defs><linearGradient id="season-basket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7D39A"/><stop offset="1" stop-color="#D39A58"/></linearGradient></defs>
+<path d="M12 26V18a12 12 0 0 1 24 0v8" stroke="#99734D" stroke-width="2.6" fill="none"/>
+<path d="M10 19c-4-5 0-9 5-7 2-1 5 0 6 3 2 6-2 12-5 12s-7-3-6-8Z" fill="#E57760" stroke="#904B40"/>
+<path d="M15 12c-1-3 0-6 3-7M15 10c-4 0-6-2-6-5 4-1 7 1 6 5Z" fill="#8CCB82" stroke="#47835B"/>
+<path d="M24 25c-5-5-6-12-2-15 3-3 5-1 7 0 4-1 7 1 7 4 0 5-4 10-7 12Z" fill="#F4B94E" stroke="#B4773F"/>
+<path d="M28 10c0-4 2-7 6-7 0 4-2 6-6 7Z" fill="#6BAE79" stroke="#47835B"/>
+<path d="M34 22l6-9 3 2-3 11Z" fill="#ED9E53" stroke="#A96838"/>
+<path d="m40 13-1-5m1 5 5-5m-4 6 5-1" stroke="#398B5D" stroke-width="2.2"/>
+<path d="M6 26h36l-4 14a4 4 0 0 1-4 3H14a4 4 0 0 1-4-3Z" fill="url(#season-basket)" stroke="#99734D" stroke-width="2"/>
+<rect x="4" y="23" width="40" height="6" rx="3" fill="#F9DDA9" stroke="#99734D" stroke-width="1.8"/>
+<path d="M13 33h22M15 38h18M18 30l1 11M29 30l-1 11" stroke="#AA7749" opacity=".8" stroke-width="1.6"/>
+</svg></div>
+  </section>
+  <section class="calendar-control" aria-label="Selección mensual">
+    <div class="calendar-heading"><span class="section-label">EXPLORA EL AÑO</span><span id="selectedDate" class="selected-date"></span></div>
+    <div class="months" id="months" role="group" aria-label="Mes del año"></div>
+  </section>
+  <section class="market" id="market" aria-labelledby="marketTitle">
+    <div class="market-heading">
+      <div><p class="section-label" id="marketEyebrow">AHORA EN EL MERCADO</p><h2 id="marketTitle"></h2><p id="marketSubtitle" class="market-subtitle"></p></div>
+      <div class="view-switch" role="group" aria-label="Vista del calendario"><button data-view="month" class="active">Por mes</button><button data-view="year">Todo el año</button></div>
+    </div>
+    <div class="summary" id="summary" aria-label="Resumen por categoría"></div>
+    <div class="filters">
+      <div class="categories" id="categories" role="group" aria-label="Categoría">
+        <button data-category="all" class="category active" aria-pressed="true">Todos</button>
+        <button data-category="frutas" class="category" aria-pressed="false">Frutas</button>
+        <button data-category="hortalizas" class="category" aria-pressed="false">Hortalizas</button>
+        <button data-category="pescados" class="category" aria-pressed="false">Pescados y mariscos</button>
+      </div>
+      <div class="tools">
+        <label class="search-wrap"><span aria-hidden="true" class="search-icon"></span><input id="search" type="search" placeholder="Buscar alimento" aria-label="Buscar alimento"></label>
+        <label class="select-wrap" id="levelWrap"><select id="level" aria-label="Nivel de comercialización de frutas y hortalizas"><option value="all">Todos los niveles</option><option value="2">Mayor comercialización</option><option value="1">Menor comercialización</option></select></label>
+      </div>
+    </div>
+    <p id="filter-note" class="filter-note" hidden>El filtro de comercialización solo se aplica a frutas y hortalizas; los pescados y mariscos se mantienen según su temporada.</p>
+    <div class="legend" id="legend" aria-label="Leyenda del calendario"></div>
+    <p id="priceNote" class="price-note" aria-live="polite"></p>
+    <div class="results-heading"><span id="resultCount" role="status" aria-live="polite"></span><button class="plain-button" id="reset" hidden>Limpiar filtros</button></div>
+    <div id="results"></div>
+    <p class="source-note">Los calendarios indican temporadas y niveles de comercialización orientativos en España. La disponibilidad real puede variar. Los productos de acuicultura pueden encontrarse frescos durante todo el año.</p>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-inner">
+    <div><div class="wordmark footer-brand"><span class="sun" aria-hidden="true">✳</span><span>de temporada<span class="brand-period">.</span></span></div></div>
+    <div class="footer-source"><strong>Calendarios de referencia</strong><span>Ministerio de Agricultura, Pesca y Alimentación · FEDEPESCA</span><button class="plain-button" id="footerSources">Consultar documentos originales</button></div>
+  </div>
+</footer>
+<dialog id="detailDialog" aria-labelledby="dialogTitle"><div id="detailContent"></div></dialog>
+<dialog id="sourceDialog" aria-labelledby="sourcesTitle"><div class="dialog-body">
+  <div class="dialog-top"><h2 id="sourcesTitle">Fuentes del calendario</h2><button class="close" type="button" aria-label="Cerrar fuentes">Cerrar</button></div>
+  <p>Los datos proceden de los tres calendarios de referencia. Consulta sus tablas en pantalla o descarga la transcripción en Markdown, con los mismos meses y valores.</p>
+  <div class="source-card"><span class="source-icon fruit">F</span><div><h3>Frutas de temporada</h3><p>Ministerio de Agricultura, Pesca y Alimentación. Rojo (tres puntos): mayor nivel de comercialización; naranja (dos puntos): menor nivel.</p><a href="sources/12calendario_frutas_completo.md" download>Descargar Markdown ↓</a> <button class="source-preview-button" type="button" data-source-table="frutas">Ver tabla</button></div></div>
+  <div class="source-card"><span class="source-icon veg">H</span><div><h3>Hortalizas de temporada</h3><p>Ministerio de Agricultura, Pesca y Alimentación. Verde oscuro (tres puntos): mayor nivel de comercialización; verde claro (dos puntos): menor nivel.</p><a href="sources/11calendario_verduras_completo.md" download>Descargar Markdown ↓</a> <button class="source-preview-button" type="button" data-source-table="hortalizas">Ver tabla</button></div></div>
+  <div class="source-card"><span class="source-icon sea">P</span><div><h3>Calendario de pescados de temporada</h3><p>Elaborado a partir de FEDEPESCA. Los colores y la cantidad de puntos clasifican el pescado y marisco por tipo, no por nivel de comercialización: blanco (1), blanco-semigraso (2), azul (3), molusco (4) y crustáceo (5).</p><a href="sources/10calendario_pescado_completo.md" download>Descargar Markdown ↓</a> <button class="source-preview-button" type="button" data-source-table="pescados">Ver tabla</button></div></div>
+  <section id="source-table-preview" class="source-table-preview" hidden aria-live="polite"></section>
+  <p class="small-note">Las fechas concretas se corresponden con el mes seleccionado. Un guion (—) indica que el calendario de referencia no señala temporada en ese mes.</p>
+</div></dialog>
+<script>
+const FOODS = [{"id":"frutas-1","name":"Aguacate","category":"frutas","months":[2,2,2,2,1,0,0,0,0,1,2,2]},{"id":"frutas-2","name":"Albaricoque","category":"frutas","months":[0,0,0,1,2,2,2,2,1,0,0,0]},{"id":"frutas-3","name":"Breva","category":"frutas","months":[0,0,0,0,0,2,2,0,0,0,0,0]},{"id":"frutas-4","name":"Caqui","category":"frutas","months":[1,0,0,0,0,0,0,0,1,2,2,2]},{"id":"frutas-5","name":"Cereza","category":"frutas","months":[0,0,0,1,2,2,2,1,0,0,0,0]},{"id":"frutas-6","name":"Chirimoya","category":"frutas","months":[1,0,0,0,0,0,0,0,1,2,2,2]},{"id":"frutas-7","name":"Ciruela","category":"frutas","months":[0,0,0,0,1,2,2,2,1,0,0,0]},{"id":"frutas-8","name":"Frambuesa","category":"frutas","months":[2,2,2,2,0,0,0,0,0,2,2,2]},{"id":"frutas-9","name":"Fresa y fresón","category":"frutas","months":[2,2,2,2,2,0,0,0,0,0,0,0]},{"id":"frutas-10","name":"Granada","category":"frutas","months":[0,0,0,0,0,0,0,0,1,2,2,0]},{"id":"frutas-11","name":"Higo","category":"frutas","months":[0,0,0,0,0,1,2,2,2,1,0,0]},{"id":"frutas-12","name":"Kiwi","category":"frutas","months":[2,2,2,1,0,0,0,0,1,2,2,2]},{"id":"frutas-13","name":"Limón","category":"frutas","months":[2,2,2,2,2,1,0,0,0,1,2,2]},{"id":"frutas-14","name":"Mandarina","category":"frutas","months":[2,2,2,2,1,0,0,0,1,2,2,2]},{"id":"frutas-15","name":"Mango","category":"frutas","months":[0,0,0,0,0,0,1,2,2,2,2,0]},{"id":"frutas-16","name":"Manzana","category":"frutas","months":[2,2,2,1,0,0,0,0,2,2,2,2]},{"id":"frutas-17","name":"Melocotón","category":"frutas","months":[0,0,0,1,2,2,2,2,2,1,0,0]},{"id":"frutas-18","name":"Melón","category":"frutas","months":[0,0,0,0,1,2,2,2,1,0,0,0]},{"id":"frutas-19","name":"Membrillo","category":"frutas","months":[0,0,0,0,0,0,1,2,2,1,0,0]},{"id":"frutas-20","name":"Naranja","category":"frutas","months":[2,2,2,2,2,1,0,0,0,1,2,2]},{"id":"frutas-21","name":"Nectarina","category":"frutas","months":[0,0,0,1,2,2,2,2,2,1,0,0]},{"id":"frutas-22","name":"Níspero","category":"frutas","months":[0,0,1,2,2,1,0,0,0,0,0,0]},{"id":"frutas-23","name":"Paraguaya","category":"frutas","months":[0,0,0,0,1,2,2,2,0,0,0,0]},{"id":"frutas-24","name":"Pera","category":"frutas","months":[2,2,2,1,0,1,2,2,2,2,2,2]},{"id":"frutas-25","name":"Plátano","category":"frutas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"frutas-26","name":"Pomelo","category":"frutas","months":[2,2,2,2,1,0,0,0,0,0,1,2]},{"id":"frutas-27","name":"Sandía","category":"frutas","months":[0,0,0,0,1,2,2,2,1,0,0,0]},{"id":"frutas-28","name":"Uva","category":"frutas","months":[0,0,0,0,0,0,0,1,2,2,2,2]},{"id":"hortalizas-1","name":"Acelga","category":"hortalizas","months":[2,2,2,2,2,1,1,2,2,2,2,2]},{"id":"hortalizas-2","name":"Ajo","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-3","name":"Alcachofa","category":"hortalizas","months":[2,2,2,2,2,1,0,0,0,1,1,2]},{"id":"hortalizas-4","name":"Apio","category":"hortalizas","months":[2,2,2,1,0,0,0,0,0,0,2,2]},{"id":"hortalizas-5","name":"Berenjena","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-6","name":"Brócoli","category":"hortalizas","months":[2,2,2,2,2,2,0,0,1,2,2,2]},{"id":"hortalizas-7","name":"Calabacín","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-8","name":"Calabaza","category":"hortalizas","months":[2,2,2,1,1,1,1,1,2,2,2,2]},{"id":"hortalizas-9","name":"Cardo","category":"hortalizas","months":[2,1,0,0,0,0,0,0,0,1,1,2]},{"id":"hortalizas-10","name":"Cebolla","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-11","name":"Col lombarda","category":"hortalizas","months":[2,2,1,0,0,0,0,0,0,2,2,2]},{"id":"hortalizas-12","name":"Coliflor","category":"hortalizas","months":[2,2,2,2,1,1,0,0,2,2,2,2]},{"id":"hortalizas-13","name":"Endibia","category":"hortalizas","months":[1,0,0,0,0,0,0,0,2,2,2,1]},{"id":"hortalizas-14","name":"Escarola","category":"hortalizas","months":[2,2,2,2,1,1,0,0,0,2,2,2]},{"id":"hortalizas-15","name":"Espárrago verde","category":"hortalizas","months":[0,0,2,2,2,2,0,0,2,0,0,0]},{"id":"hortalizas-16","name":"Espinaca","category":"hortalizas","months":[2,2,2,2,2,2,0,0,1,2,2,2]},{"id":"hortalizas-17","name":"Guisante","category":"hortalizas","months":[1,1,1,1,2,2,1,0,0,0,0,0]},{"id":"hortalizas-18","name":"Haba","category":"hortalizas","months":[2,2,2,2,2,1,0,0,0,0,1,0]},{"id":"hortalizas-19","name":"Judía verde","category":"hortalizas","months":[0,0,0,0,0,0,1,2,2,2,1,1]},{"id":"hortalizas-20","name":"Lechuga","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-21","name":"Nabo","category":"hortalizas","months":[1,1,1,1,1,1,1,1,1,2,2,2]},{"id":"hortalizas-22","name":"Pepino","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-23","name":"Pimiento","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-24","name":"Puerro","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-25","name":"Rábano","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-26","name":"Remolacha","category":"hortalizas","months":[0,0,0,0,0,0,1,2,2,2,1,1]},{"id":"hortalizas-27","name":"Repollo","category":"hortalizas","months":[2,2,2,1,1,1,1,1,2,2,2,2]},{"id":"hortalizas-28","name":"Tomate","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"hortalizas-29","name":"Zanahoria","category":"hortalizas","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"pescados-1","name":"Caballa / verdel","category":"pescados","type":"Azul","months":[0,0,2,2,2,2,2,2,2,2,2,2]},{"id":"pescados-2","name":"Palometa","category":"pescados","type":"Azul","months":[2,2,2,2,2,2,2,0,0,0,2,2]},{"id":"pescados-3","name":"Trucha","category":"pescados","type":"Azul","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"pescados-4","name":"Sardina","category":"pescados","type":"Azul","months":[0,0,2,2,2,2,2,2,0,0,0,0]},{"id":"pescados-5","name":"Abadejo","category":"pescados","type":"Blanco","months":[0,0,0,0,0,2,2,2,2,2,0,0]},{"id":"pescados-6","name":"Chicharro / jurel","category":"pescados","type":"Azul","months":[0,0,2,2,2,2,2,2,2,2,2,0]},{"id":"pescados-7","name":"Breca","category":"pescados","type":"Blanco","months":[2,2,2,2,2,0,0,0,0,0,0,2]},{"id":"pescados-8","name":"Corvina","category":"pescados","type":"Blanco","months":[2,2,2,0,0,0,0,2,2,2,2,2]},{"id":"pescados-9","name":"Dentón","category":"pescados","type":"Blanco","months":[2,2,0,0,0,2,2,2,2,2,2,2]},{"id":"pescados-10","name":"Lubina","category":"pescados","type":"Blanco","months":[2,2,2,2,0,0,0,0,0,0,2,2]},{"id":"pescados-11","name":"Merluza","category":"pescados","type":"Blanco","months":[0,0,0,2,2,2,2,2,2,2,2,0]},{"id":"pescados-12","name":"Rodaballo","category":"pescados","type":"Blanco","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"pescados-13","name":"Chopa","category":"pescados","type":"Blanco-semigraso","months":[0,0,0,0,2,2,2,2,2,2,2,2]},{"id":"pescados-14","name":"Almejas","category":"pescados","type":"Molusco","months":[2,2,2,2,0,0,0,0,0,2,2,2]},{"id":"pescados-15","name":"Calamar","category":"pescados","type":"Molusco","months":[2,2,0,0,0,0,2,2,2,2,2,2]},{"id":"pescados-16","name":"Mejillones","category":"pescados","type":"Molusco","months":[2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"pescados-17","name":"Pulpo","category":"pescados","type":"Molusco","months":[2,2,0,0,0,2,2,2,2,2,2,2]},{"id":"pescados-18","name":"Sepia","category":"pescados","type":"Molusco","months":[0,0,0,0,0,2,2,2,2,2,2,2]},{"id":"pescados-19","name":"Vieiras","category":"pescados","type":"Molusco","months":[2,2,2,0,0,0,0,0,0,0,2,2]},{"id":"pescados-20","name":"Buey de mar","category":"pescados","type":"Crustáceo","months":[2,2,2,2,0,0,0,0,0,2,2,2]}];
+
+'use strict';
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const SHORT=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const CATEGORIES=['frutas','hortalizas','pescados'];
+const LABELS={frutas:'Frutas',hortalizas:'Hortalizas',pescados:'Pescados y mariscos'};
+const CLASS={frutas:'fruits',hortalizas:'vegetables',pescados:'fish'};
+const COLORS={frutas:{2:'var(--fruit-high)',1:'var(--fruit-low)'},hortalizas:{2:'var(--veg-high)',1:'var(--veg-low)'},pescados:{'Azul':'var(--sea-blue)','Blanco':'var(--sea-white)','Blanco-semigraso':'var(--sea-semi)','Molusco':'var(--sea-mollusk)','Crustáceo':'var(--sea-crust)'}};
+const SOURCE={frutas:'12calendario_frutas_completo.md',hortalizas:'11calendario_verduras_completo.md',pescados:'10calendario_pescado_completo.md'};
+const byId=id=>document.getElementById(id);
+function openDialog(d){if(!d||d.open||d.hasAttribute('open'))return;if(typeof d.showModal==='function'){try{d.showModal();return}catch(_){}}d.setAttribute('open','');d.setAttribute('data-fallback','');d.querySelector('.close')?.focus();}
+function closeDialog(d){if(!d)return;if(typeof d.close==='function'&&!d.hasAttribute('data-fallback')){d.close();return}d.removeAttribute('open');d.removeAttribute('data-fallback');}
+function sourceTable(category){
+ const view=byId('source-table-preview'),rows=FOODS.filter(x=>x.category===category);if(!rows.length)return;
+ const title=document.createElement('h3');title.textContent='Calendario de '+LABELS[category].toLowerCase();
+ const explanation=document.createElement('p');explanation.textContent=category==='pescados'?'T = temporada · — = no indicado. El tipo clasifica la especie.':'M = mayor nivel · m = menor nivel · — = no indicado.';
+ const wrap=document.createElement('div');wrap.className='source-table-scroll';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tabla de '+LABELS[category].toLowerCase()+', desplázala horizontalmente');
+ const table=document.createElement('table'),head=document.createElement('thead'),hr=document.createElement('tr');
+ const cols=['Alimento',...(category==='pescados'?['Tipo']:[]),...MONTHS.map(m=>m.slice(0,3))];for(const c of cols){const th=document.createElement('th');th.scope='col';th.textContent=c;hr.append(th);}head.append(hr);table.append(head);
+ const body=document.createElement('tbody');for(const r of rows){const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent=r.name;tr.append(th);if(category==='pescados'){const td=document.createElement('td');td.textContent=r.type;tr.append(td);}
+  for(const n of r.months){const td=document.createElement('td');td.textContent=category==='pescados'?(n?'T':'—'):(n===2?'M':n===1?'m':'—');td.className=n?'source-value-'+n:'source-empty';tr.append(td);}body.append(tr);}table.append(body);wrap.append(table);
+ view.replaceChildren(title,explanation,wrap);view.hidden=false;view.scrollIntoView({block:'nearest'});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.querySelector('dialog[data-fallback][open]');if(d)closeDialog(d);}});
+
+const normalize=str=>str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const cap=str=>str.charAt(0).toUpperCase()+str.slice(1);
+function todayISO(){const parts=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(t=>parts.find(p=>p.type===t).value).join('-')}
+function monthFromDate(date){return Number(date.slice(5,7))-1}
+function dateText(date){const [y,m,d]=date.split('-').map(Number);return d+' de '+MONTHS[m-1]+' de '+y}
+function dateForMonth(date,m){const [y,_,d]=date.split('-').map(Number);return String(y).padStart(4,'0')+'-'+String(m+1).padStart(2,'0')+'-'+String(Math.min(d,new Date(y,m+1,0).getDate())).padStart(2,'0')}
+let state={date:todayISO(),view:'month',category:'all',search:'',level:'all'};
+let detailId=null;
+const month=()=>monthFromDate(state.date);
+const colour=(f,v)=>v===0?'#d9dcd3':COLORS[f.category][f.category==='pescados'?f.type:v];
+const status=(f,v)=>v===0?'No indicado':f.category==='pescados'?f.type:v===2?'Mayor nivel':'Menor nivel';
+const SEA_POINTS={'Blanco':1,'Blanco-semigraso':2,'Azul':3,'Molusco':4,'Crustáceo':5};
+const LEVEL_POINTS={1:2,2:3};
+const dot=(color,count,cls='dot')=>'<span aria-hidden="true" class="'+cls+' dot-set'+(count===0?' empty-marker':'')+'" style="--dot:'+color+'">'+(count===0?'—':'<span class="marker-pip"></span>'.repeat(count))+'</span>';
+const marker=(f,v,cls='dot')=>dot(colour(f,v),v===0?0:f.category==='pescados'?SEA_POINTS[f.type]:LEVEL_POINTS[v],cls);
+function renderMonths(){
+ byId('months').innerHTML=MONTHS.map((m,i)=>'<button type="button" class="month-btn '+(i===month()?'active':'')+'" data-month="'+i+'" aria-pressed="'+(i===month())+'" aria-label="'+SHORT[i]+' — '+cap(m)+'">'+SHORT[i]+'</button>').join('');
+ byId('selectedDate').textContent=dateText(state.date);
+ byId('date').value=state.date;
+}
+function renderSummary(){
+ byId('summary').innerHTML=CATEGORIES.map(c=>{
+  const all=FOODS.filter(f=>f.category===c);
+  const items=state.view==='month'?all.filter(f=>f.months[month()]!==0):all;
+  const higher=items.filter(f=>f.months[month()]===2).length;
+  const lower=items.filter(f=>f.months[month()]===1).length;
+  const label=state.view==='year'?'En el calendario':c==='pescados'?'En temporada':higher+' mayor · '+lower+' menor';
+  return '<button class="summary-card '+CLASS[c]+'" data-category="'+c+'" aria-pressed="'+(state.category===c)+'"><span class="summary-number">'+items.length+'</span><span><span class="summary-name">'+LABELS[c]+'</span><span class="summary-meta">'+label+'</span></span></button>';
+ }).join('');
+}
+function renderLegend(){
+ const groups=[];
+ const legendItem=(color,text,count)=>'<span class="legend-item">'+dot(color,count)+text+'</span>';
+ if(state.category==='all'||state.category==='frutas')groups.push('<div class="legend-group"><span class="legend-title">Frutas</span>'+legendItem(COLORS.frutas[2],'Mayor comercialización',LEVEL_POINTS[2])+legendItem(COLORS.frutas[1],'Menor comercialización',LEVEL_POINTS[1])+'</div>');
+ if(state.category==='all'||state.category==='hortalizas')groups.push('<div class="legend-group"><span class="legend-title">Hortalizas</span>'+legendItem(COLORS.hortalizas[2],'Mayor comercialización',LEVEL_POINTS[2])+legendItem(COLORS.hortalizas[1],'Menor comercialización',LEVEL_POINTS[1])+'</div>');
+ if(state.category==='all'||state.category==='pescados')groups.push('<div class="legend-group"><span class="legend-title">Mar</span>'+Object.entries(SEA_POINTS).map(([label,count])=>legendItem(COLORS.pescados[label],label,count)).join('')+'</div>');
+ if(state.view==='year')groups.push('<div class="legend-group"><span class="legend-item"><span style="color:#90968a;font-weight:bold">—</span> Temporada no indicada</span></div>');
+ byId('legend').innerHTML=groups.join('');
+}
+const FOOD_SEARCH=new Map(FOODS.map(f=>[f.id,normalize(f.name+' '+(f.type||''))]));
+function matches(f,query){
+ if(state.category!=='all'&&f.category!==state.category)return false;
+ if(query&&!FOOD_SEARCH.get(f.id).includes(query))return false;
+ if(state.view==='year')return true;
+ const v=f.months[month()];
+ return v!==0&&(f.category==='pescados'||state.level==='all'||String(v)===state.level);
+}
+let priceData=null,priceLoaded=false;
+let priceToday='',priceTodayMs=0;
+function refreshPriceDay(){priceToday=todayISO();priceTodayMs=Date.parse(priceToday+'T00:00:00Z');}
+const PRICE_LEVELS={minimum:'Mínimo',maximum:'Máximo',constant:'Sin variación en el periodo','very-low':'Muy cerca del mínimo',low:'Nivel bajo',middle:'Nivel intermedio',high:'Nivel alto','very-high':'Muy cerca del máximo'};
+const PRICE_TRENDS={up:['↑','Subiendo','Subió'],down:['↓','Bajando','Bajó'],stable:['→','Estable','Estable']};
+const escapePrice=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validPriceDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))}
+function displayPriceDate(s){return validPriceDate(s)?s.split('-').reverse().join('/'):'fecha no disponible'}
+function showPrices(){return state.view==='month'&&state.date.slice(0,7)===priceToday.slice(0,7)}
+function stalePrice(s){return !validPriceDate(s)||priceTodayMs-Date.parse(s+'T00:00:00Z')>21*86400000}
+function priceNote(){
+ refreshPriceDay();
+ const el=byId('priceNote');
+ if(!showPrices()){el.hidden=true;return}
+ el.hidden=false;
+ const links='<a href="https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/economia/precios-medios-nacionales/" target="_blank" rel="noopener">MAPA (origen, España)</a> · <a href="https://www.juntadeandalucia.es/organismos/agriculturapescaaguaydesarrollorural/servicios/estadistica-cartografia/estadisticas-pesqueras/paginas/evolucion-precios-pesca.html" target="_blank" rel="noopener">Junta de Andalucía (minorista)</a>';
+ if(!priceLoaded){el.textContent='Consultando los indicadores guardados…';return}
+ if(!priceData){el.innerHTML='Indicadores de precios no disponibles. '+links;return}
+ const dateFor=k=>displayPriceDate(priceData.sources[k].latestWeekEnding)+(stalePrice(priceData.sources[k].latestWeekEnding)?' (dato histórico)':'');
+ el.innerHTML='<strong>Frutas y hortalizas: '+dateFor('mapa')+' · Pescado y marisco: '+dateFor('junta')+'</strong>. Tendencia frente a la semana anterior (estable si cambia menos del 5 %). Intervalo de los últimos 12 meses de datos disponibles cuando hay histórico suficiente. No son precios de una tienda concreta. Fuentes: '+links;
+
+}
+function priceReference(f){
+ if(!showPrices())return '';
+ if(!priceLoaded)return '';
+ const item=priceData?.items?.[f.id];
+ if(!item||!validPriceDate(item.date)||!priceData.sources[item.source])return '<div class="price-reference no-price">Sin datos de precios</div>';
+ const stale=stalePrice(item.date)||item.currentSeries!==true;
+ const t=PRICE_TRENDS[item.trend];
+ const title=t?t[0]+' '+t[stale?2:1]:'— Sin comparación semanal';
+ const pos=Number.isFinite(item.position)&&item.position>=0&&item.position<=100?item.position:null;
+ const level=PRICE_LEVELS[item.level];
+ const range=pos!==null&&level?'<div class="price-track" aria-hidden="true"><span class="price-marker" style="left:'+pos+'%"></span></div><div class="price-axis" aria-hidden="true"><span>Mín.</span><span>Máx.</span></div><span class="price-level">'+level+' · últimos 12 meses</span>':'<span class="price-level">Histórico insuficiente para calcular el intervalo</span>';
+ return '<div class="price-reference'+(stale?' stale':'')+'"><div class="price-top"><span>'+(stale?'Última variación publicada':'Tendencia semanal')+'</span><span class="price-trend '+(t?item.trend:'')+'">'+title+'</span></div>'+range+'<span class="price-meta">Ref.: '+escapePrice(item.reference)+' · '+escapePrice(priceData.sources[item.source].label)+' · '+displayPriceDate(item.date)+(stale?' · dato histórico':'')+(Number.isInteger(item.observations)?' · '+item.observations+' semanas con datos':'')+'</span></div>';
+}
+async function loadPrices(){
+ try{
+  const response=await fetch('indicadores-precios.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(data.schema!==2||data.thresholdPercent!==5||!validPriceDate(data.sources?.mapa?.latestWeekEnding)||!validPriceDate(data.sources?.junta?.latestWeekEnding)||!data.items||typeof data.items!=='object')throw Error('Formato no válido');
+  priceData=data;
+ }catch(e){priceData=null}
+ finally{priceLoaded=true;priceNote();updateVisiblePrices()}
+}
+function updateVisiblePrices(){
+ if(!showPrices())return;
+ const foodsById=new Map(FOODS.map(f=>[f.id,f]));
+ byId('results').querySelectorAll('button.food-row').forEach(button=>{
+  const food=foodsById.get(button.dataset.food);
+  if(food){button.parentElement.querySelector('.price-reference')?.remove();button.insertAdjacentHTML('afterend',priceReference(food));}
+ });
+}
+function row(f){
+ const v=f.months[month()];
+ return '<li><button type="button" class="food-row" data-food="'+f.id+'" aria-description="Ver calendario anual"><span class="food-name">'+f.name+'</span> <span class="food-status">'+marker(f,v)+status(f,v)+'</span></button>'+priceReference(f)+'</li>';
+}
+function groupHeader(c,num){return '<div class="group-header"><h3>'+LABELS[c]+'</h3><span class="count">'+num+' '+(num===1?'alimento':'alimentos')+'</span></div>'}
+function monthlyGroup(c,items){
+ let html='<section class="group group-'+c+'" aria-label="'+LABELS[c]+'">'+groupHeader(c,items.length);
+ if(!items.length)return html+'<div class="empty">No hay alimentos que coincidan.</div></section>';
+ if(c==='pescados')html+='<ul class="food-list">'+items.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(row).join('')+'</ul>';
+ else{
+  [2,1].forEach(v=>{
+   const level=items.filter(f=>f.months[month()]===v);
+   if(level.length)html+='<div class="group-subhead">'+marker(level[0],v)+(v===2?'Mayor nivel de comercialización':'Menor nivel de comercialización')+' ('+level.length+')</div><ul class="food-list">'+level.map(row).join('')+'</ul>';
+  })
+ }
+ return html+'</section>';
+}
+function yearlyGroup(c,items){
+ let html='<section class="group group-'+c+'" aria-label="'+LABELS[c]+'">'+groupHeader(c,items.length);
+ if(!items.length)return html+'<div class="empty">No hay alimentos que coincidan.</div></section>';
+ html+='<div class="annual-table-wrap" tabindex="0" role="region" aria-label="Calendario anual de '+LABELS[c]+'"><table><thead><tr><th scope="col">Alimento</th>'+SHORT.map((s,i)=>'<th scope="col" class="'+(i===month()?'current-column':'')+'"><button data-month="'+i+'" title="Seleccionar '+MONTHS[i]+'">'+s+'</button></th>').join('')+'</tr></thead><tbody>';
+ html+=items.map(f=>'<tr><td><button data-food="'+f.id+'">'+f.name+(f.type?'<span class="table-type">'+f.type+'</span>':'')+'</button></td>'+f.months.map((v,i)=>'<td class="'+(i===month()?'current-column':'')+'" title="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'" aria-label="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'">'+(v?marker(f,v,'cell-dot'):'<span class="empty-cell" aria-hidden="true">—</span>')+'</td>').join('')+'</tr>').join('');
+ return html+'</tbody></table></div></section>';
+}
+function renderResults(){
+ refreshPriceDay();
+ const query=normalize(state.search);
+ const items=FOODS.filter(f=>matches(f,query));
+ const cats=state.category==='all'?CATEGORIES:[state.category];
+ byId('resultCount').textContent=items.length+' '+(items.length===1?'alimento':'alimentos')+(state.view==='month'?' en temporada':' en el calendario');
+ byId('reset').hidden=state.category==='all'&&!state.search&&state.level==='all';
+ if(!items.length){byId('results').innerHTML='<div class="group empty">No hemos encontrado alimentos con estos filtros. Prueba otro término, otro mes o el calendario anual.</div>';return}
+ byId('results').innerHTML='<div class="'+(state.view==='month'?'groups'+(cats.length===1?' single':''):'annual')+'">'+cats.map(c=>(state.view==='month'?monthlyGroup:yearlyGroup)(c,items.filter(f=>f.category===c))).join('')+'</div>';
+}
+function render(){
+ renderMonths();
+ document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);if(b.classList.contains('nav-link')){if(b.dataset.view===state.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}else b.setAttribute('aria-pressed',String(b.dataset.view===state.view))});
+ document.querySelectorAll('#categories [data-category]').forEach(b=>{b.classList.toggle('active',b.dataset.category===state.category);b.setAttribute('aria-pressed',String(b.dataset.category===state.category))});
+ byId('marketEyebrow').textContent=state.view==='month'?'AHORA EN EL MERCADO':'MES A MES';
+ byId('marketTitle').textContent=state.view==='month'?'En temporada en '+MONTHS[month()]:'Calendario anual';
+ byId('marketSubtitle').textContent=state.view==='month'?'Elige alimentos con temporada indicada en los calendarios de referencia.':'Los 77 alimentos de los tres calendarios, con su disponibilidad orientativa por mes.';
+ byId('levelWrap').hidden=state.view==='year'||state.category==='pescados';
+ byId('filter-note').hidden=state.view==='year'||state.level==='all'||state.category!=='all';
+ byId('level').value=state.level;
+ renderSummary();renderLegend();priceNote();renderResults();
+}
+function chooseDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||monthFromDate(value)<0||monthFromDate(value)>11){byId('date').value=state.date;return;}state.date=value;render();}
+function showDetail(foodId){
+ const f=FOODS.find(item=>item.id===foodId);if(!f)return;
+ detailId=foodId;
+ const v=f.months[month()];
+ const detailStatus=v===0?'Temporada no indicada':f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización';
+ const explanation=v===0?'El calendario no señala este alimento durante '+MONTHS[month()]+'.':f.category==='pescados'?'La marca del calendario indica temporada y el tipo de producto.':'Nivel de comercialización indicado en la fuente para '+MONTHS[month()]+'.';
+ byId('detailContent').innerHTML='<div class="dialog-body"><div class="dialog-top"><h2 id="dialogTitle">'+f.name+'</h2><button class="close" type="button" aria-label="Cerrar ficha">Cerrar</button></div><p class="dialog-sub">'+LABELS[f.category]+(f.type?' · '+f.type:'')+'</p><div class="detail-current">'+marker(f,v)+'<div><strong>'+cap(MONTHS[month()])+': '+detailStatus+'</strong><span>'+explanation+'</span></div></div><h3>Su calendario anual</h3><div class="detail-months">'+f.months.map((n,i)=>'<div class="detail-month '+(i===month()?'selected':'')+'" aria-label="'+cap(MONTHS[i])+': '+(n?f.category==='pescados'?'En temporada':status(f,n):'Temporada no indicada')+'"><strong>'+SHORT[i]+'</strong>'+marker(f,n)+'<span class="detail-status">'+(n?f.category==='pescados'?'Temporada':status(f,n):'No indicado')+'</span></div>').join('')+'</div><a class="dialog-recipe" href="/cocina/?ingredientes='+encodeURIComponent(({ 'Fresa y fresón':'Fresa', 'Caballa / verdel':'Caballa', 'Chicharro / jurel':'Jurel' })[f.name]||f.name)+'#buscador">Buscar recetas con '+f.name+' →</a><p class="small-note">Fuente: <a href="sources/'+SOURCE[f.category]+'" target="_blank" rel="noopener">calendario de '+LABELS[f.category].toLowerCase()+' (Markdown)</a>.</p></div>';
+ openDialog(byId('detailDialog'));
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(!b)return;
+ if(b.dataset.view){state.view=b.dataset.view;render();if(b.classList.contains('nav-link'))byId('market').scrollIntoView({block:'start'});return}
+ if(b.dataset.month!==undefined){chooseDate(dateForMonth(state.date,Number(b.dataset.month)));return}
+ if(b.dataset.category){state.category=state.category===b.dataset.category?'all':b.dataset.category;render();return}
+ if(b.dataset.food){showDetail(b.dataset.food);return}
+ if(b.dataset.sourceTable){sourceTable(b.dataset.sourceTable);return}
+ if(b.classList.contains('close')){closeDialog(b.closest('dialog'));return}
+ if(b.id==='today'){state.view='month';chooseDate(todayISO());return}
+ if(b.id==='reset'){state.category='all';state.level='all';state.search='';byId('search').value='';render();return}
+ if(b.id==='sourcesButton'||b.id==='footerSources'){openDialog(byId('sourceDialog'));return}
+});
+byId('date').addEventListener('change',e=>chooseDate(e.target.value));
+byId('search').addEventListener('input',e=>{state.search=e.target.value;renderResults();byId('reset').hidden=state.category==='all'&&!state.search&&state.level==='all'});
+byId('level').addEventListener('change',e=>{state.level=e.target.value;render()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)closeDialog(d)}));
+const foodQuery=new URLSearchParams(location.search).get("alimento");if(foodQuery){state.search=foodQuery.slice(0,100);byId("search").value=state.search;}
+render();
+loadPrices();
+
+
+</script>
+</body></html>
