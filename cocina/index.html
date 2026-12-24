@@ -30,10 +30,13 @@
 <meta name="twitter:description" content="Dinos qué tienes en la nevera o despensa. Encuentra recetas por ingredientes, descubre qué puedes cocinar y qué te falta, y consulta recetarios históricos.">
 <link rel="stylesheet" href="/css/mi-apanate.css">
 <script src="/js/mi-apanate.js"></script>
+<link rel="stylesheet" href="/css/apanate-layout.css">
 </head>
-<body>
-<header><a class="brand" href="/"><span class="accent">¡</span>Ap<span class="accent">á</span>ñate<span class="accent">!</span></a><a class="back" href="/">← Volver a la portada</a></header>
-<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/" aria-current="page">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a class="mi-nav-link" data-mi-link href="/mi/">Mi ¡Apáñate!</a></nav>
+<body data-apanate-page="cocina">
+<header class="apanate-site-header"><div class="apanate-header-inner"><a class="apanate-site-logo" href="/" aria-label="¡Apáñate! — Inicio"><span>¡</span>Ap<span>á</span>ñate<span>!</span></a><div class="apanate-header-actions"><a class="apanate-header-mi" href="/mi/">♡ <span>Mi ¡Apáñate!</span></a><a href="/sobre/">Sobre</a></div></div></header>
+<nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate!"><a href="/cocina/" aria-current="page">Cocina</a><a href="/de-temporada/">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a href="/mi/" class="mi-nav-link" data-mi-link>Mi ¡Apáñate!</a></nav>
+
+
 <main class="wrap">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">Cocina de casa, sin complicaciones · ¡Apáñate!</div><h1>Con lo que hay, <em>algo rico sale.</em></h1><p>La nevera, la despensa y un poco de imaginación.</p><p>Cuéntanos qué tienes y te mostramos qué cocinar. <a href="/cocina/recetas-por-ingrediente/">Consultar recetas por ingrediente</a>.</p></div><div aria-label="Olla animada" class="pot" role="img">🍲</div></section>
 
