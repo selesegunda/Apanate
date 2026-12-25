@@ -134,7 +134,7 @@ dialog[data-fallback][open]{display:block;position:fixed;inset:5vh 0 auto;z-inde
 @media(max-width:360px){.summary-card .summary-name{font-size:.75rem}.summary-card{padding:8px 5px}.months{gap:4px}.food-row{gap:6px;padding-inline:10px}.header-inner nav{gap:12px}}
 </style>
 <link rel="stylesheet" href="/css/apanate-layout.css">
-</head>
+<style>.shop-heart{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #d9c9b8!important;border-radius:12px;background:transparent!important;color:#9b3650!important;font-size:25px!important;line-height:1;padding:4px!important;flex:0 0 44px}.shop-heart[aria-pressed=true]{background:#fbe7e9!important}.shop-food-line{display:flex;align-items:center;gap:6px;padding-right:6px}.shop-food-line .food-row{flex:1;min-width:0;width:auto}.shop-food-line .food-status{flex-shrink:1}.shop-link{display:inline-block;margin:12px 0;color:inherit;font-weight:bold}.annual td:first-child .shop-food-line{min-width:0}.annual td:first-child .shop-food-line button:first-child{min-width:0;overflow-wrap:anywhere;flex:1}.annual th:first-child,.annual td:first-child{min-width:180px}</style><script src="/js/lista-compra.js"></script></head>
 <body data-apanate-page="de-temporada">
 <header class="apanate-site-header"><div class="apanate-header-inner"><a class="apanate-site-logo" href="/" aria-label="¡Apáñate hoy! — Inicio"><span>¡</span>Ap<span>á</span>ñate h<span>o</span>y<span>!</span></a><div class="apanate-header-actions"><a class="apanate-header-mi" href="/mi/">♡ <span>Mi ¡Apáñate hoy!</span></a><a href="/sobre/">Sobre</a></div></div></header>
 <nav class="apanate-secciones apanate-secciones--mi" aria-label="Secciones de ¡Apáñate hoy!"><a href="/cocina/">Cocina</a><a href="/de-temporada/" aria-current="page">Temporada</a><a href="/plantas/">Plantas</a><a href="/cine/">Cine</a><a href="/libros/">Libros</a><a href="/planes-gratis/">Planes</a><a href="/viajes/">Viajes</a><a href="/mi/" class="mi-nav-link" data-mi-link>Mi ¡Apáñate hoy!</a></nav>
@@ -197,7 +197,7 @@ dialog[data-fallback][open]{display:block;position:fixed;inset:5vh 0 auto;z-inde
     <div class="legend" id="legend" aria-label="Leyenda del calendario"></div>
     <p id="priceNote" class="price-note" aria-live="polite"></p>
     <div class="results-heading"><span id="resultCount" role="status" aria-live="polite"></span><button class="plain-button" id="reset" hidden>Limpiar filtros</button></div>
-    <div id="results"></div>
+    <a class="shop-link" href="/mi/#lista-compra">♡ Mi lista de la compra (<span id="shop-count">0</span>) →</a><div id="results"></div>
     <p class="source-note">Los calendarios indican temporadas y niveles de comercialización orientativos en España. La disponibilidad real puede variar. Los productos de acuicultura pueden encontrarse frescos durante todo el año.</p>
   </section>
 </main>
@@ -341,12 +341,15 @@ function updateVisiblePrices(){
  const foodsById=new Map(FOODS.map(f=>[f.id,f]));
  byId('results').querySelectorAll('button.food-row').forEach(button=>{
   const food=foodsById.get(button.dataset.food);
-  if(food){button.parentElement.querySelector('.price-reference')?.remove();button.insertAdjacentHTML('afterend',priceReference(food));}
+  if(food){const li=button.closest('li');li.querySelector('.price-reference')?.remove();li.insertAdjacentHTML('beforeend',priceReference(food));}
  });
 }
+function shopHeart(f){return '<button type="button" class="shop-heart" data-shop="'+f.id+'" aria-pressed="false" aria-label="Añadir a la lista de compra">♡</button>'}
+function syncShop(){const saved=ApanateShopping.read();document.querySelectorAll('[data-shop]').forEach(b=>{const on=saved.some(x=>x.id===b.dataset.shop);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Quitar de':'Añadir a')+' la lista de compra: '+(FOODS.find(f=>f.id===b.dataset.shop)?.name||''))});const n=document.getElementById('shop-count');if(n)n.textContent=saved.length;}
+window.addEventListener('apanate-shopping',syncShop);
 function row(f){
  const v=f.months[month()];
- return '<li><button type="button" class="food-row" data-food="'+f.id+'" aria-description="Ver calendario anual"><span class="food-name">'+f.name+'</span> <span class="food-status">'+marker(f,v)+status(f,v)+'</span></button>'+priceReference(f)+'</li>';
+ return '<li><div class="shop-food-line"><button type="button" class="food-row" data-food="'+f.id+'" aria-description="Ver calendario anual"><span class="food-name">'+f.name+'</span> <span class="food-status">'+marker(f,v)+status(f,v)+'</span></button>'+shopHeart(f)+'</div>'+priceReference(f)+'</li>';
 }
 function groupHeader(c,num){return '<div class="group-header"><h3>'+LABELS[c]+'</h3><span class="count">'+num+' '+(num===1?'alimento':'alimentos')+'</span></div>'}
 function monthlyGroup(c,items){
@@ -365,7 +368,7 @@ function yearlyGroup(c,items){
  let html='<section class="group group-'+c+'" aria-label="'+LABELS[c]+'">'+groupHeader(c,items.length);
  if(!items.length)return html+'<div class="empty">No hay alimentos que coincidan.</div></section>';
  html+='<div class="annual-table-wrap" tabindex="0" role="region" aria-label="Calendario anual de '+LABELS[c]+'"><table><thead><tr><th scope="col">Alimento</th>'+SHORT.map((s,i)=>'<th scope="col" class="'+(i===month()?'current-column':'')+'"><button data-month="'+i+'" title="Seleccionar '+MONTHS[i]+'">'+s+'</button></th>').join('')+'</tr></thead><tbody>';
- html+=items.map(f=>'<tr><td><button data-food="'+f.id+'">'+f.name+(f.type?'<span class="table-type">'+f.type+'</span>':'')+'</button></td>'+f.months.map((v,i)=>'<td class="'+(i===month()?'current-column':'')+'" title="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'" aria-label="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'">'+(v?marker(f,v,'cell-dot'):'<span class="empty-cell" aria-hidden="true">—</span>')+'</td>').join('')+'</tr>').join('');
+ html+=items.map(f=>'<tr><td><div class="shop-food-line"><button data-food="'+f.id+'">'+f.name+(f.type?'<span class="table-type">'+f.type+'</span>':'')+'</button>'+shopHeart(f)+'</div></td>'+f.months.map((v,i)=>'<td class="'+(i===month()?'current-column':'')+'" title="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'" aria-label="'+cap(MONTHS[i])+': '+(v?f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización':'Temporada no indicada')+'">'+(v?marker(f,v,'cell-dot'):'<span class="empty-cell" aria-hidden="true">—</span>')+'</td>').join('')+'</tr>').join('');
  return html+'</tbody></table></div></section>';
 }
 function renderResults(){
@@ -377,6 +380,7 @@ function renderResults(){
  byId('reset').hidden=state.category==='all'&&!state.search&&state.level==='all';
  if(!items.length){byId('results').innerHTML='<div class="group empty">No hemos encontrado alimentos con estos filtros. Prueba otro término, otro mes o el calendario anual.</div>';return}
  byId('results').innerHTML='<div class="'+(state.view==='month'?'groups'+(cats.length===1?' single':''):'annual')+'">'+cats.map(c=>(state.view==='month'?monthlyGroup:yearlyGroup)(c,items.filter(f=>f.category===c))).join('')+'</div>';
+ syncShop();
 }
 function render(){
  renderMonths();
@@ -398,6 +402,7 @@ function showDetail(foodId){
  const detailStatus=v===0?'Temporada no indicada':f.category==='pescados'?'En temporada · '+f.type:status(f,v)+' de comercialización';
  const explanation=v===0?'El calendario no señala este alimento durante '+MONTHS[month()]+'.':f.category==='pescados'?'La marca del calendario indica temporada y el tipo de producto.':'Nivel de comercialización indicado en la fuente para '+MONTHS[month()]+'.';
  byId('detailContent').innerHTML='<div class="dialog-body"><div class="dialog-top"><h2 id="dialogTitle">'+f.name+'</h2><button class="close" type="button" aria-label="Cerrar ficha">Cerrar</button></div><p class="dialog-sub">'+LABELS[f.category]+(f.type?' · '+f.type:'')+'</p><div class="detail-current">'+marker(f,v)+'<div><strong>'+cap(MONTHS[month()])+': '+detailStatus+'</strong><span>'+explanation+'</span></div></div><h3>Su calendario anual</h3><div class="detail-months">'+f.months.map((n,i)=>'<div class="detail-month '+(i===month()?'selected':'')+'" aria-label="'+cap(MONTHS[i])+': '+(n?f.category==='pescados'?'En temporada':status(f,n):'Temporada no indicada')+'"><strong>'+SHORT[i]+'</strong>'+marker(f,n)+'<span class="detail-status">'+(n?f.category==='pescados'?'Temporada':status(f,n):'No indicado')+'</span></div>').join('')+'</div><p class="small-note">Fuente: <a href="sources/'+SOURCE[f.category]+'" target="_blank" rel="noopener">calendario de '+LABELS[f.category].toLowerCase()+' (Markdown)</a>.</p></div>';
+ byId('detailContent').querySelector('.dialog-sub').insertAdjacentHTML('afterend',shopHeart(f));syncShop();
  openDialog(byId('detailDialog'));
 }
 document.addEventListener('click',event=>{
@@ -406,6 +411,7 @@ document.addEventListener('click',event=>{
  if(b.dataset.view){state.view=b.dataset.view;render();if(b.classList.contains('nav-link'))byId('market').scrollIntoView({block:'start'});return}
  if(b.dataset.month!==undefined){chooseDate(dateForMonth(state.date,Number(b.dataset.month)));return}
  if(b.dataset.category){state.category=state.category===b.dataset.category?'all':b.dataset.category;render();return}
+ if(b.dataset.shop){const f=FOODS.find(x=>x.id===b.dataset.shop);if(f)ApanateShopping.toggle({id:f.id,name:f.name,category:LABELS[f.category]});return}
  if(b.dataset.food){showDetail(b.dataset.food);return}
  if(b.dataset.sourceTable){sourceTable(b.dataset.sourceTable);return}
  if(b.classList.contains('close')){closeDialog(b.closest('dialog'));return}
