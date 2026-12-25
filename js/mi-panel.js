@@ -14,7 +14,7 @@
    if(!list.length)section.append(node('p',term?'No hay coincidencias con esa búsqueda.':empty,'mi-empty'));
    for(const item of list){const entry=node('article',null,'mi-entry'),text=node('div');text.append(node('strong',item.title));if(item.detail)text.append(node('p',item.detail));if(item.date&&item.date<today)text.append(node('p','Fecha pasada. Comprueba si hay una nueva edición.','expired'));
     text.append(link(item.href,type==='viajes'?'Volver a buscar':type==='cocina'?'Abrir receta':'Ver en la sección'));if(item.source)text.append(link(item.source,'Consultar fuente ↗'));
-    const remove=node('button','Quitar');remove.type='button';remove.setAttribute('aria-label','Quitar '+item.title);remove.addEventListener('click',()=>{if(!M.remove(type,item.id)){M.notify('No se ha podido quitar el favorito.');return;}M.notify('Eliminado de Mi ¡Apáñate!');render();});entry.append(text,remove);section.append(entry);
+    const remove=node('button','Quitar');remove.type='button';remove.setAttribute('aria-label','Quitar '+item.title);remove.addEventListener('click',()=>{if(!M.remove(type,item.id)){M.notify('No se ha podido quitar el favorito.');return;}M.notify('Eliminado de Mi ¡Apáñate hoy!');render();});entry.append(text,remove);section.append(entry);
    }
    const a=link(href,'Ir a '+(type==='cocina'?'Cocina':type==='viajes'?'Viajes':title)+' →');a.className='mi-group-link';section.append(a);container.append(section);
   }

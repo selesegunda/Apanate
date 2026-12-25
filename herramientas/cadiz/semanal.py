@@ -21,7 +21,7 @@ def clean(s):return ' '.join(str(s or '').split())
 def txt(el,x):return clean(el.xpath('string('+x+')'))
 def cls(c):return 'contains(concat(" ",normalize-space(@class)," ")," '+c+' ")'
 def read(url):
-    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanate.pages.dev/)'}),timeout=25) as f:return f.read(8_000_000).decode('utf8','replace')
+    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanatehoy.es/)'}),timeout=25) as f:return f.read(8_000_000).decode('utf8','replace')
 def page(url):return html.fromstring(read(url))
 def dte(s):
     for fmt in ('%Y-%m-%d','%d-%m-%Y','%d/%m/%Y','%Y%m%d'):

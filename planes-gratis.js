@@ -1,4 +1,4 @@
-/** ¡Apáñate! · Agregador de planes gratuitos. Cloudflare Pages Function.
+/** ¡Apáñate hoy! · Agregador de planes gratuitos. Cloudflare Pages Function.
  * No infiere gratuidad de un recinto o del silencio del organizador.
  * Las tarjetas permanecen en nuestra web; solo el detalle incluye enlace al evento original.
  * Fuentes provinciales, autonómicas y municipales; las asociaciones de feriantes se incorporarán

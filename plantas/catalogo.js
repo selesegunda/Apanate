@@ -33,14 +33,14 @@
    if (local) {
      const water={bajo:'Poco',medio:'Moderado',alto:'Frecuente'};
      const light={sol:'Sol',indirecta:'Luz indirecta',sombra:'Sombra'};
-     items.unshift(`🌿 Cuidados de ¡Apañate!: ${esc(local.care)}`);
+     items.unshift(`🌿 Cuidados de ¡Apáñate hoy!: ${esc(local.care)}`);
      items.push(`💧 Riego orientativo: ${water[local.water] || 'Sin especificar'}`);
      items.push(`☀️ Exposición: ${(local.light || []).map(k => light[k] || k).join(' · ')}`);
      if (local.pet === 'toxic') items.push('⚠️ Puede ser tóxica para perros o gatos');
      if (local.pet === 'ok') items.push('🐾 Generalmente no tóxica para perros o gatos');
    }
    const li=items.length?`<ul class="catalogo-care">${items.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Esta especie no tiene todavía cuidados detallados verificados en la fuente.</p>';
-   return `<h4>Características de cultivo disponibles</h4>${li}<p class="catalogo-disclaimer">Los datos botánicos no permiten deducir por sí solos la frecuencia de riego, la poda, el abono ni la seguridad para mascotas. Cuando existe, mostramos el consejo de la selección original de ¡Apañate!.</p><p class="catalogo-attribution">Datos: <a href="https://trefle.io/" target="_blank" rel="noopener noreferrer">Trefle</a> · CC BY 4.0 · ${esc(p.scientificName)}</p>`;
+   return `<h4>Características de cultivo disponibles</h4>${li}<p class="catalogo-disclaimer">Los datos botánicos no permiten deducir por sí solos la frecuencia de riego, la poda, el abono ni la seguridad para mascotas. Cuando existe, mostramos el consejo de la selección original de ¡Apáñate hoy!.</p><p class="catalogo-attribution">Datos: <a href="https://trefle.io/" target="_blank" rel="noopener noreferrer">Trefle</a> · CC BY 4.0 · ${esc(p.scientificName)}</p>`;
  }
  function cards(plants) {return plants.map(p=>`<article class="plant-card catalogo-card"><span class="plant-emoji" aria-hidden="true">🌱</span><h3>${esc(p.scientificName)}</h3><div class="botanical">${p.commonName?`Nombre común en la fuente: ${esc(p.commonName)}`:'Nombre común no disponible'}</div><p>Familia: ${esc(p.family||'Sin especificar')}</p><button type="button" class="catalogo-detail" data-slug="${esc(p.slug)}">Ver ficha y cuidados disponibles ↗</button><div class="catalogo-ficha" aria-live="polite" hidden></div></article>`).join('');}
  form.addEventListener('submit', async e => {

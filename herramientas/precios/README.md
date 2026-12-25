@@ -10,7 +10,7 @@ El JSON guarda únicamente indicadores, fechas y referencias: no expone precios 
 
 Actualizar una vez por semana con GitHub Actions (miércoles; activación manual disponible). El flujo descarga las páginas oficiales y sus libros anuales disponibles de los dos últimos años. Si falla la descarga o desaparecen datos ya obtenidos en la base nueva, no se reemplaza el JSON. La primera actualización no compara ni fusiona ningún dato del esquema 1. La Junta actualiza su histórico cuando publica un nuevo informe, no necesariamente cada miércoles.
 
-Instalación: subir los archivos del ZIP conservando las rutas, incluida la carpeta oculta .github. En GitHub Settings > Actions > General comprobar que el flujo tiene permiso de escritura. Después ejecutar manualmente “Apáñate · Precios de temporada” una vez y verificar el despliegue de Cloudflare Pages.
+Instalación: subir los archivos del ZIP conservando las rutas, incluida la carpeta oculta .github. En GitHub Settings > Actions > General comprobar que el flujo tiene permiso de escritura. Después ejecutar manualmente “Apáñate hoy · Precios de temporada” una vez y verificar el despliegue de Cloudflare Pages.
 
 Pruebas: `python -m pip install openpyxl==3.1.5 xlrd==2.0.2`, `python -m unittest discover -s herramientas/precios -p test_actualizar.py`, `python herramientas/precios/actualizar.py`.
 

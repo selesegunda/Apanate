@@ -1,4 +1,4 @@
-¡APAÑATE! — MI RINCONCITO VERDE
+¡APÁÑATE HOY! — MI RINCONCITO VERDE
 
 ARCHIVOS INCLUIDOS
 - index.html (portada principal)
@@ -12,7 +12,7 @@ INSTALACIÓN EN GITHUB
 2. Sustituye js/app.js por el incluido.
 3. Sube la carpeta plantas/ completa a la raíz. En GitHub debe quedar plantas/index.html, plantas/style.css y plantas/app.js.
 4. No toques /cocina, /cine, /libros, /planes-gratis ni /viajes.
-5. La dirección de la nueva página será https://apanate.pages.dev/plantas/
+5. La dirección de la nueva página será https://apanatehoy.es/plantas/
 
 IMPORTANTE
 La portada usada como base es la versión que trabajamos anteriormente, que enlaza a Cine, Recetas, Libros, Planes gratis y Viajes. Si has editado más recientemente tu portada principal en GitHub, revisa esas diferencias antes de sustituir index.html.

@@ -1,4 +1,4 @@
-name: Apáñate · Precios de temporada
+name: Apáñate hoy · Precios de temporada
 on:
   schedule:
     - cron: '45 7 * * 3'

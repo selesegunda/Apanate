@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'libros' / 'index.html'
-API_URL = os.getenv('RANKING_API_URL', 'https://apanate.pages.dev/api/libros-ranking')
+API_URL = os.getenv('RANKING_API_URL', 'https://apanatehoy.es/api/libros-ranking')
 PATTERN = re.compile(r'(<script\s+type="application/json"\s+id="catalog">)(.*?)(</script>)', re.S)
 OFFICIAL_HOST = 'www.elespanol.com'
 

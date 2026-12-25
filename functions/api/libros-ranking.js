@@ -1,4 +1,4 @@
-/** ¡Apáñate! — consulta semanal del ranking de El Cultural.
+/** ¡Apáñate hoy! — consulta semanal del ranking de El Cultural.
  * No se generan puestos ficticios: si la fuente cambia, devuelve error y el
  * navegador mantiene la última edición verificable.
  */

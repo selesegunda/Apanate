@@ -1,4 +1,4 @@
-/* ¡Apáñate! · Efemérides astronómicas. Posiciones calculadas previamente con Swiss Ephemeris (Moshier).
+/* ¡Apáñate hoy! · Efemérides astronómicas. Posiciones calculadas previamente con Swiss Ephemeris (Moshier).
    Horarios locales aproximados por capital provincial; no depende de buscadores ni de servicios de terceros. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);

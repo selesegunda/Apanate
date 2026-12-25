@@ -138,7 +138,7 @@ class Links(HTMLParser):
         if tag=="a" and self.href: self.links.append((self.href,clean(self.label))); self.href=None
 
 def download(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"Apanate/1.0 (public statistics; https://apanate.pages.dev/)"})
+    req=urllib.request.Request(url,headers={"User-Agent":"Apanate/1.0 (public statistics; https://apanatehoy.es/)"})
     with urllib.request.urlopen(req,timeout=60) as res:
         data=res.read(20_000_001)
     if len(data)>20_000_000: raise ValueError("Archivo demasiado grande")
