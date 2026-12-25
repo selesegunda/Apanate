@@ -163,6 +163,27 @@ body{background:linear-gradient(180deg,#fffaf2 0%,#f5efe4 260px,#f1f2ea 900px,#f
 <meta name="twitter:description" content="Consulta los rankings semanales de ficción y no ficción, encuentra novedades, guarda lecturas pendientes y busca bibliotecas públicas.">
 <style>
  .reading-nav{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 22px}.reading-nav a,.free-reading-form button{background:#244a38;color:#fff;border:0;border-radius:9px;padding:12px 16px;font-weight:700;text-decoration:none}.free-reading-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin-top:18px}.free-reading-card{padding:16px;background:#fffaf0;border:1px solid #d5cbb7;border-radius:12px;color:#23473c;min-width:0}.free-reading-card h3{font-size:1.1rem;color:#23473c;margin:0 0 8px}.free-reading-card p{color:#374d43;font-size:.95rem;margin:0 0 8px}.free-reading-card a,.free-reading-results a{display:block;color:#17576b;text-decoration:underline;font-weight:700;padding:8px 0;overflow-wrap:anywhere}.free-reading-form{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px}.free-reading-form label{flex:0 0 100%;font-weight:700;color:#244a38}.free-reading-form input{flex:1 1 190px;min-width:0;padding:12px;border:1px solid #819180;border-radius:8px;background:#fff;color:#23473c;font:inherit}.free-reading-form button{cursor:pointer;font:inherit;font-weight:700}.free-reading-results{margin-top:12px}.reading-nav a:focus-visible,.free-reading-card a:focus-visible,.free-reading-form :focus-visible,.free-reading-results a:focus-visible{outline:3px solid #a34a32;outline-offset:3px}
+
+/* Ajuste de portadas para moviles (incluido Safari de iPhone). */
+@media (max-width: 650px) {
+  .item { grid-template-columns: 76px minmax(0, 1fr); gap: 16px; }
+  .item > div:first-child { min-width: 0; }
+  .item .bookimg { width: 76px !important; height: 114px !important; }
+  .feature { gap: 18px; }
+  .feature .art { flex: 0 0 84px; width: 84px; align-self: flex-start; }
+  .feature .art .bookimg { width: 84px !important; height: 126px !important; }
+  .feature .art img, .item .bookimg img { width: 100%; height: 100%; object-fit: contain; }
+  .feature > div:not(.art), .item-body { min-width: 0; overflow-wrap: anywhere; }
+  .bookimg .no-cover { padding: 5px; }
+  .bookimg .no-cover .n { font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .item { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .item .bookimg { width: 64px !important; height: 96px !important; }
+  .feature { gap: 14px; }
+  .feature .art { flex-basis: 72px; width: 72px; }
+  .feature .art .bookimg { width: 72px !important; height: 108px !important; }
+}
 </style>
 <link rel="stylesheet" href="/css/apanate-layout.css">
 </head>
