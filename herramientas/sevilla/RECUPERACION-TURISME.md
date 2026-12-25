@@ -1,4 +1,4 @@
-# Recuperación de la captación Turisme · Apáñate
+# Recuperación de la captación Turisme · Apáñate hoy
 
 ## Instalación única
 Extraer el ZIP y subir sus cuatro carpetas (functions, herramientas, planes-gratis,

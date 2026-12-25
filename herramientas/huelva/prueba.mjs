@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const js=fs.readFileSync(new URL('../../functions/api/planes-gratis.js',import.meta.url));
 const {onRequestGet,readHuelvaD1}=await import('data:text/javascript;base64,'+js.toString('base64'));
 async function page(q='',env={}){
- const request=new Request('https://apanate.pages.dev/api/planes-gratis?province=Huelva&from=2026-12-21&to=2027-01-24&scope=province'+q);
+ const request=new Request('https://apanatehoy.es/api/planes-gratis?province=Huelva&from=2026-12-21&to=2027-01-24&scope=province'+q);
  return (await onRequestGet({request,env})).json();
 }
 let list=[],p;

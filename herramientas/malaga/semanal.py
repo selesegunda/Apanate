@@ -27,7 +27,7 @@ def price(s):
     return 'pendiente'
 
 def get(url):
-    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanate.pages.dev/)'}),timeout=35) as r:
+    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanatehoy.es/)'}),timeout=35) as r:
         raw=r.read(16000001)
     if len(raw)>16000000: raise ValueError('Respuesta excesiva')
     return raw.decode('utf-8-sig',errors='replace')

@@ -1,4 +1,4 @@
-# Publicación de planes vigentes de Andalucía — ¡Apañate!
+# Publicación de planes vigentes de Andalucía — ¡Apáñate hoy!
 
 **Destino exclusivo:** repositorio `selesegunda/Apanate`, en una rama nueva para Pull Request.
 **NO subir al repositorio** `apanate-importador`.

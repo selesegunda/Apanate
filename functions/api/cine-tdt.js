@@ -1,5 +1,5 @@
 /**
- * ¡Apáñate! · Próximas películas en la TDT nacional española.
+ * ¡Apáñate hoy! · Próximas películas en la TDT nacional española.
  * Combina guías públicas en lugar de quedarse con la primera que responde.
  * Nunca rellena con emisiones pasadas, ni garantiza 24 películas.
  */

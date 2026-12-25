@@ -1,4 +1,4 @@
-/* ¡Apañate! Viajes: búsqueda alternativa por máxima distancia.
+/* ¡Apáñate hoy! Viajes: búsqueda alternativa por máxima distancia.
    Complemento de app.js, sin modificar su buscador original. */
 (() => {
   'use strict';

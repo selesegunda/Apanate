@@ -1,4 +1,4 @@
-# Especificación de proyecto: ¡Apañate!
+# Especificación de proyecto: ¡Apáñate hoy!
 
 ## Idea
 

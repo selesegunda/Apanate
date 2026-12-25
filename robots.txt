@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apanate.pages.dev/sitemap.xml
+Sitemap: https://apanatehoy.es/sitemap.xml

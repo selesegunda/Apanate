@@ -1,5 +1,5 @@
 /**
- * ¡Apañate! Libros · asociación de 7 portadas locales nuevas.
+ * ¡Apáñate hoy! Libros · asociación de 7 portadas locales nuevas.
  * No borra ni sustituye otras portadas del depósito existente.
  * Solo intercepta GET /api/libros-portada para los ISBN indicados.
  * Si no coincide, deja pasar la petición al sistema actual.

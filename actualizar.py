@@ -114,7 +114,7 @@ def main():
     args=parser.parse_args()
     if args.input: blob=args.input.read_bytes()
     else:
-        request=urllib.request.Request(SOURCE,headers={"User-Agent":"Apanate/1.0 (weekly public statistics; https://apanate.pages.dev/)"})
+        request=urllib.request.Request(SOURCE,headers={"User-Agent":"Apanate/1.0 (weekly public statistics; https://apanatehoy.es/)"})
         with urllib.request.urlopen(request,timeout=60) as response:
             if response.status!=200: raise ValueError(f"HTTP {response.status}")
             blob=response.read(12_000_001)

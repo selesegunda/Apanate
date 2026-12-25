@@ -55,7 +55,7 @@ def sport(doc,url):
         yield dict(title=parts[1],city=town,start=stamp[:10],end=stamp[:10],url=link,status='pendiente',source='Playas de Cartaya',time=stamp[11:16])
 sources=[('https://www.huelva.cloud/agenda',agenda),('https://playasdecartaya.es/eventos/',sport)]
 def read(url):
-    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanate.pages.dev/)'}),timeout=30) as f:
+    with urlopen(Request(url,headers={'User-Agent':'Apanate/1.0 (+https://apanatehoy.es/)'}),timeout=30) as f:
         return html.fromstring(f.read(5000000).decode('utf8','replace'))
 def quote(v):
     return "'"+str(v).replace("'","''").replace('\x00','')+"'"

@@ -1,4 +1,4 @@
-# Apáñate — captación unificada de Sevilla
+# Apáñate hoy — captación unificada de Sevilla
 Este paquete sustituye todas las propuestas previas. La base es el repositorio público selesegunda/Apanate (927729c). No se ha hecho commit, push ni cambios en Cloudflare desde ChatGPT.
 
 ## Instalación única

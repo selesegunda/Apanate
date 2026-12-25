@@ -31,7 +31,7 @@ export async function onRequestGet(context){
       for(const [k,v] of Object.entries({city,province,from:today,to:today,type:'todos'}))url.searchParams.set(k,v);
       const r=await planes({...context,request:new Request(url)});if(!r.ok)throw Error('Agenda no disponible');
       const d=await r.json();if(d.failed||!Array.isArray(d.events))throw Error('Agenda no disponible');
-      const events=d.events.filter(e=>e.status==='gratis'&&e.freeType==='confirmada'&&norm(e.city)===norm(city)&&e.start===today&&(!e.end||e.end===today)&&!['programa','recurrente'].includes(e.scheduleType)&&e.title&&/^https?:\/\//i.test(e.url||''));
+      const events=d.events.filter(e=>e.status==='gratis'&&e.freeType==='confirmada'&&!e.dateUnverified&&norm(e.city)===norm(city)&&e.start===today&&(!e.end||e.end===today)&&!['programa','recurrente'].includes(e.scheduleType)&&e.title&&/^https?:\/\//i.test(e.url||''));
       result={date:today,events:events.map(({title,city,place,time,start,url,source})=>({title,city,place,time,start,url,source}))};ttl=events.length?1800:300;
     }
   }catch(_){return reply({error:'No hay datos verificables disponibles'},0,503);}

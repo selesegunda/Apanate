@@ -1,4 +1,4 @@
-/** ¡Apáñate! · Agregador de planes gratuitos. Cloudflare Pages Function.
+/** ¡Apáñate hoy! · Agregador de planes gratuitos. Cloudflare Pages Function.
  * No infiere gratuidad de un recinto o del silencio del organizador.
  * Las tarjetas permanecen en nuestra web; solo el detalle incluye enlace al evento original.
  * Fuentes provinciales, autonómicas y municipales; las asociaciones de feriantes se incorporarán
@@ -798,19 +798,29 @@ export async function readAndaluciaD1(db,from,to,province,d){
  const rows=result?.results||[];
  d.received=rows.length;d.sourceFormat='D1';d.endpoint='D1:apanate-actividades';
  const out=[],seen=new Set();
+ d.excludedAdministrative=0;d.excludedUnclear=0;d.dateNeedsVerification=0;
+ d.wrongProvince=0;
+ // Solo señales inequívocas en el título. Un evento cultural no se excluye
+ // porque mencione inscripciones o premios en su descripción.
+ const administrative=/^(?:convocatorias?\b|(?:concesion de |solicitud de )?(?:subvenciones?|ayudas?|becas?)\b|licitaciones?\b|oposiciones?\b|ofertas? de empleo\b|presentacion de candidaturas\b|jornadas? tecnicas?\b|premios? andalucia joven(?:\s+20\d{2})?$)/;
+ const unclear=/^(?:consulta de expedientes|tramites administrativos|informacion administrativa|gestion de expedientes)(?:\s*[:.-].*)?$/;
  for(const row of rows){
   const title=tidy(row.titulo),start=isoDate(row.fecha_inicio),end=isoDate(row.fecha_fin);
   if(!title){d.missingTitle++;continue;}
   if(!start){d.missingDate++;continue;}
   if(start>to||(end||start)<from){d.outOfRange++;continue;}
-  const raw=(()=>{try{return JSON.parse(row.datos_originales_json||'{}')}catch{return {}}})();
+  const declaredProvince=tidy(row.nombre_provincia);
+  if(!regional&&norm(declaredProvince)!==norm(provinceName)){d.wrongProvince++;continue;}
+  const titleKey=norm(title);
+  if(administrative.test(titleKey)){d.excludedAdministrative++;continue;}
+  if(unclear.test(titleKey)){d.excludedUnclear++;continue;}
+  const raw=(()=>{try{return JSON.parse(row.datos_originales_json||'{}')||{}}catch{return {}}})();
   const desc=htmlText(row.descripcion_html||raw.description||'').slice(0,700);
   const city=tidy(row.nombre_localidad);
-  const declaredProvince=tidy(row.nombre_provincia);
   const url=secureLink(row.enlace_contenido||raw.url||raw.more_info_url||raw.link);
   if(!city)d.missingPlace++;
   if(!url)d.missingLink++;
-  const key=String(row.evento_id)+'|'+start;
+  const key=JSON.stringify([row.evento_id,start,end,tidy(row.hora_inicio||raw.schedule||''),tidy(row.lugar_celebracion)]);
   if(seen.has(key))continue;
   seen.add(key);
   const price=priceSignal(row.precio_original||raw.cost||'',false);
@@ -821,10 +831,12 @@ export async function readAndaluciaD1(db,from,to,province,d){
   if(!declaredProvince)warnings.push('Provincia no indicada');
   if(!url)warnings.push('Sin enlace individual');
   if(status==='pendiente')warnings.push('Precio no confirmado');
+  warnings.push('Fecha por confirmar');
+  d.dateNeedsVerification++;
   out.push({title,start:start<from?from:start,end:end||'',
    city:city||'',province:declaredProvince||'Andalucía · Provincia no indicada',
    place:tidy(row.lugar_celebracion)||'',time:tidy(row.hora_inicio||raw.schedule||'').slice(0,36),
-   kind:kinds[0],kinds,description:desc,source:'Junta de Andalucía · Agenda de eventos (D1)',
+   kind:kinds[0],kinds,description:[desc,'Fecha por confirmar con la Junta.'].filter(Boolean).join(' · '),dateUnverified:true,source:'Junta de Andalucía · Agenda de eventos (D1)',
    url,missingOfficialLink:!url,missingData:warnings,
    freeType:status==='gratis'?'confirmada':'pendiente',status});
   d.classified[status]++;d.accepted++;

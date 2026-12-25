@@ -1,4 +1,4 @@
-/** ¡Apáñate! · Cubiertas verificadas con alternativas ISBN y título/autor.
+/** ¡Apáñate hoy! · Cubiertas verificadas con alternativas ISBN y título/autor.
  * Sin coincidencia fiable se responde 404: el navegador conserva su aviso original.
  */
 const OL='https://openlibrary.org';

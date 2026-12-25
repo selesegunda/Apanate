@@ -1,5 +1,5 @@
 /**
- * ¡Apáñate! · Ranking diario de streaming en España.
+ * ¡Apáñate hoy! · Ranking diario de streaming en España.
  * Intenta leer el chart público de JustWatch y extraer los primeros títulos.
  * Si la estructura pública cambia, el front mantiene su copia de seguridad.
  */
