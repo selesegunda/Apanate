@@ -53,45 +53,86 @@
 const $=id=>document.getElementById(id);
 const emoji={Ensaladas:'🥗', 'Sopas frías':'🥣', Sopas:'🥣', 'Carnes y guisos':'🍲', Croquetas:'🍽️', Mariscos:'🦐', Postres:'🍮',Pollo:'🍗',Pescado:'🐟',Despensa:'🥫',Aprovechamiento:'🍲',Arroces:'🍚',Huevos:'🍳',Patatas:'🥔',Legumbres:'🫘',Cuchara:'🥣',Pasta:'🍝','Panes y masas':'🍞',Huevos:'🍳'};
 const aliases={
-'patatas':'patata','calabacines':'calabacin','berenjenas':'berenjena','alcachofas':'alcachofa','boniatos':'boniato','sardina':'sardinas','manzanas':'manzana','naranjas':'naranja','peras':'pera','limas':'lima','pechugas de pollo':'filetes de pollo','filetes de pollo':'filetes de pollo','alubia':'alubias','lenteja':'lentejas','habichuela':'habichuelas','guisante':'guisantes','haba':'habas','frijol negro':'frijoles negros','huevos':'huevo','tomates':'tomate','cebollas':'cebolla','ajos':'ajo','aceites':'aceite','limones':'limon','pimientos':'pimiento','zanahorias':'zanahoria','pepinos':'pepino','garbanzo':'garbanzos','garbanzos de bote':'garbanzos cocidos','garbanzos de lata':'garbanzos cocidos','garbanzos en conserva':'garbanzos cocidos','alubias de bote':'alubias cocidas','judias blancas de bote':'alubias cocidas','judias blancas cocidas':'alubias cocidas','frijoles blancos':'alubias cocidas','judias verdes hervidas':'judias verdes cocidas','judias verdes de bote':'judias verdes cocidas','huevos duros':'huevo duro','huevo cocido':'huevo duro','huevos cocidos':'huevo duro','pollo hervido':'pollo cocido','pollo asado sobrante':'pollo cocido','pollo ya cocinado':'pollo cocido','pechuga de pollo':'filetes de pollo','filete de pollo':'filetes de pollo','atun en lata':'atun de lata','atun en conserva':'atun de lata','lata de atun':'atun de lata','bonito de lata':'atun de lata','caballa en conserva':'caballa en lata','sardinas en conserva':'sardinas de lata','tomate de lata':'tomate triturado','tomate en conserva':'tomate triturado','tomates cherry':'tomate cherry','tomates sherry':'tomate cherry','maiz en lata':'maiz cocido','maiz de lata':'maiz cocido','champinon':'champiñones','champiñon':'champiñones','champinones':'champiñones','esparragos':'esparragos','espinaca baby':'espinacas baby','fideos':'pasta','macarrones':'pasta','espaguetis':'pasta','lentejas de bote':'lentejas cocidas','manteca de vaca':'mantequilla','queso parmesano':'parmesano','canonigo':'canonigos','lechugas':'lechuga', 'pimiento italiano':'pimiento', 'pimiento verde':'pimiento', 'pimiento rojo':'pimiento'
+'patatas':'patata','calabacines':'calabacin','berenjenas':'berenjena','alcachofas':'alcachofa','boniatos':'boniato','sardina':'sardinas','manzanas':'manzana','naranjas':'naranja','peras':'pera','limas':'lima','pechugas de pollo':'filetes de pollo','filetes de pollo':'filetes de pollo','alubia':'alubias','lenteja':'lentejas','habichuela':'habichuelas','guisante':'guisantes','haba':'habas','frijol negro':'frijoles negros','huevos':'huevo','tomates':'tomate','cebollas':'cebolla','ajos':'ajo','aceites':'aceite','limones':'limon','pimientos':'pimiento','zanahorias':'zanahoria','pepinos':'pepino','garbanzo':'garbanzos','garbanzos de bote':'garbanzos cocidos','garbanzos de lata':'garbanzos cocidos','garbanzos en conserva':'garbanzos cocidos','alubias de bote':'alubias cocidas','judias blancas de bote':'alubias cocidas','judias blancas cocidas':'alubias cocidas','frijoles blancos':'alubias cocidas','judias verdes hervidas':'judias verdes cocidas','judias verdes de bote':'judias verdes cocidas','huevos duros':'huevo duro','huevo cocido':'huevo duro','huevos cocidos':'huevo duro','pollo hervido':'pollo cocido','pollo asado sobrante':'pollo cocido','pollo ya cocinado':'pollo cocido','pechuga de pollo':'filetes de pollo','filete de pollo':'filetes de pollo','atun en lata':'atun de lata','atun en conserva':'atun de lata','lata de atun':'atun de lata','caballa en conserva':'caballa en lata','sardinas en conserva':'sardinas de lata','tomate de lata':'tomate triturado','tomate en conserva':'tomate triturado','tomates cherry':'tomate cherry','tomates sherry':'tomate cherry','maiz en lata':'maiz cocido','maiz de lata':'maiz cocido','champinon':'champiñones','champiñon':'champiñones','champinones':'champiñones','esparragos':'esparragos','espinaca baby':'espinacas baby','fideos':'pasta','macarrones':'pasta','espaguetis':'pasta','lentejas de bote':'lentejas cocidas','manteca de vaca':'mantequilla','queso parmesano':'parmesano','canonigo':'canonigos','lechugas':'lechuga', 'pimiento italiano':'pimiento', 'pimiento verde':'pimiento', 'pimiento rojo':'pimiento'
 };
+// Variantes controladas: no confundir un alimento con sus preparados o derivados.
+Object.assign(aliases,{
+ 'pavo en filetes':'pechuga de pavo','pavo en filete':'pechuga de pavo','pavos':'pavo','pechugas de pavo':'pechuga de pavo','filete de pavo':'pechuga de pavo','filetes de pavo':'pechuga de pavo','muslos de pavo':'muslo de pavo','contramuslos de pavo':'contramuslo de pavo','pavo picado':'carne picada de pavo',
+ 'pollo en filetes':'filetes de pollo','pollos':'pollo','muslos de pollo':'muslo de pollo','contramuslo de pollo':'contramuslos de pollo','alas de pollo':'alitas de pollo','alita de pollo':'alitas de pollo','carne picada de pollo':'pollo picado',
+ 'cerdos':'cerdo','costilla de cerdo':'costillas de cerdo','solomillos de cerdo':'solomillo de cerdo','lomos de cerdo':'lomo de cerdo','chuleta de cerdo':'chuletas de cerdo',
+ 'papas':'patata','papa':'patata','batata':'boniato','batatas':'boniato','camote':'boniato','camotes':'boniato','calabazas':'calabaza','aguacates':'aguacate','paltas':'aguacate','palta':'aguacate',
+ 'diente de ajo':'ajo','dientes de ajo':'ajo','cabeza de ajo':'ajo','cabezas de ajo':'ajo','tomate maduro':'tomate','tomates maduros':'tomate','cebolla blanca':'cebolla','cebollas blancas':'cebolla','huevo fresco':'huevo','huevos frescos':'huevo',
+ 'patatas cocidas':'patata cocida','lentejas hervidas':'lentejas cocidas','garbanzos hervidos':'garbanzos cocidos','judias blancas':'alubias','habichuelas blancas':'alubias','frijoles blancos':'alubias','frijol blanco':'alubias','alubias blancas':'alubias','frijoles blancos cocidos':'alubias cocidas','habichuelas blancas cocidas':'alubias cocidas','alubias en conserva':'alubias cocidas','habichuelas tiernas':'judias verdes','ejotes':'judias verdes','judia verde':'judias verdes','lentejas en conserva':'lentejas cocidas','lentejas de lata':'lentejas cocidas','lenteja cocida':'lentejas cocidas','garbanzo cocido':'garbanzos cocidos','garbanzo seco':'garbanzos secos',
+ 'tomate de lata':'tomate en conserva','tomate en conserva':'tomate en conserva','tomates en conserva':'tomate en conserva','tomates triturados':'tomate triturado','tomates fritos':'tomate frito',
+ 'pimiento italiano':'pimiento italiano','pimiento verde':'pimiento verde','pimiento rojo':'pimiento rojo','pimientos italianos':'pimiento italiano','pimientos verdes':'pimiento verde','pimientos rojos':'pimiento rojo','pimientos morrones':'pimiento morron',
+ 'fideos':'fideos','macarrones':'macarrones','espaguetis':'espaguetis','espagueti':'espaguetis',
+ 'aove':'aceite de oliva virgen extra','aceite virgen extra':'aceite de oliva virgen extra','aceite de oliva extra virgen':'aceite de oliva virgen extra',
+ 'gamba cocida':'gambas cocidas','gambas hervidas':'gambas cocidas','langostino cocido':'langostinos cocidos','gamba':'gambas','gambas peladas':'gambas','langostino':'langostinos','langostinos cocidos':'langostinos cocidos','camaron':'camarones','camaron cocido':'camarones cocidos','camarones hervidos':'camarones cocidos','mejillon':'mejillones','almeja':'almejas','anchoa':'anchoas','boqueron':'boquerones','calamares':'calamar','chocos':'choco','sepias':'sepia',
+ 'atun fresco':'atun','lata de sardinas':'sardinas de lata','sardina en lata':'sardinas de lata','sardinas en lata':'sardinas de lata','sardinillas en lata':'sardinillas en conserva','caballa de lata':'caballa en lata',
+ 'merluza en filetes':'filetes de merluza','merluza en lomos':'lomos de merluza','filete de merluza':'filetes de merluza','lomo de merluza':'lomos de merluza','rodaja de merluza':'rodajas de merluza','filete de bacalao':'filetes de bacalao','lomo de bacalao':'lomos de bacalao','doradas':'dorada','besugos':'besugo','salmones':'salmon',
+ 'champinon':'champinones','champinones':'champinones','seta':'setas','espinaca':'espinacas','acelga':'acelgas','esparrago':'esparragos','esparragos trigueros':'esparragos verdes','brocolis':'brocoli','coliflores':'coliflor','puerros':'puerro','nabos':'nabo','remolachas':'remolacha','cebolletas':'cebolleta','cebollas moradas':'cebolla morada','cebollas rojas':'cebolla roja','pepinos':'pepino','zanahorias':'zanahoria',
+ 'aceituna':'aceitunas','alcaparra':'alcaparras','almendra':'almendras','avellana':'avellanas','nuez':'nueces','pinon':'pinones','castana':'castanas','fresa':'fresas','uvas':'uvas','uva':'uvas','mangos':'mango','kiwis':'kiwi','pinas':'pina','pasas de uva':'pasas','ciruela pasa':'ciruelas pasas',
+ 'quesos':'queso','queso mozzarella':'mozzarella','queso fresco batido':'queso fresco batido','yogures':'yogur','yogures griegos':'yogur griego','yogurt':'yogur','yogur natural':'yogur','crema de leche':'nata','azucar blanca':'azucar','azucar blanco':'azucar','maicena':'fecula de maiz','maizena':'fecula de maiz',
+ 'panes':'pan','pan del dia anterior':'pan duro','pimientos asados':'pimientos asados','pepinillos':'pepinillo','nora':'noras','guisante':'guisantes','chicharos':'guisantes','chicharo':'guisantes','arvejas':'guisantes','arveja':'guisantes','vainas':'judias verdes',
+ 'claras':'claras de huevo','clara de huevo':'claras de huevo','yemas':'yema de huevo','yemas de huevo':'yema de huevo','huevos cocidos':'huevo duro','huevos hervidos':'huevo duro','huevo hervido':'huevo duro','salmon ahumado':'salmon ahumado',
+ 'leche de vaca':'leche','caldo vegetal':'caldo de verduras','zumo de naranja':'zumo de naranja','jugo de naranja':'zumo de naranja'
+});
 function normalize(v){return String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').replace(/\s+/g,' ').trim()}
-function canon(v){const k=normalize(v);return aliases[k]||k}
+function canon(v){const k=normalize(v);return Object.prototype.hasOwnProperty.call(aliases,k)?aliases[k]:k}
 function elt(tag,cls,value){let x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x}
 let recipes=[];
-function readStock(){return new Set($('stock').value.split(/[,;\n]/).map(canon).filter(Boolean))}
+function parseStock(value){
+ return new Set(String(value).replace(/(\d),(?=\d)/g,'$1.').split(/[,;\n]/).map(v=>{
+  const clean=v.trim().replace(/^\d+(?:[.,/]\d+)?\s*(?:(?:kg|g|gr|ml|l|kilos?|gramos?|litros?|mililitros?)\b\s*(?:de\s+)?)?/i,'');
+  return canon(clean);
+ }).filter(Boolean));
+}
+function readStock(){return parseStock($('stock').value)}
 // Los tres básicos no bloquean recetas ni cuentan como coincidencia.
 function isPantryBasic(v){const k=canon(v);return k==='agua'||/^(sal|aceite|vinagre)( |$)/.test(k)}
 // Un huevo fresco se puede cocer o separar; un huevo duro no sustituye al fresco.
 function hasIngredient(ingredient,stock){
  return normalize(ingredient).split(' o ').some(v=>{
   const k=canon(v);
-  return isPantryBasic(k)||stock.has(k)||(stock.has('huevo')&&['huevo duro','claras de huevo','yema de huevo','yemas de huevo'].includes(k));
+  const suitable={
+   tomate:['tomate cherry','tomate rosa'],cebolla:['cebolla morada','cebolla roja'],
+   pimiento:['pimiento italiano','pimiento verde','pimiento rojo','pimiento morron'],
+   lechuga:['lechuga romana','cogollos'],arroz:['arroz basmati','arroz bomba','arroz redondo'],
+   pasta:['macarrones','espaguetis','tallarines'],harina:['harina de trigo','harina comun']
+  };
+  return isPantryBasic(k)||stock.has(k)||(suitable[k]||[]).some(x=>stock.has(x))||(stock.has('huevo')&&['huevo duro','claras de huevo','yema de huevo','yemas de huevo'].includes(k));
  });
 }
 function missingFor(recipe,stock){return recipe.ingredients.filter(i=>!hasIngredient(i,stock))}
 function ingredientFamily(v){
  const item=canon(v);
  const families=[
- ['pollo','filetes de pollo','pollo cocido','pollo de corral','pollo picado','contramuslos de pollo','higaditos de pollo'],
+ ['pollo','filetes de pollo','pollo cocido','pollo de corral','pollo picado','contramuslos de pollo','muslo de pollo','alitas de pollo','higaditos de pollo'],
+ ['pavo','pechuga de pavo','muslo de pavo','contramuslo de pavo','carne picada de pavo'],
+ ['cerdo','costillas de cerdo','lomo de cerdo','solomillo de cerdo','chuletas de cerdo','carne picada de cerdo'],
+ ['merluza','filetes de merluza','lomos de merluza','rodajas de merluza'],['bacalao','filetes de bacalao','lomos de bacalao'],
+ ['salmon','salmon ahumado','filetes de salmon','lomos de salmon'],['gambas','gambas cocidas'],['langostinos','langostinos cocidos'],['camarones','camarones cocidos'],
  ['garbanzos','garbanzos cocidos','garbanzos secos'],['alubias','alubias cocidas','judias blancas','habichuelas','habichuelas blancas','fabes secas'],
  ['lentejas','lentejas cocidas','lentejas secas'],['judias verdes','judias verdes cocidas','habichuelas tiernas'],
  ['huevo','huevo duro','claras de huevo','yema de huevo'],['arroz','arroz cocido','arroz basmati','arroz bomba','arroz redondo'],
  ['atun','atun de lata'],['sardinas','sardina','sardinas de lata','sardinillas en conserva'],['caballa','caballa en lata'],
- ['tomate','tomate cherry','tomate triturado','tomate frito','tomate rosa','tomate verde','salsa de tomate','concentrado de tomate'],
+ ['tomate','tomate cherry','tomate triturado','tomate frito','tomate rosa','tomate verde','tomate en conserva','salsa de tomate','concentrado de tomate'],
  ['patata','patata cocida'],['cebolla','cebolla morada','cebolla roja','cebolleta'],
  ['harina','harina de trigo','harina comun','harina de fuerza','harina de reposteria','harina tipo 0','harina tipo 00'],
  ['queso','queso crema','queso feta','queso flor de guia','queso gruyere','parmesano','mozzarella','burrata'],
- ['pescado','merluza','besugo','dorada','bacalao','cazon','atun','sardinas','caballa'],
+ ['pescado','merluza','filetes de merluza','lomos de merluza','rodajas de merluza','besugo','dorada','bacalao','filetes de bacalao','lomos de bacalao','cazon','atun','sardinas','caballa','salmon'],
  ['pan','pan duro','pan del dia anterior','pan de masa madre','pan rallado','picatostes'],
- ['pasta','tallarines','fideos gordos'],['leche','leche entera'],['yogur','yogur griego','yogur de coco'],
- ['pimiento','pimientos asados'],['lechuga','lechuga romana','cogollos']
+ ['pasta','tallarines','fideos gordos','fideos','macarrones','espaguetis'],['leche','leche entera'],['yogur','yogur griego','yogur de coco'],
+ ['pimiento','pimiento italiano','pimiento verde','pimiento rojo','pimiento morron','pimientos asados'],['lechuga','lechuga romana','cogollos']
  ];
- return families.filter(f=>f.includes(item));
+ return families.map(f=>[...new Set(f.map(canon))]).filter(f=>f.includes(item));
 }
 function relatedMatch(ingredient,stock){
- const item=canon(ingredient);if(stock.has(item))return true;
- return ingredientFamily(item).some(f=>[...stock].some(x=>f.includes(x)&& (f[0]!=='pescado'||x==='pescado'||item==='pescado')));
+ return normalize(ingredient).split(' o ').some(v=>{
+  const item=canon(v);
+  if(stock.has(item)||(!isPantryBasic(item)&&hasIngredient(item,stock)))return true;
+  return ingredientFamily(item).some(f=>[...stock].some(x=>f.includes(x)&&(x===f[0]||item===f[0])));
+ });
 }
 function isMainMatch(i,r){
  if(isPantryBasic(i)||/^agua( |$)/.test(canon(i)))return false;
@@ -125,7 +166,7 @@ function render(shouldScroll=false){
   $('readyTitle').textContent=complete.length?'Lo tienes todo para preparar…':'Recetas con tus ingredientes';
   $('ideasHeading').classList.toggle('hide',!partial.length);
   $('count').textContent=complete.length+' '+(complete.length===1?'lista':'listas')+' · '+partial.length+' con ingredientes pendientes';
-  $('status').textContent=complete.length||partial.length?'Encontramos '+(complete.length+partial.length)+' recetas relacionadas. '+(complete.length?'Puedes preparar '+complete.length+' ya. ':'')+(partial.length?'En las demás te indicamos lo que te falta.':''):'Este recetario aún no tiene coincidencias con esos ingredientes y filtros. Prueba otro ingrediente principal o amplía la búsqueda.';
+  $('status').textContent=complete.length||partial.length?'Encontramos '+(complete.length+partial.length)+' recetas relacionadas. '+(complete.length?'Puedes preparar '+complete.length+' ya. ':'')+(partial.length?'En las demás te indicamos lo que te falta o debes comprobar (por ejemplo, el corte o la preparación).':''):'Este recetario aún no tiene coincidencias con esos ingredientes y filtros. Prueba otro ingrediente principal o amplía la búsqueda.';
  }
  updateBridge();if(typeof window.updateHistoryMatches==='function')window.updateHistoryMatches();
  if(shouldScroll)$('status').scrollIntoView({behavior:'smooth',block:'center'});
@@ -198,7 +239,7 @@ const roots={
  'espinacas':['espinaca'], 'zanahorias':['zanahoria']};
 function variants(raw){const w=norm(raw).split(' ').filter(x=>!['de','del','en','la','el','cocido','cocidos','cocida','cocidas','seco','secos','seca','secas','bote','lata','conserva'].includes(x));
 return [...new Set(w.flatMap(x=>roots[x]||[x]))].filter(x=>x.length>=3);}
-function found(r,raw){const txt=norm(r.name+' '+r.originalText);return variants(raw).some(v=>txt.split(' ').some(word=>word===v||word.startsWith(v)&&word.length-v.length<=3));}
+function found(r,raw){if((r.ingredients||[]).some(i=>relatedMatch(i,parseStock(raw))))return true;const txt=norm(r.name+' '+r.originalText);return variants(raw).some(v=>txt.split(' ').some(word=>word===v||word.startsWith(v)&&word.length-v.length<=3));}
 function card(r,hits,missing){const card=el('article',undefined,'recipe history-card'),body=el('div',undefined,'recipebody');
 body.append(el('div',r.source==='Eladia'?'ELADIA MARTORELL · 1899':'PICADILLO · 1913','micro'),el('h3',r.name));
 if(hits?.length){
