@@ -218,7 +218,7 @@ $('buildPoke').addEventListener('click',()=>{let groups=pokeGroups.map(g=>g.item
 fetch('./recetas.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Datos incorrectos');recipes=data;const params=new URLSearchParams(location.search);const requested=params.get('receta');const ingredientQuery=params.get('ingredientes')||(params.get('preferencias')==='1'?ApanateMi.prefs().ingredientes:'');if(ingredientQuery&&!$('stock').value.trim())$('stock').value=ingredientQuery.slice(0,200);if(requested){const selected=recipes.find(r=>r.name===requested);if(selected){const el=card(selected,selected.ingredients);el.querySelector('.status')?.remove();el.querySelector('.short')?.remove();el.querySelector('details').open=true;$('receta-hoy-card').replaceChildren(el);$('receta-de-hoy').classList.remove('hide');if(location.hash==='#receta-de-hoy')$('receta-de-hoy').scrollIntoView();}}if(readStock().size)render();else{$('status').textContent='Tenemos '+recipes.length+' recetas en el catálogo. ¡Dinos qué hay en tu cocina!';$('count').textContent=recipes.length+' recetas en catálogo';}}).catch(err=>{$('status').textContent='No se ha podido cargar el recetario. Comprueba que «recetas.json» esté junto al «index.html» en la carpeta cocina.';console.error(err)});
 </script>
 <!-- Cloudflare Web Analytics: una sola vez -->
-<script data-cf-beacon='{"token":"9923cc398e43437fa45d84914d0e9f90"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
+
 <script>
 // Recetas históricas: texto íntegro e inalterado, búsqueda auxiliar por palabras.
 (function(){'use strict';
